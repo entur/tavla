@@ -79,7 +79,7 @@ function ExpandableInfo() {
                     Oversikt over hva vi behandler, hvorfor og hvor lenge.
                     Detaljene finner du i avsnittene under.
                 </Paragraph>
-                <div className="overflow-x-auto">
+                <section className="overflow-x-auto">
                     <Table>
                         <TableHead>
                             <TableRow>
@@ -105,8 +105,8 @@ function ExpandableInfo() {
                                 </DataCell>
                                 <DataCell>Samtykke</DataCell>
                                 <DataCell>
-                                    Til du trekker tilbake samtykket eller ber
-                                    om sletting, og uansett innen ett år.
+                                    Til du ber om sletting, og uansett innen ett
+                                    år
                                 </DataCell>
                             </TableRow>
                             <TableRow>
@@ -160,7 +160,7 @@ function ExpandableInfo() {
                             </TableRow>
                         </TableBody>
                     </Table>
-                </div>
+                </section>
             </ExpandablePanel>
             <ExpandablePanel
                 title={
@@ -240,7 +240,7 @@ function ExpandableInfo() {
                     I tillegg behandler vi analysedata om hvordan tjenesten
                     brukes, dersom du samtykker til det. Disse opplysningene er
                     knyttet til en pseudonym sporings-ID og regnes som
-                    pseudonyme personopplysninger – vi mottar verken
+                    pseudonyme personopplysninger – vi lagrer verken
                     e-postadresse, navn eller IP-adresse. Formålet er å forstå
                     og forbedre bruken av tjenesten, og behandlingsgrunnlaget er
                     samtykket ditt. Du kan lese mer under «Informasjonskapsler»
@@ -272,7 +272,10 @@ function ExpandableInfo() {
                     driftslogging») oppbevares i inntil 30 dager, mens
                     aktivitetsdata fra visningsskjermer slettes automatisk etter
                     24 timer. Analysedata oppbevares i ett år eller til du ber
-                    om sletting, se avsnittet «Sletting av analysedata».
+                    om sletting, se avsnittet «Sletting av analysedata». Trekker
+                    du tilbake samtykket, slutter vi å samle inn analysedata,
+                    men allerede innsamlede data slettes først når du ber om det
+                    eller etter et år.
                 </Paragraph>
                 <Heading3>Automatiserte avgjørelser</Heading3>
                 <Paragraph>
@@ -294,6 +297,7 @@ function ExpandableInfo() {
                 <Paragraph>
                     For at nettstedet vårt skal fungere, er det nødvendig å
                     lagre noen informasjonskapsler. Disse kan du ikke slå av.
+                    Samtykkene dine håndteres av samtykkeverktøyet Usercentrics.
                     Trykk på knappen «Detaljert informasjon om
                     informasjonskapslene» for å lese mer om dem.
                 </Paragraph>
@@ -304,14 +308,14 @@ function ExpandableInfo() {
                     For at vi skal kunne gjøre sidene våre mer brukervennlige,
                     trenger vi samtykke til å lagre og analysere informasjon om
                     hvordan du bruker nettstedet. Basert på for eksempel hva du
-                    klikker på, hvilke sider hos Entur du besøker og hvor lenge
-                    du er på en side, kan vi lære hvordan sidene blir brukt og
-                    tilpasse innholdet vårt. For å forstå hvordan du opplever
-                    nettstedet, utleder vi hvilken nettleser og hvilket
-                    operativsystem du bruker fra User Agent-headeren, men lagrer
-                    ikke selve strengen. Vi lagrer heller ikke IP-adressen din i
-                    analyseverktøyet – se «Feilsøking og driftslogging» for
-                    hvordan IP-adresse behandles i tilgangslogger.
+                    klikker på og hvilke sider hos Entur du besøker, kan vi lære
+                    hvordan sidene blir brukt og tilpasse innholdet vårt. For å
+                    forstå hvordan du opplever nettstedet, utleder vi hvilken
+                    nettleser og hvilket operativsystem du bruker fra User
+                    Agent-headeren, men lagrer ikke selve strengen. Vi lagrer
+                    heller ikke IP-adressen din i analyseverktøyet – se
+                    «Feilsøking og driftslogging» for hvordan IP-adresse
+                    behandles i tilgangslogger.
                 </Paragraph>
                 <Heading3>
                     Oppdage tekniske feil som oppstår for å raskere løse feil
@@ -319,13 +323,14 @@ function ExpandableInfo() {
                 <Paragraph>
                     For å se hva som gikk galt hvis en feil oppstår når du
                     bruker nettstedet, trenger vi samtykke til å lagre og
-                    analysere informasjon om hva som skjedde. Det gjør det
-                    lettere og raskere å finne ut av årsaken til feilen og
-                    hvordan den bør håndteres. For å forstå hva som skjedde,
-                    bruker vi også informasjon om din maskintype,
-                    programvareversjon og nettleser (User Agent). IP-adressen
-                    din registreres i infrastrukturens tilgangslogger for
-                    sikkerhet og drift – se «Feilsøking og driftslogging».
+                    analysere informasjon om hva som skjedde. Til dette bruker
+                    vi feilsporingsverktøyet Sentry. Det gjør det lettere og
+                    raskere å finne ut av årsaken til feilen og hvordan den bør
+                    håndteres. For å forstå hva som skjedde, bruker vi også
+                    informasjon om din maskintype, programvareversjon og
+                    nettleser (User Agent). IP-adressen din registreres i
+                    infrastrukturens tilgangslogger for sikkerhet og drift – se
+                    «Feilsøking og driftslogging».
                 </Paragraph>
                 <Heading3>Sletting av analysedata</Heading3>
                 <Paragraph>
@@ -381,7 +386,7 @@ function ExpandableInfo() {
                 <Paragraph>
                     PostHog mottar generell web- og appstatistikk. Dette er
                     pseudonyme personopplysninger: de identifiserer deg ikke
-                    direkte – PostHog mottar verken e-postadresse, navn eller
+                    direkte – PostHog lagrer verken e-postadresse, navn eller
                     IP-adresse – men de er knyttet til en pseudonym sporings-ID
                     som gjenkjenner nettleseren din på tvers av besøk.
                 </Paragraph>
@@ -411,9 +416,6 @@ function ExpandableInfo() {
                         User Agent-headeren for å utlede hvilken nettleser og
                         operativsystem du bruker. Selve User Agent-strengen
                         lagres ikke i PostHog.
-                    </ListItem>
-                    <ListItem>
-                        <StrongText>Tid: </StrongText>Tid du bruker på en side.
                     </ListItem>
                 </UnorderedList>
             </ExpandablePanel>
@@ -514,10 +516,35 @@ function ExpandableInfo() {
                 <Paragraph>
                     Skjermer som viser en tavle sender jevnlig teknisk
                     informasjon til oss slik at vi kan måle bruk av tjenesten.
-                    Dette omfatter tavle-ID, skjermstørrelse og nettlesertype
-                    (som vi kun bruker til å avgjøre om skjermen er en mobil
-                    eller ikke). Denne informasjonen brukes aggregert og slettes
-                    automatisk etter 24 timer.
+                    Dette omfatter:
+                </Paragraph>
+                <UnorderedList className="pl-8">
+                    <ListItem>
+                        <StrongText>Tavle-ID: </StrongText>hvilken tavle som
+                        vises.
+                    </ListItem>
+                    <ListItem>
+                        <StrongText>Fane-ID: </StrongText>en tilfeldig ID per
+                        nettleserfane, slik at vi kan telle hvor mange skjermer
+                        som viser samme tavle.
+                    </ListItem>
+                    <ListItem>
+                        <StrongText>
+                            Skjermstørrelse og nettlesertype:{' '}
+                        </StrongText>
+                        nettlesertypen bruker vi kun til å avgjøre om skjermen
+                        er en mobil eller ikke, og selve teksten lagres ikke.
+                    </ListItem>
+                    <ListItem>
+                        <StrongText>Visningsinformasjon: </StrongText>hvilken
+                        app som viser tavla, om den er åpnet via en direktelenke
+                        til en holdeplass, og hvilket fylke holdeplassen ligger
+                        i.
+                    </ListItem>
+                </UnorderedList>
+                <Paragraph>
+                    Denne informasjonen brukes aggregert og slettes automatisk
+                    etter 24 timer.
                 </Paragraph>
                 <Heading3>Databehandlere</Heading3>
                 <Paragraph>
@@ -535,6 +562,15 @@ function ExpandableInfo() {
                     <ListItem>
                         <StrongText>PostHog: </StrongText>analyse av bruk.
                         PostHog behandler data i Europa.
+                    </ListItem>
+                    <ListItem>
+                        <StrongText>Sentry: </StrongText>feilsporing, dersom du
+                        samtykker til det. Sentry behandler data i EU.
+                    </ListItem>
+                    <ListItem>
+                        <StrongText>Usercentrics: </StrongText>håndtering av
+                        samtykke til informasjonskapsler. Usercentrics behandler
+                        data i EU.
                     </ListItem>
                 </UnorderedList>
             </ExpandablePanel>
