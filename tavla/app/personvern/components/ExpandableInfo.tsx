@@ -77,7 +77,7 @@ function ExpandableInfo() {
             >
                 <Paragraph>
                     Oversikt over hva vi behandler, hvorfor og hvor lenge.
-                    Detaljene finner du i seksjonene under.
+                    Detaljene finner du i avsnittene under.
                 </Paragraph>
                 <div className="overflow-x-auto">
                     <Table>
@@ -90,21 +90,28 @@ function ExpandableInfo() {
                         </TableHead>
                         <TableBody>
                             <TableRow>
-                                <DataCell>Profil (e-postadresse)</DataCell>
+                                <DataCell>
+                                    Innlogging og administrasjon av tavler
+                                    (e-postadresse)
+                                </DataCell>
                                 <DataCell>Samtykke</DataCell>
                                 <DataCell>Så lenge profilen er aktiv</DataCell>
                             </TableRow>
                             <TableRow>
-                                <DataCell>Analyse (PostHog)</DataCell>
+                                <DataCell>
+                                    Forstå og forbedre bruken av tjenesten
+                                    (pseudonyme bruksdata)
+                                </DataCell>
                                 <DataCell>Samtykke</DataCell>
                                 <DataCell>
-                                    Til du trekker samtykke eller ber om
-                                    sletting
+                                    Til du trekker tilbake samtykket eller ber
+                                    om sletting, og uansett innen ett år.
                                 </DataCell>
                             </TableRow>
                             <TableRow>
                                 <DataCell>
-                                    Drift og feilsøking (app- og tilgangslogger)
+                                    Sikker drift og feilsøking (IP-adresse og
+                                    tekniske logger)
                                 </DataCell>
                                 <DataCell>
                                     Berettiget interesse (
@@ -126,7 +133,8 @@ function ExpandableInfo() {
                             </TableRow>
                             <TableRow>
                                 <DataCell>
-                                    Aktivitetsmåling (visningsskjermer)
+                                    Måle bruk av visningsskjermer (tavle-ID,
+                                    skjermstørrelse og nettlesertype)
                                 </DataCell>
                                 <DataCell>
                                     Berettiget interesse (
@@ -159,48 +167,97 @@ function ExpandableInfo() {
             >
                 <Heading3>Behandlingsansvar</Heading3>
                 <Paragraph>
-                    Entur AS (heretter «Entur» eller «vi»), Postboks 1800, 0048
-                    Oslo, er ansvarlig for lagring og bruk av dine
-                    personopplysninger (Behandlingsansvarlig).
+                    Entur AS, org.nr. 917 422 575 (heretter «Entur» eller «vi»),
+                    er behandlingsansvarlig for lagring og bruk av dine
+                    personopplysninger.
                 </Paragraph>
                 <Paragraph>
-                    <EnturLink as={Link} href="mailto:personvern@entur.org">
-                        Kontakt Enturs personvernombud på personvern@entur.org
-                    </EnturLink>
-                    . Opplysningene blir behandlet i samsvar med kravene i
-                    gjeldende personvernlovgivning.
+                    Vi vil alltid behandle personopplysningene dine i samsvar
+                    med norsk lov. Nedenfor finner du informasjon om hvilke
+                    personopplysninger vi behandler når du bruker tavla, hva vi
+                    bruker personopplysningene til og hvilke rettigheter du har.
                 </Paragraph>
                 <Paragraph>
-                    Vi ønsker å sikre en rettferdig og gjennomsiktig behandling
-                    av dine personopplysninger. Nedenfor finner du informasjon
-                    blant annet om hvilke personopplysninger vi behandler, hva
-                    de brukes til og hvilke rettigheter du har.
+                    Du kan når som helst kontakte{' '}
+                    <EnturLink
+                        as={Link}
+                        href="mailto:personvernombud@entur.org"
+                    >
+                        Enturs personvernombud på personvernombud@entur.org
+                    </EnturLink>{' '}
+                    hvis du har spørsmål om hvordan vi behandler
+                    personopplysninger.
                 </Paragraph>
                 <Heading3>
-                    Grunnlaget for, formålet med og hva slags personopplysninger
-                    vi behandler
+                    Personopplysninger vi behandler og formålet med behandlingen
+                    av dem
                 </Heading3>
                 <Paragraph>
-                    Vi behandler de personopplysninger du fyller inn når du
-                    oppretter en profil. Disse opplysningene lagres i en egen
-                    kundedatabase.
-                </Paragraph>
-                <Heading3>Opprettelse og forvaltning av din profil:</Heading3>
-                <Paragraph>
-                    Med grunnlag i ditt samtykke, lagrer vi e-postadressen du
-                    avgir ved opprettelse av profil. E-postadressen blir
-                    behandlet for følgende formål:
+                    Vi samler inn og registrerer de personopplysningene du
+                    fyller inn når du oppretter en profil, det vil si den
+                    e-postadressen du oppgir. E-postadressen din blir behandlet
+                    for disse formålene:
                 </Paragraph>
                 <UnorderedList className="pl-8">
-                    <ListItem>For å holde styr på dine tavler.</ListItem>
                     <ListItem>
-                        For å vite hvilke mapper du er en del av.
+                        <StrongText>
+                            Innlogging og tilgang til kontoen din:{' '}
+                        </StrongText>
+                        e-postadressen er brukernavnet du logger inn med, og
+                        knytter tavlene du oppretter til kontoen din, slik at du
+                        kan finne, redigere og administrere dem (også på tvers
+                        av enheter).
+                    </ListItem>
+                    <ListItem>
+                        <StrongText>
+                            Tilgang til og deling av mapper:{' '}
+                        </StrongText>
+                        for å styre hvilke delte mapper du er medlem av, og for
+                        at du skal kunne invitere andre til, eller selv bli
+                        invitert til, mapper. Invitasjoner sendes til
+                        e-postadressen.
+                    </ListItem>
+                    <ListItem>
+                        <StrongText>Kontosikkerhet: </StrongText>for å bekrefte
+                        e-postadressen ved registrering og for å kunne
+                        tilbakestille passordet ditt.
                     </ListItem>
                 </UnorderedList>
                 <Paragraph>
-                    Det er nødvendig å oppgi e-postadresse for å opprette en
-                    profil. Uten en profil kan du ikke opprette og administrere
-                    tavler innlogget.
+                    Du kan opprette og dele en tavle uten å lage en profil.
+                    Velger du det, ber vi ikke om e-postadresse, og tavla lagres
+                    uten å være knyttet til deg eller en konto – du deler den
+                    via en lenke. En profil (med e-postadresse) trenger du bare
+                    hvis du vil lagre og administrere tavlene dine over tid, for
+                    eksempel redigere uten at delingslenken endres og samle
+                    tavler i mapper.
+                </Paragraph>
+                <Paragraph>
+                    I tillegg behandler vi analysedata om hvordan tjenesten
+                    brukes, dersom du samtykker til det. Disse opplysningene er
+                    knyttet til en pseudonym sporings-ID og regnes som
+                    pseudonyme personopplysninger – vi mottar verken
+                    e-postadresse, navn eller IP-adresse. Formålet er å forstå
+                    og forbedre bruken av tjenesten, og behandlingsgrunnlaget er
+                    samtykket ditt. Du kan lese mer under «Informasjonskapsler»
+                    og «Analyseverktøy».
+                </Paragraph>
+                <Paragraph>
+                    Når du besøker tjenesten, registreres det tekniske
+                    opplysninger i infrastrukturens tilgangslogger, blant annet
+                    IP-adressen din som en personopplysning. Opplysningene
+                    behandles for sikkerhet, feilsøking og drift, med berettiget
+                    interesse som behandlingsgrunnlag (
+                    <EnturLink
+                        href="https://lovdata.no/lov/2018-06-15-38/gdpr/artikkel_6"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        personvernforordningen artikkel 6 nr. 1 bokstav f
+                    </EnturLink>
+                    ), og oppbevares i inntil 30 dager. Dette skjer uavhengig av
+                    om du har en profil. Du kan lese mer under «Feilsøking og
+                    driftslogging».
                 </Paragraph>
                 <Heading3>Hvor lenge lagrer vi opplysningene?</Heading3>
                 <Paragraph>
@@ -210,7 +267,8 @@ function ExpandableInfo() {
                     driftslogger og tilgangslogger (se «Feilsøking og
                     driftslogging») oppbevares i inntil 30 dager, mens
                     aktivitetsdata fra visningsskjermer slettes automatisk etter
-                    24 timer.
+                    24 timer. Analysedata oppbevares i ett år eller til du ber
+                    om sletting, se avsnittet «Sletting av analysedata».
                 </Paragraph>
                 <Heading3>Automatiserte avgjørelser</Heading3>
                 <Paragraph>
@@ -230,10 +288,10 @@ function ExpandableInfo() {
             >
                 <Heading3>Strengt nødvendige informasjonskapsler</Heading3>
                 <Paragraph>
-                    Vi har vurdert det som strengt nødvendig å lagre noen
-                    informasjonskapsler for at nettstedet vårt skal fungere.
-                    Disse kan du ikke slå av. Trykk på knappen «Detaljert
-                    informasjon om informasjonskapslene» for å lese mer om dem.
+                    For at nettstedet vårt skal fungere, er det nødvendig å
+                    lagre noen informasjonskapsler. Disse kan du ikke slå av.
+                    Trykk på knappen «Detaljert informasjon om
+                    informasjonskapslene» for å lese mer om dem.
                 </Paragraph>
                 <Heading3>
                     Innsikt om bruk av nettstedet for å øke brukervennlighet
@@ -317,10 +375,11 @@ function ExpandableInfo() {
                 </Paragraph>
                 <Heading3>Hvilken informasjon lagres?</Heading3>
                 <Paragraph>
-                    PostHog mottar generell web- og appstatistikk. Opplysningene
-                    identifiserer deg ikke direkte, men er knyttet til en
-                    pseudonym sporings-ID, og enkelte opplysninger kan i teorien
-                    bidra til indirekte gjenkjenning.
+                    PostHog mottar generell web- og appstatistikk. Dette er
+                    pseudonyme personopplysninger: de identifiserer deg ikke
+                    direkte – PostHog mottar verken e-postadresse, navn eller
+                    IP-adresse – men de er knyttet til en pseudonym sporings-ID
+                    som gjenkjenner nettleseren din på tvers av besøk.
                 </Paragraph>
                 <UnorderedList className="pl-8">
                     <ListItem>
@@ -333,8 +392,11 @@ function ExpandableInfo() {
                         deg i.
                     </ListItem>
                     <ListItem>
-                        <StrongText>Sidevisninger: </StrongText>Alle
-                        sidevisninger du gjør.
+                        <StrongText>Sidevisninger: </StrongText>Hvilke sider du
+                        besøker. Adressene kan inneholde ID-en til en tavle
+                        eller mappe. Disse ID-ene kan vi i teamet koble til
+                        profilen som eier tavla eller mappa, og derfor regner vi
+                        analysedataene som pseudonyme personopplysninger.
                     </ListItem>
                     <ListItem>
                         <StrongText>Referrer: </StrongText> Siden du kommer fra
@@ -471,14 +533,6 @@ function ExpandableInfo() {
                         PostHog behandler data i Europa.
                     </ListItem>
                 </UnorderedList>
-                <Heading3>Overføring til land utenfor EØS</Heading3>
-                <Paragraph>
-                    Personopplysningene behandles i utgangspunktet innenfor
-                    EU/EØS. Der en behandling likevel kan innebære overføring
-                    til land utenfor EØS, baserer Entur seg på gyldige
-                    overføringsgrunnlag, som EUs standardavtaleklausuler og
-                    EU–US Data Privacy Framework.
-                </Paragraph>
             </ExpandablePanel>
             <ExpandablePanel
                 title={
@@ -501,8 +555,11 @@ function ExpandableInfo() {
                 <Paragraph>
                     For å bruke rettighetene dine, eller hvis du har spørsmål om
                     hvordan vi behandler personopplysninger, kan du kontakte{' '}
-                    <EnturLink as={Link} href="mailto:personvern@entur.org">
-                        Enturs personvernombud på personvern@entur.org
+                    <EnturLink
+                        as={Link}
+                        href="mailto:personvernombud@entur.org"
+                    >
+                        Enturs personvernombud på personvernombud@entur.org
                     </EnturLink>
                     . Ønsker du å slette analysedataene dine, finner du
                     fremgangsmåten under «Informasjonskapsler».
