@@ -31,7 +31,7 @@ export function FoldersAndBoardsContent({
     const elementsListCount = privateBoards.length + folders.length
     const [search, setSearch] = useState('')
     const [countText, setCountText] = useState(
-        `Totalt antall tavler: ${allBoards.length}`,
+        `${folders.length} mapper og ${allBoards.length} tavler`,
     )
 
     const { folders: filteredFolders, boards: filteredBoards } =
@@ -39,14 +39,14 @@ export function FoldersAndBoardsContent({
 
     // Updates the count text with debounce to make screen reader able to announce the changes
     useEffect(() => {
-        const resultCount = filteredFolders.length + filteredBoards.length
+        const boardCount = search.trim()
+            ? filteredBoards.length
+            : allBoards.length
 
         const timer = setTimeout(
             () =>
                 setCountText(
-                    search.trim()
-                        ? `${resultCount === 0 ? 'Ingen' : resultCount} treff`
-                        : `Totalt antall tavler: ${allBoards.length}`,
+                    `${filteredFolders.length} mapper og ${boardCount} tavler`,
                 ),
             500,
         )
