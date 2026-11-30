@@ -83,6 +83,7 @@ function ExpandableInfo() {
                     <Table>
                         <TableHead>
                             <TableRow>
+                                <HeaderCell>Opplysninger</HeaderCell>
                                 <HeaderCell>Formål</HeaderCell>
                                 <HeaderCell>Behandlingsgrunnlag</HeaderCell>
                                 <HeaderCell>Lagringstid</HeaderCell>
@@ -90,17 +91,17 @@ function ExpandableInfo() {
                         </TableHead>
                         <TableBody>
                             <TableRow>
+                                <DataCell>E-postadresse</DataCell>
                                 <DataCell>
                                     Innlogging og administrasjon av tavler
-                                    (e-postadresse)
                                 </DataCell>
                                 <DataCell>Samtykke</DataCell>
                                 <DataCell>Så lenge profilen er aktiv</DataCell>
                             </TableRow>
                             <TableRow>
+                                <DataCell>Pseudonyme bruksdata</DataCell>
                                 <DataCell>
                                     Forstå og forbedre bruken av tjenesten
-                                    (pseudonyme bruksdata)
                                 </DataCell>
                                 <DataCell>Samtykke</DataCell>
                                 <DataCell>
@@ -110,9 +111,9 @@ function ExpandableInfo() {
                             </TableRow>
                             <TableRow>
                                 <DataCell>
-                                    Sikker drift og feilsøking (IP-adresse og
-                                    tekniske logger)
+                                    IP-adresse og tekniske logger
                                 </DataCell>
+                                <DataCell>Sikker drift og feilsøking</DataCell>
                                 <DataCell>
                                     Berettiget interesse (
                                     <Tooltip
@@ -133,8 +134,11 @@ function ExpandableInfo() {
                             </TableRow>
                             <TableRow>
                                 <DataCell>
-                                    Måle bruk av visningsskjermer (tavle-ID,
-                                    skjermstørrelse og nettlesertype)
+                                    Tavle-ID, skjermstørrelse og nettlesertype
+                                </DataCell>
+                                <DataCell>
+                                    Statistikk og driftsoversikt over aktive
+                                    tavler
                                 </DataCell>
                                 <DataCell>
                                     Berettiget interesse (
