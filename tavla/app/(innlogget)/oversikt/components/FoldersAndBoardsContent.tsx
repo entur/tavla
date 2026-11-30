@@ -4,7 +4,7 @@ import { Label } from '@entur/typography'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import type { Folder } from 'app/(innlogget)/utils/types'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { BoardDB } from 'src/types/db-types/boards'
 import { useSearchAndFilter } from '../hooks/useSearchAndFilter'
 import EmptyOverview from './EmptyOverview'
@@ -30,14 +30,28 @@ export function FoldersAndBoardsContent({
 }: FoldersAndBoardsContentProps) {
     const elementsListCount = privateBoards.length + folders.length
     const [search, setSearch] = useState('')
+    const [countText, setCountText] = useState(
+        `Totalt antall tavler: ${allBoards.length}`,
+    )
 
     const { folders: filteredFolders, boards: filteredBoards } =
         useSearchAndFilter(search, folders, privateBoards, allBoards)
 
-    const resultCount = filteredFolders.length + filteredBoards.length
-    const countText = search.trim()
-        ? `${resultCount === 0 ? 'Ingen' : resultCount} treff`
-        : `Totalt antall tavler: ${allBoards.length}`
+    // Updates the count text with debounce to make screen reader able to announce the changes
+    useEffect(() => {
+        const resultCount = filteredFolders.length + filteredBoards.length
+
+        const text = search.trim()
+            ? `${resultCount === 0 ? 'Ingen' : resultCount} treff`
+            : `Totalt antall tavler: ${allBoards.length}`
+        const timer = setTimeout(() => setCountText(text), 1000)
+        return () => clearTimeout(timer)
+    }, [
+        search,
+        filteredFolders.length,
+        filteredBoards.length,
+        allBoards.length,
+    ])
 
     if (elementsListCount === 0) {
         return (
