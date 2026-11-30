@@ -41,10 +41,15 @@ export function FoldersAndBoardsContent({
     useEffect(() => {
         const resultCount = filteredFolders.length + filteredBoards.length
 
-        const text = search.trim()
-            ? `${resultCount === 0 ? 'Ingen' : resultCount} treff`
-            : `Totalt antall tavler: ${allBoards.length}`
-        const timer = setTimeout(() => setCountText(text), 500)
+        const timer = setTimeout(
+            () =>
+                setCountText(
+                    search.trim()
+                        ? `${resultCount === 0 ? 'Ingen' : resultCount} treff`
+                        : `Totalt antall tavler: ${allBoards.length}`,
+                ),
+            500,
+        )
         return () => clearTimeout(timer)
     }, [
         search,
