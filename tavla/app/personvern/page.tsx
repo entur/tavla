@@ -17,6 +17,10 @@ function Personvern() {
         <main id="main-content" className="container pb-10">
             <div className="mb-8 flex flex-col justify-center">
                 <Heading1>Personvern</Heading1>
+                <Paragraph>
+                    Sist oppdatert:{' '}
+                    <time dateTime="2026-11-30">30. november 2026</time>
+                </Paragraph>
 
                 <div className="flex flex-col items-center gap-4 pt-4 text-center sm:grid sm:grid-cols-3">
                     <div className="flex flex-col items-center justify-center">
