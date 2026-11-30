@@ -34,6 +34,11 @@ export function FoldersAndBoardsContent({
     const { folders: filteredFolders, boards: filteredBoards } =
         useSearchAndFilter(search, folders, privateBoards, allBoards)
 
+    const resultCount = filteredFolders.length + filteredBoards.length
+    const searchStatus = search.trim()
+        ? `${resultCount === 0 ? 'Ingen' : resultCount} treff`
+        : ''
+
     if (elementsListCount === 0) {
         return (
             <EmptyOverview text="Her var det tomt gitt! Start med å opprette en mappe eller en tavle" />
@@ -55,6 +60,9 @@ export function FoldersAndBoardsContent({
                     setSearch('')
                 }}
             />
+            <p className="sr-only" aria-live="polite" aria-atomic="true">
+                {searchStatus}
+            </p>
             <div className="mt-8 flex flex-col">
                 <Label>Totalt antall tavler: {allBoards.length}</Label>
                 {filteredFolders.length === 0 && filteredBoards.length === 0 ? (
