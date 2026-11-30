@@ -1,11 +1,7 @@
 'use server'
 import * as Sentry from '@sentry/nextjs'
 import { getBoardsForFolder } from 'app/(innlogget)/actions'
-import {
-    deleteBoard,
-    initializeAdminApp,
-    userCanEditFolder,
-} from 'app/(innlogget)/utils/firebase'
+import { deleteBoard, userCanEditFolder } from 'app/(innlogget)/utils/firebase'
 import type { TFormFeedback } from 'app/(innlogget)/utils/forms'
 import { handleError } from 'app/(innlogget)/utils/handleError'
 import { revalidatePath } from 'next/cache'
@@ -13,34 +9,39 @@ import { redirect } from 'next/navigation'
 import {
     addBoardIdToFolder,
     addBoardIdToUser,
+    createBoard,
     getFolderForBoard,
     removeBoardIdFromFolder,
     removeBoardIdFromUser,
-} from 'src/firebase'
+} from 'src/firestore'
 import type { BoardDB } from 'src/types/db-types/boards'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { logToGcp } from 'src/utils/logging'
 import { getUserFromSessionCookie } from '../../utils/server'
-
-initializeAdminApp()
 
 export async function deleteBoardAction(
     _prevState: TFormFeedback | undefined,
     data: FormData,
 ) {
     const bid = data.get('bid') as BoardDB['id']
-    logToGcp('info', 'action:deleteBoardAction invoked', { bid })
+    logToGcp('info', 'action invoked: deleteBoardAction', {
+        type: 'server-action',
+        action: 'deleteBoardAction',
+        bid,
+    })
     const folder = await getFolderForBoard(bid)
 
     try {
         await deleteBoard(bid)
         revalidatePath('/')
     } catch (e) {
-        logToGcp(
-            'error',
-            `Failed to delete board: ${e instanceof Error ? e.message : String(e)}`,
-            { bid },
-        )
+        logToGcp('error', 'action failed: deleteBoardAction', {
+            type: 'server-action',
+            action: 'deleteBoardAction',
+            bid,
+            errorName: e instanceof Error ? e.name : undefined,
+            errorMessage: e instanceof Error ? e.message : String(e),
+        })
         return handleError(e)
     }
     if (folder) redirect(`/mapper/${folder?.id}`)
@@ -68,7 +69,11 @@ export async function countAllBoards(folders: FolderDB[], boards: BoardDB[]) {
 
 export async function moveBoardAction(data: FormData) {
     const bid = data.get('bid') as BoardDB['id']
-    logToGcp('info', 'action:moveBoardAction invoked', { bid })
+    logToGcp('info', 'action invoked: moveBoardAction', {
+        type: 'server-action',
+        action: 'moveBoardAction',
+        bid,
+    })
 
     const user = await getUserFromSessionCookie()
     if (!user) return redirect('/')
@@ -95,11 +100,17 @@ export async function moveBoardAction(data: FormData) {
 
         revalidatePath('/')
     } catch (e) {
-        logToGcp(
-            'error',
-            `Failed to move board: ${e instanceof Error ? e.message : String(e)}`,
-            { bid },
-        )
+        logToGcp('error', 'action failed: moveBoardAction', {
+            type: 'server-action',
+            action: 'moveBoardAction',
+            bid,
+            errorName: e instanceof Error ? e.name : undefined,
+            errorMessage: e instanceof Error ? e.message : String(e),
+            context: {
+                oldFolderId: oldFolder?.id ?? 'none',
+                newFolderId: newFolderID ?? 'none',
+            },
+        })
         Sentry.captureException(e, {
             extra: {
                 message: 'Error while moving board to new folder',
@@ -110,4 +121,58 @@ export async function moveBoardAction(data: FormData) {
         })
         return handleError(e)
     }
+}
+
+export async function duplicateBoardAction(board: BoardDB) {
+    logToGcp('info', 'action invoked: duplicateBoardAction', {
+        type: 'server-action',
+        action: 'duplicateBoardAction',
+        bid: board.id,
+    })
+
+    const user = await getUserFromSessionCookie()
+    if (!user) return redirect('/')
+
+    const folder = await getFolderForBoard(board.id)
+    if (folder) {
+        const canEdit = await userCanEditFolder(folder.id)
+        if (!canEdit) return redirect('/')
+    }
+
+    const { id: _id, ...duplicationPayload } = board
+
+    let createdBoardId: string
+    try {
+        const createdBoard = await createBoard({
+            ...duplicationPayload,
+            meta: {
+                ...duplicationPayload.meta,
+                title: `${duplicationPayload.meta.title} - duplikat`,
+                fontSize: duplicationPayload.meta?.fontSize ?? 'medium',
+            },
+        })
+        createdBoardId = createdBoard.id
+
+        if (folder) await addBoardIdToFolder(folder.id, createdBoardId)
+        else await addBoardIdToUser(user.uid, createdBoardId)
+
+        revalidatePath('/')
+    } catch (e) {
+        logToGcp('error', 'action failed: duplicateBoardAction', {
+            type: 'server-action',
+            action: 'duplicateBoardAction',
+            bid: board.id,
+            errorName: e instanceof Error ? e.name : undefined,
+            errorMessage: e instanceof Error ? e.message : String(e),
+        })
+        Sentry.captureException(e, {
+            extra: {
+                message: 'Error while duplicating board',
+                boardID: board.id,
+            },
+        })
+        throw e
+    }
+
+    redirect(`/tavler/${createdBoardId}/rediger`)
 }

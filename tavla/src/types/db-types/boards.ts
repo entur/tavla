@@ -32,7 +32,6 @@ const locationSchema = z.object({
 
 const boardWalkingDistanceSchema = z.object({
     distance: z.number().optional(),
-    visible: z.boolean().optional(),
 })
 
 const boardDrivingDistanceSchema = z.object({
@@ -52,40 +51,41 @@ const tileColumnValues = [
 
 const tileColumnSchema = z.enum(tileColumnValues)
 
-const quaySchema = z.object({
+const filterQuaySchema = z.object({
     id: z.string(),
-    whitelistedLines: z.array(z.string()),
+    selectedLines: z.array(z.string()),
 })
 
-const lineWithDirectionSchema = z.object({
-    lineId: z.string(),
-    frontTexts: z.array(z.string()),
+const stopPlaceFilterSchema = z.object({
+    type: z.literal('stopPlaceFilter'),
+    selectedTransportModes: z.array(transportModeSchema),
+    selectedLines: z.array(z.string()),
 })
 
-const boardTileSchema = z.object({
+const quaysFilterSchema = z.object({
+    type: z.literal('quaysFilter'),
+    quays: z.array(filterQuaySchema),
+})
+
+const tileFilterSchema = z.discriminatedUnion('type', [
+    stopPlaceFilterSchema,
+    quaysFilterSchema,
+])
+
+const tileViewModeSchema = z.enum(['default', 'expandNextDeparture'])
+
+export const boardTileSchema = z.object({
     uuid: z.string(),
     name: z.string(),
     stopPlaceId: z.string(),
-    quays: z.array(quaySchema),
-    linesWithDirection: z.array(lineWithDirectionSchema).optional(),
     walkingDistance: boardWalkingDistanceSchema.optional(),
     drivingDistance: boardDrivingDistanceSchema.optional(),
     offset: z.number().optional(),
     displayName: z.string().optional(),
     columns: z.array(tileColumnSchema).optional(),
     county: z.string().optional(),
-
-    /** @deprecated Only kept for backward-compat with unmigrated DB docs */
-    placeId: z.string().optional(),
-
-    /** @deprecated Only kept for backward-compat with unmigrated DB docs */
-    type: z.enum(['stop_place', 'quay']).optional(),
-
-    /** @deprecated Only kept for backward-compat with unmigrated DB docs */
-    whitelistedLines: z.array(z.string()).optional(),
-
-    /** @deprecated Only kept for backward-compat with unmigrated DB docs */
-    whitelistedTransportModes: z.array(transportModeSchema).optional(),
+    filter: tileFilterSchema.optional(),
+    viewMode: tileViewModeSchema.optional(),
 })
 
 const boardFontSizeSchema = z.enum(['small', 'medium', 'large'])
@@ -111,6 +111,7 @@ const transportPaletteSchema = z.enum([
     'default',
     'blue-bus',
     'green-bus',
+    'brakar',
     'atb',
     'fram',
     'reis',
@@ -128,6 +129,7 @@ export const BoardDBSchema = z.object({
     hideClock: z.boolean().optional(),
     customUrl: z.string().optional(),
     isAnonymousBoard: z.boolean().optional(),
+    isDraft: z.boolean().optional(),
     isArrivals: z.boolean().optional(),
     language: boardLanguageSchema.optional(),
 })
@@ -162,4 +164,10 @@ export const TileColumns: Record<TileColumnDB, string> = {
 
 export type BoardTileDB = z.infer<typeof boardTileSchema>
 
-export type LineWithDirectionDB = z.infer<typeof lineWithDirectionSchema>
+export type StopPlaceFilterDB = z.infer<typeof stopPlaceFilterSchema>
+
+export type QuaysFilterDB = z.infer<typeof quaysFilterSchema>
+
+export type TileFilterDB = z.infer<typeof tileFilterSchema>
+
+export type TileViewMode = z.infer<typeof tileViewModeSchema>

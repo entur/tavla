@@ -1,21 +1,25 @@
 'use server'
 import * as Sentry from '@sentry/nextjs'
-import {
-    initializeAdminApp,
-    revokeUserTokenOnLogout,
-} from 'app/(innlogget)/utils/firebase'
-import { getAuth } from 'firebase-admin/auth'
+import { revokeUserTokenOnLogout } from 'app/(innlogget)/utils/firebase'
 import { revalidatePath } from 'next/cache'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { createUser } from 'src/firebase'
+import { adminAuth } from 'src/firebaseAdmin'
+import {
+    addBoardIdToUser,
+    createUser,
+    getBoard,
+    updateBoard,
+} from 'src/firestore'
+import type { BoardDB } from 'src/types/db-types/boards'
 import type { UserDB } from 'src/types/db-types/users'
 import { logToGcp } from 'src/utils/logging'
 
-initializeAdminApp()
-
 export async function logout() {
-    logToGcp('info', 'action:logout invoked')
+    logToGcp('info', 'action invoked: logout', {
+        type: 'server-action',
+        action: 'logout',
+    })
     revokeUserTokenOnLogout()
     ;(await cookies()).delete('session')
     revalidatePath('/')
@@ -23,13 +27,16 @@ export async function logout() {
 }
 
 export async function login(token: string) {
-    logToGcp('info', 'action:login invoked')
+    logToGcp('info', 'action invoked: login', {
+        type: 'server-action',
+        action: 'login',
+    })
     const expiresIn = 60 * 60 * 24 * 10 // Ten days in seconds
-    const sessionCookie = await getAuth().createSessionCookie(token, {
+    const sessionCookie = await adminAuth().createSessionCookie(token, {
         expiresIn: expiresIn * 1000, // Firebase expects the number in milliseconds
     })
 
-    const user = await getAuth().verifySessionCookie(sessionCookie, true)
+    const user = await adminAuth().verifySessionCookie(sessionCookie, true)
     if (!user.email_verified) return 'auth/unverified'
     ;(await cookies()).set({
         name: 'session',
@@ -44,19 +51,61 @@ export async function login(token: string) {
 }
 
 export async function create(uid: UserDB['uid']) {
-    logToGcp('info', 'action:createUser invoked')
+    logToGcp('info', 'action invoked: createUser', {
+        type: 'server-action',
+        action: 'createUser',
+    })
     try {
         await createUser(uid)
     } catch (error) {
-        logToGcp(
-            'error',
-            `Failed to create user: ${error instanceof Error ? error.message : String(error)}`,
-        )
+        logToGcp('error', 'action failed: createUser', {
+            type: 'server-action',
+            action: 'createUser',
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+        })
         Sentry.captureException(error, {
             extra: {
                 message: 'Error while creating new user',
             },
         })
         throw error
+    }
+}
+
+export async function claimBoardForUser(
+    uid: UserDB['uid'],
+    bid: BoardDB['id'],
+): Promise<{ claimed: boolean }> {
+    logToGcp('info', 'action invoked: claimBoardForUser', {
+        type: 'server-action',
+        action: 'claimBoardForUser',
+        bid,
+    })
+    try {
+        const board = await getBoard(bid)
+        if (!board?.isAnonymousBoard && !board?.isDraft)
+            return { claimed: false }
+
+        await addBoardIdToUser(uid, bid)
+        await updateBoard(bid, { isAnonymousBoard: false, isDraft: false })
+        return { claimed: true }
+    } catch (error) {
+        logToGcp('error', 'action failed: claimBoardForUser', {
+            type: 'server-action',
+            action: 'claimBoardForUser',
+            bid,
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+        })
+        Sentry.captureException(error, {
+            extra: {
+                message: 'Error while claiming board for new user',
+                boardID: bid,
+            },
+        })
+        return { claimed: false }
     }
 }

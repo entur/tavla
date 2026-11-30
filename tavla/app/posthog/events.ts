@@ -12,6 +12,7 @@ export const LOCATIONS = {
     BoardPage: 'board_page',
     AdminTable: 'admin_table',
     EditBoardPage: 'edit_board_page',
+    EditBoardWithoutUser: 'edit_board_without_user',
 } as const
 
 type Location = (typeof LOCATIONS)[keyof typeof LOCATIONS]
@@ -85,10 +86,6 @@ export type EventMap = {
         | (WithLocation<typeof LOCATIONS.UserModal> & {
               context: TLoginPage
           })
-    board_share_started: undefined
-    board_share_selected: undefined
-    board_share_cancelled: undefined
-
     /* Oversikt */
     board_create_started: WithLocation<
         typeof LOCATIONS.Admin | typeof LOCATIONS.Folder
@@ -187,9 +184,20 @@ export type EventMap = {
         typeof LOCATIONS.BoardPage | typeof LOCATIONS.AdminTable
     >
 
+    board_duplicated: WithLocation<typeof LOCATIONS.AdminTable>
+
     board_published: WithLocation<
         typeof LOCATIONS.BoardPage | typeof LOCATIONS.EditBoardPage
     >
+
+    draft_board_publish_started: WithLocation<
+        typeof LOCATIONS.EditBoardWithoutUser
+    >
+    draft_board_published: WithLocation<typeof LOCATIONS.EditBoardWithoutUser>
+    draft_board_publish_cancelled: WithLocation<
+        typeof LOCATIONS.EditBoardWithoutUser
+    >
+    draft_board_claimed: WithLocation<typeof LOCATIONS.UserModal>
 
     custom_url_modal_closed: WithLocation<
         typeof LOCATIONS.BoardPage | typeof LOCATIONS.EditBoardPage
@@ -204,9 +212,15 @@ export type EventMap = {
         typeof LOCATIONS.BoardPage | typeof LOCATIONS.EditBoardPage
     >
 
-    board_name_edit_started: WithLocation<typeof LOCATIONS.EditBoardPage>
-    board_name_saved: WithLocation<typeof LOCATIONS.EditBoardPage>
-    board_name_edit_cancelled: WithLocation<typeof LOCATIONS.EditBoardPage> & {
+    board_name_edit_started: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    >
+    board_name_saved: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    >
+    board_name_edit_cancelled: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    > & {
         method: 'dismissed' | 'cancel_button'
     }
 
@@ -214,18 +228,21 @@ export type EventMap = {
         | typeof LOCATIONS.BoardPage
         | typeof LOCATIONS.BoardWithoutUser
         | typeof LOCATIONS.EditBoardPage
+        | typeof LOCATIONS.EditBoardWithoutUser
     >
 
     stop_place_edit_started: WithLocation<
         | typeof LOCATIONS.BoardPage
         | typeof LOCATIONS.BoardWithoutUser
         | typeof LOCATIONS.EditBoardPage
+        | typeof LOCATIONS.EditBoardWithoutUser
     >
 
     stop_place_edit_cancelled: WithLocation<
         | typeof LOCATIONS.BoardPage
         | typeof LOCATIONS.BoardWithoutUser
         | typeof LOCATIONS.EditBoardPage
+        | typeof LOCATIONS.EditBoardWithoutUser
     > & {
         unsavedChanges: boolean
     }
@@ -235,15 +252,20 @@ export type EventMap = {
     >
 
     stop_place_edit_interaction: WithLocation<
-        typeof LOCATIONS.BoardPage | typeof LOCATIONS.BoardWithoutUser
+        | typeof LOCATIONS.BoardPage
+        | typeof LOCATIONS.BoardWithoutUser
+        | typeof LOCATIONS.EditBoardPage
+        | typeof LOCATIONS.EditBoardWithoutUser
     > & {
         field:
             | 'name'
             | 'offset'
             | 'offset_walking_dist'
             | 'columns'
-            | 'lines'
-            | 'transport_mode_filter'
+            | 'view_mode'
+            | 'quays_filter'
+            | 'stop_place_filter'
+            | 'filter_mode'
         action:
             | 'changed'
             | 'toggled_on'
@@ -252,6 +274,8 @@ export type EventMap = {
             | 'cleared'
             | 'opened'
             | 'closed'
+            | 'select_all_groups'
+            | 'cleared_groups'
         column_value:
             | 'eta'
             | 'arrival'
@@ -265,20 +289,33 @@ export type EventMap = {
     }
 
     stop_place_edit_saved: WithLocation<
-        typeof LOCATIONS.BoardPage | typeof LOCATIONS.BoardWithoutUser
+        | typeof LOCATIONS.BoardPage
+        | typeof LOCATIONS.BoardWithoutUser
+        | typeof LOCATIONS.EditBoardPage
+        | typeof LOCATIONS.EditBoardWithoutUser
     > & {
         name: boolean
         offset: boolean
         offset_walking_dist: boolean
         columns: boolean
-        lines: boolean
-        transport_mode_filter: boolean
+        view_mode: boolean
+        quays_filter: boolean
+        stop_place_filter: boolean
+        filter_mode: boolean
     }
+
+    stop_place_moved: WithLocation<
+        | typeof LOCATIONS.BoardPage
+        | typeof LOCATIONS.BoardWithoutUser
+        | typeof LOCATIONS.EditBoardPage
+        | typeof LOCATIONS.EditBoardWithoutUser
+    >
 
     stop_place_add_interaction: WithLocation<
         | typeof LOCATIONS.BoardPage
         | typeof LOCATIONS.BoardWithoutUser
         | typeof LOCATIONS.EditBoardPage
+        | typeof LOCATIONS.EditBoardWithoutUser
     > &
         (
             | {
@@ -302,6 +339,7 @@ export type EventMap = {
         | typeof LOCATIONS.BoardPage
         | typeof LOCATIONS.BoardWithoutUser
         | typeof LOCATIONS.EditBoardPage
+        | typeof LOCATIONS.EditBoardWithoutUser
     > & {
         county_count?: number
         typeOfPlace: TypeOfPlace
@@ -309,7 +347,9 @@ export type EventMap = {
     }
 
     board_settings_changed: {
-        location?: typeof LOCATIONS.EditBoardPage
+        location?:
+            | typeof LOCATIONS.EditBoardPage
+            | typeof LOCATIONS.EditBoardWithoutUser
         setting:
             | 'view_type'
             | 'theme'
@@ -331,6 +371,7 @@ export type EventMap = {
             | 'default'
             | 'blue-bus'
             | 'green-bus'
+            | 'brakar'
             | 'atb'
             | 'fram'
             | 'reis'
@@ -339,6 +380,12 @@ export type EventMap = {
             | 'logo'
             | 'nb'
             | 'en'
+    }
+
+    view_mode_changed: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    > & {
+        value: 'Liggende' | 'Stående'
     }
 
     /* FAQ */
@@ -360,6 +407,7 @@ export type EventMap = {
     cookie_settings_opened: WithLocation<typeof LOCATIONS.Footer>
     github_link_clicked: WithLocation<typeof LOCATIONS.Footer>
     survey_set_up_board: undefined
+    survey_settings_beta: undefined
 }
 export type NoProps = undefined
 

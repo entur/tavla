@@ -10,7 +10,7 @@
     --rail-color: var(--standard-train);
     --taxi-color: var(--standard-taxi);
     --tram-color: var(--standard-tram);
-    --unknown-color: var(--standard-walk);
+    --unknown-color: var(--basecolors-shape-disabled);
     --water-color: var(--standard-ferry);
 }
 
@@ -48,7 +48,7 @@
     --mobility-color: var(--standard-mobility);
     --taxi-color: var(--standard-taxi);
     --tram-color: var(--standard-tram);
-    --unknown-color: var(--standard-walk);
+    --unknown-color: var(--basecolors-shape-disabled);
     --water-color: var(--standard-ferry);
 }
 
@@ -91,7 +91,7 @@
     --rail-color: var(--standard-train);
     --taxi-color: var(--standard-taxi);
     --tram-color: var(--standard-tram);
-    --unknown-color: var(--standard-walk);
+    --unknown-color: var(--basecolors-shape-disabled);
     --water-color: var(--standard-ferry);
 }
 
@@ -140,7 +140,7 @@
     --tram-color-transparent: rgba(96, 128, 0, 0.15);
     --metro-color-transparent: rgba(148, 56, 148, 0.15);
     --taxi-color-transparent: rgba(76, 26, 76, 0.15);
-    --unknown-color: var(--standard-walk);
+    --unknown-color: var(--basecolors-shape-disabled);
 }
 
 [data-theme="dark"][data-transport-palette="atb"] {
@@ -193,7 +193,7 @@
     --tram-color-transparent: rgba(103, 103, 103, 0.15);
     --metro-color-transparent: rgba(103, 103, 103, 0.15);
     --taxi-color-transparent: rgba(149, 107, 119, 0.15);
-    --unknown-color: var(--standard-walk);
+    --unknown-color: var(--basecolors-shape-disabled);
 }
 
 [data-theme="dark"][data-transport-palette="fram"] {
@@ -236,7 +236,7 @@
     --rail-color-transparent: rgba(189, 54, 133, 0.15);
     --water-color-transparent: rgba(65, 128, 131, 0.15);
     --air-color-transparent: rgba(55, 66, 74, 0.15);
-    --unknown-color: var(--standard-walk);
+    --unknown-color: var(--basecolors-shape-disabled);
 }
 
 [data-theme="dark"][data-transport-palette="svipper"] {
@@ -258,8 +258,7 @@
 /* Reis palette */
 [data-transport-palette="reis"] {
     --bus-color: #004d61;
-    --regional-bus-color: #004d61;
-    --regional-bus-color-transparent: rgba(0, 77, 97, 0.15);
+    --regional-bus-color: #6b7d2e;
     --coach-color: #6b7d2e;
     --rail-color: #8a61c2;
     --water-color: #2b71b3;
@@ -269,7 +268,9 @@
     --metro-color: #8a61c2;
     --taxi-color: #707070;
     --tram-color: #004d61;
+
     --bus-color-transparent: rgba(0, 77, 97, 0.15);
+    --regional-bus-color-transparent: rgba(107, 125, 46, 0.15);
     --coach-color-transparent: rgba(107, 125, 46, 0.15);
     --rail-color-transparent: rgba(138, 97, 194, 0.15);
     --water-color-transparent: rgba(43, 113, 179, 0.15);
@@ -279,12 +280,11 @@
     --tram-color-transparent: rgba(0, 77, 97, 0.15);
     --metro-color-transparent: rgba(138, 97, 194, 0.15);
     --taxi-color-transparent: rgba(112, 112, 112, 0.15);
-    --unknown-color: var(--standard-walk);
+    --unknown-color: var(--basecolors-shape-disabled);
 }
 [data-theme="dark"][data-transport-palette="reis"] {
     --bus-color: #38a4bf;
-    --regional-bus-color: #38a4bf;
-    --regional-bus-color-transparent: rgba(56, 164, 191, 0.15);
+    --regional-bus-color: #809537;
     --coach-color: #809537;
     --rail-color: #a281ce;
     --water-color: #5ca1e3;
@@ -294,7 +294,9 @@
     --metro-color: #a281ce;
     --taxi-color: #b3bec4;
     --tram-color: #38a4bf;
+
     --bus-color-transparent: rgba(56, 164, 191, 0.15);
+    --regional-bus-color-transparent: rgba(128, 149, 55, 0.15);
     --coach-color-transparent: rgba(128, 149, 55, 0.15);
     --rail-color-transparent: rgba(162, 129, 206, 0.15);
     --water-color-transparent: rgba(92, 161, 227, 0.15);
@@ -304,5 +306,57 @@
     --tram-color-transparent: rgba(56, 164, 191, 0.15);
     --metro-color-transparent: rgba(162, 129, 206, 0.15);
     --taxi-color-transparent: rgba(179, 190, 196, 0.15);
+    --unknown-color: var(--dark-walk);
+}
+
+/* Brakar palette */
+[data-transport-palette="brakar"] {
+    --bus-color: #8b2745;
+    --regional-bus-color: #464646;
+    --regional-bus-color-transparent: rgba(70, 70, 70, 0.15);
+    --coach-color: #464646;
+    --rail-color: #00367f;
+    --water-color: #443d91;
+    --air-color: #464646;
+    --cableway-color: #8b2745;
+    --funicular-color: #8b2745;
+    --metro-color: #00367f;
+    --taxi-color: #461423;
+    --tram-color: #8b2745;
+    --bus-color-transparent: rgba(139, 39, 69, 0.15);
+    --coach-color-transparent: rgba(70, 70, 70, 0.15);
+    --rail-color-transparent: rgba(0, 54, 127, 0.15);
+    --water-color-transparent: rgba(68, 61, 145, 0.15);
+    --air-color-transparent: rgba(70, 70, 70, 0.15);
+    --cableway-color-transparent: rgba(139, 39, 69, 0.15);
+    --funicular-color-transparent: rgba(139, 39, 69, 0.15);
+    --tram-color-transparent: rgba(139, 39, 69, 0.15);
+    --metro-color-transparent: rgba(0, 54, 127, 0.15);
+    --taxi-color-transparent: rgba(70, 20, 35, 0.15);
+    --unknown-color: var(--basecolors-shape-disabled);
+}
+[data-theme="dark"][data-transport-palette="brakar"] {
+    --bus-color: #fcdf3d;
+    --regional-bus-color: #efefef;
+    --regional-bus-color-transparent: rgba(239, 239, 239, 0.15);
+    --coach-color: #efefef;
+    --rail-color: #60a2d7;
+    --water-color: #b0dff5;
+    --air-color: #efefef;
+    --cableway-color: #fcdf3d;
+    --funicular-color: #fcdf3d;
+    --metro-color: #60a2d7;
+    --taxi-color: #b97d8f;
+    --tram-color: #fcdf3d;
+    --bus-color-transparent: rgba(252, 223, 61, 0.15);
+    --coach-color-transparent: rgba(239, 239, 239, 0.15);
+    --rail-color-transparent: rgba(96, 162, 215, 0.15);
+    --water-color-transparent: rgba(176, 223, 245, 0.15);
+    --air-color-transparent: rgba(239, 239, 239, 0.15);
+    --cableway-color-transparent: rgba(252, 223, 61, 0.15);
+    --funicular-color-transparent: rgba(252, 223, 61, 0.15);
+    --tram-color-transparent: rgba(252, 223, 61, 0.15);
+    --metro-color-transparent: rgba(96, 162, 215, 0.15);
+    --taxi-color-transparent: rgba(185, 125, 143, 0.15);
     --unknown-color: var(--dark-walk);
 }

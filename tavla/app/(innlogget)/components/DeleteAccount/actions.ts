@@ -11,7 +11,7 @@ import {
 } from 'app/(innlogget)/utils/firebase'
 import { getFormFeedbackForError } from 'app/(innlogget)/utils/forms'
 import { getUserFromSessionCookie } from 'app/(innlogget)/utils/server'
-import { getAuth } from 'firebase-admin/auth'
+import { adminAuth } from 'src/firebaseAdmin'
 import { logToGcp } from 'src/utils/logging'
 import { logout } from '../Login/actions'
 
@@ -20,9 +20,12 @@ export async function deleteAccount(data: FormData) {
     if (!user?.uid) {
         return getFormFeedbackForError('auth/operation-not-allowed')
     }
-    logToGcp('info', 'action:deleteAccount invoked')
+    logToGcp('info', 'action invoked: deleteAccount', {
+        type: 'server-action',
+        action: 'deleteAccount',
+    })
 
-    const userObject = await getAuth().getUser(user.uid)
+    const userObject = await adminAuth().getUser(user.uid)
     const confirmEmail = data.get('confirmEmail') as string
     if (userObject.email !== confirmEmail) {
         return getFormFeedbackForError('delete/email-mismatch')
@@ -35,10 +38,13 @@ export async function deleteAccount(data: FormData) {
         await deleteUserFromFirestore()
         await deleteUserFromFirebaseAuth()
     } catch (error) {
-        logToGcp(
-            'error',
-            `Failed to delete account for user: ${error instanceof Error ? error.message : String(error)}`,
-        )
+        logToGcp('error', 'action failed: deleteAccount', {
+            type: 'server-action',
+            action: 'deleteAccount',
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+        })
         Sentry.captureException(error, {
             extra: {
                 message: 'Error while deleting user account',

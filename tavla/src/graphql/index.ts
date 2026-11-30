@@ -86,12 +86,32 @@ export const LinesFragment = new TypedDocumentString(`
   }
 }
     `, {"fragmentName":"lines"}) as unknown as TypedDocumentString<Types.TLinesFragment, unknown>;
+export const QuayFragment = new TypedDocumentString(`
+    fragment quay on Quay {
+  id
+  publicCode
+  name
+  description
+  stopPlace {
+    transportMode
+  }
+  ...lines
+}
+    fragment lines on Quay {
+  lines {
+    id
+    publicCode
+    name
+    transportMode
+    transportSubmode
+  }
+}`, {"fragmentName":"quay"}) as unknown as TypedDocumentString<Types.TQuayFragment, unknown>;
 export const DriveDistanceQuery = new TypedDocumentString(`
     query driveDistance($from: InputCoordinates!, $to: InputCoordinates!) {
   trip(
-    from: {coordinates: $from}
-    to: {coordinates: $to}
-    modes: {directMode: car, transportModes: []}
+    from: { coordinates: $from }
+    to: { coordinates: $to }
+    modes: { directMode: car, transportModes: [] }
   ) {
     tripPatterns {
       duration
@@ -120,7 +140,7 @@ export const GetQuayQuery = new TypedDocumentString(`
     estimatedCalls(
       numberOfDepartures: $numberOfDepartures
       whiteListedModes: $whitelistedTransportModes
-      whiteListed: {lines: $whitelistedLines}
+      whiteListed: { lines: $whitelistedLines }
       includeCancelledTrips: true
       startTime: $startTime
     ) {
@@ -272,7 +292,7 @@ export const StopPlaceQuery = new TypedDocumentString(`
     estimatedCalls(
       numberOfDepartures: $numberOfDepartures
       whiteListedModes: $whitelistedTransportModes
-      whiteListed: {lines: $whitelistedLines}
+      whiteListed: { lines: $whitelistedLines }
       includeCancelledTrips: true
       startTime: $startTime
     ) {
@@ -334,19 +354,19 @@ export const StopPlaceCoordinatesQuery = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<Types.TStopPlaceCoordinatesQuery, Types.TStopPlaceCoordinatesQueryVariables>;
-export const StopPlaceEditQuery = new TypedDocumentString(`
-    query stopPlaceEdit($placeId: String!) {
-  stopPlace(id: $placeId) {
+export const StopPlaceNameQuery = new TypedDocumentString(`
+    query StopPlaceName($id: String!) {
+  stopPlace(id: $id) {
     name
+    id
+  }
+}
+    `) as unknown as TypedDocumentString<Types.TStopPlaceNameQuery, Types.TStopPlaceNameQueryVariables>;
+export const StopPlaceQuaysQuery = new TypedDocumentString(`
+    query stopPlaceQuays($placeId: String!) {
+  stopPlace(id: $placeId) {
     quays {
-      id
-      publicCode
-      name
-      description
-      stopPlace {
-        transportMode
-      }
-      ...lines
+      ...quay
     }
   }
 }
@@ -358,15 +378,17 @@ export const StopPlaceEditQuery = new TypedDocumentString(`
     transportMode
     transportSubmode
   }
-}`) as unknown as TypedDocumentString<Types.TStopPlaceEditQuery, Types.TStopPlaceEditQueryVariables>;
-export const StopPlaceNameQuery = new TypedDocumentString(`
-    query StopPlaceName($id: String!) {
-  stopPlace(id: $id) {
-    name
-    id
-  }
 }
-    `) as unknown as TypedDocumentString<Types.TStopPlaceNameQuery, Types.TStopPlaceNameQueryVariables>;
+fragment quay on Quay {
+  id
+  publicCode
+  name
+  description
+  stopPlace {
+    transportMode
+  }
+  ...lines
+}`) as unknown as TypedDocumentString<Types.TStopPlaceQuaysQuery, Types.TStopPlaceQuaysQueryVariables>;
 export const StopPlacesHaveDeparturesQuery = new TypedDocumentString(`
     query StopPlacesHaveDepartures($ids: [String]) {
   stopPlaces(ids: $ids) {
@@ -383,9 +405,9 @@ export const StopPlacesHaveDeparturesQuery = new TypedDocumentString(`
 export const WalkDistanceQuery = new TypedDocumentString(`
     query walkDistance($from: InputCoordinates!, $to: InputCoordinates!) {
   trip(
-    from: {coordinates: $from}
-    to: {coordinates: $to}
-    modes: {directMode: foot, transportModes: []}
+    from: { coordinates: $from }
+    to: { coordinates: $to }
+    modes: { directMode: foot, transportModes: [] }
   ) {
     tripPatterns {
       duration

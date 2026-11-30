@@ -7,6 +7,8 @@ Tavla bruker to separate loggingsystemer som dekker ulike behov:
 
 I tillegg eksponerer Rust-backenden Prometheus-metrikker som kan hentes inn i Grafana.
 
+Alarmene som bygger på disse loggene er beskrevet i [monitorering.md](monitorering.md).
+
 ---
 
 ## 1. Strukturert logging til GCP (`logToGcp`)
@@ -22,15 +24,14 @@ I lokalt utviklingsmiljø (`NODE_ENV=development`) skrives loggene til konsollen
 ```typescript
 import { logToGcp } from 'src/utils/logging'
 
-await logToGcp(level: LogLevel, message: string, extra: LogExtra?, type?: LogType)
+await logToGcp(level: LogLevel, message: string, fields?: LogFields)
 ```
 
-| Parameter | Type                 | Beskrivelse                                                                            |
-|-----------|----------------------|----------------------------------------------------------------------------------------|
-| `level` | `LogLevel`           | Alvorlighetsgrad                                                                       |
-| `message` | `string`             | Loggmeldingen – format bestemmer `type` automatisk (se under)                          |
-| `extra` | `LogExtra` (valgfri) | Ekstre felter og informasjon                                                           |
-| `type` | `LogType` (valgfri)  | Overstyrer automatisk typedeteksjon; bruk `'tavla-visning'` for feil fra visningsappen |
+| Parameter | Type                  | Beskrivelse                                                        |
+|-----------|-----------------------|---------------------------------------------------------------------|
+| `level` | `LogLevel`              | Alvorlighetsgrad                                                     |
+| `message` | `string`              | Fast, variabel-fri loggmelding – samme tekst hver gang samme hendelse inntreffer |
+| `fields` | `LogFields` (valgfri) | Alle strukturerte felter for hendelsen, inkludert `type`             |
 
 ### GCP loggnivåer
 
@@ -41,68 +42,56 @@ await logToGcp(level: LogLevel, message: string, extra: LogExtra?, type?: LogTyp
 | `warning` | Uventede men håndterbare tilstander (f.eks. 4xx-statuskoder, rate-limiting) |
 | `error` | Feil som krever oppmerksomhet (5xx-statuskoder, unntak, timeout) |
 
-### Automatisk typedeteksjon fra meldingsformat
+### Regelen: variabler i `fields`, aldri i `message`
 
-`logToGcp` analyserer meldingsteksten og setter `type`-feltet i loggen automatisk. Bruk disse konvensjonene konsekvent:
-
-#### Server Actions – `type: "server-action"`
-
-Meldinger som starter med `action:` registreres som server actions.
+`message` skal alltid være en fast streng – ingen interpolerte verdier (id-er, statuskoder, feiltekst, URL-er osv.). All variasjon hører hjemme i `fields`. Dette gjør at `jsonPayload.message` selv blir en lav-kardinalitets-verdi du kan gruppere/aggregere på (nyttig f.eks. i GCP Error Reporting), mens de faktiske verdiene blir filtrerbare egne felt i stedet for fritekst.
 
 ```typescript
-logToGcp('info', 'action:deleteBoard invoked', { bid: boardId })
-logToGcp('error', 'action:createFolder failed', { folderId })
+// Ikke slik – variabler i meldingsteksten:
+logToGcp('warning', `POST /api/upload: status=403 folderid=${folderid}`)
+
+// Slik – fast melding, variabler som felt:
+logToGcp('warning', 'upload rejected: unauthorized', {
+    type: 'http',
+    method: 'POST',
+    path: '/api/upload',
+    status: 403,
+    folderId: folderid,
+})
 ```
 
-Resulterende JSON-payload:
+`type` settes alltid eksplisitt av kalleren – det utledes ikke lenger fra meldingsteksten.
 
-```json
-{
-  "type": "server-action",
-  "action": "deleteBoard",
-  "message": "action:deleteBoard invoked",
-  "bid": "<board-id>"
-}
-```
+**Unntak fra regelen:** verdier fra en liten, lukket, kodebestemt mengde (som ikke vokser med brukerdata) kan trygt inkluderes i meldingen for gruppering – f.eks. action-navn eller en enum som `errorCode`. Det er forskjellig fra en id, feiltekst eller annen fritekst, som alltid skal være et eget felt.
 
-#### HTTP-endepunkter – `type: "http"`
+#### Server actions – `type: 'server-action'`
 
-Meldinger som starter med en HTTP-metode (`GET`, `POST`, `PUT`, `DELETE`, `PATCH`) etterfulgt av et mellomrom.
+Meldingen inkluderer action-navnet slik at man kan gruppere/skumme per action i Log Explorer, i tillegg til at det ligger i `action`-feltet for presis filtrering.
 
 ```typescript
-logToGcp('warning', 'POST /api/upload: status=401 reason=invalid-token')
-logToGcp('info', 'POST /api/upload: status=200', { folderId })
+logToGcp('info', 'action invoked: deleteBoard', { type: 'server-action', action: 'deleteBoard', bid: boardId })
+logToGcp('error', 'action failed: createFolder', { type: 'server-action', action: 'createFolder', folderId })
 ```
 
-Resulterende JSON-payload:
-
-```json
-{
-  "type": "http",
-  "method": "POST",
-  "status": 401,
-  "message": "POST /api/upload: status=401 reason=invalid-token"
-}
-```
-
-#### GraphQL-kall – `type: "graphql"`
-
-Meldinger som starter med `GraphQL ` etterfulgt av endepunktnavnet.
+#### HTTP-endepunkter – `type: 'http'`
 
 ```typescript
-logToGcp('info', 'GraphQL journey-planner: status=200')
-logToGcp('error', 'GraphQL journey-planner: status=500')
+logToGcp('warning', 'upload rejected: invalid token', {
+    type: 'http',
+    method: 'POST',
+    path: '/api/upload',
+    status: 401,
+})
 ```
 
-Resulterende JSON-payload:
+#### GraphQL-kall – `type: 'graphql'`
 
-```json
-{
-  "type": "graphql",
-  "endpoint": "journey-planner",
-  "status": 200,
-  "message": "GraphQL journey-planner: status=200"
-}
+```typescript
+logToGcp('info', 'graphql request completed', {
+    type: 'graphql',
+    endpoint: 'journey-planner',
+    status: 200,
+})
 ```
 
 Loggnivå settes automatisk i GraphQL-fetcheren basert på statuskode:
@@ -110,26 +99,61 @@ Loggnivå settes automatisk i GraphQL-fetcheren basert på statuskode:
 - 4xx → `warning`
 - 5xx → `error`
 
-#### Feil fra tavla-visning – `type: "tavla-visning"`
+#### Firestore-tilgang – `type: 'firestore'`
 
-Brukes kun via `/api/report-error`-endepunktet (se seksjon 3). Send eksplisitt `type`-parameter.
+Brukes i `src/firestore.ts` for feil/valideringsfeil i selve Firestore-tilgangen, uavhengig av om kalleren er en server action, et API-endepunkt eller en Server Component. Feilen oppstår i data-laget, ikke hos kalleren, så den klassifiseres deretter i stedet for å gjette seg til kallerens type.
 
 ```typescript
-logToGcp('error', `[tavla-visning] ${errorCode} reported from ${boardId} with message: ${message}`, extra, 'tavla-visning')
+logToGcp('error', 'fetching board from firebase failed', {
+    type: 'firestore',
+    bid,
+    errorName: error instanceof Error ? error.name : undefined,
+    errorMessage: error instanceof Error ? error.message : String(error),
+})
 ```
 
-### `LogExtra`-felter
+Funksjonene i `src/firestore.ts` kaster feilen videre etter at de har logget den, og kalleren logger den på nytt som `server-action` eller `http`. Én Firestore-feil gir altså to `error`-oppføringer. Tell bare én av typene når du teller feil.
 
-Ekstra strukturerte felter som sendes med loggen for enkel filtrering:
+#### Hendelser fra tavla-visning – `type: "tavla-visning"`
+
+Brukes via `/api/report-log`-endepunktet (se seksjon 3). Send eksplisitt `type`-parameter. Via `/api/report-log` er `level` oppgitt av kalleren (kan være `debug`/`info`/`warning`/`error`).
+
+```typescript
+logToGcp(level, `[tavla-visning] ${code}`, {
+    type: 'tavla-visning',
+    method: 'POST',
+    path: '/api/report-log',
+    bid: boardId,
+    errorCode: code,
+    errorName,
+    errorMessage: message,
+    userAgent,
+    online,
+    timestamp,
+})
+```
+
+Hvilke koder tavla-visning sender, og hvor ofte, står i [seksjon 3](#hva-tavla-visning-sender-og-hvor-ofte).
+
+### `LogFields`-felter
 
 | Felt | Type | Beskrivelse |
 |------|------|-------------|
+| `type` | `LogType` | `'server-action'` \| `'http'` \| `'graphql'` \| `'firestore'` \| `'tavla-visning'` |
+| `action` | `string` | Navn på server action |
+| `method` | `string` | HTTP-metode |
+| `endpoint` | `string` | GraphQL-endepunktnavn |
+| `status` | `number` | HTTP-statuskode |
 | `bid` | `string` | Tavle-ID |
 | `folderId` | `string` | Mappe-ID |
-| `status` | `number` | HTTP-statuskode |
 | `path` | `string` | URL-sti |
 | `errorCode` | `string` | Applikasjonsspesifikk feilkode |
+| `errorName` | `string` | `error.name` – bruk alltid dette i stedet for å sende hele feilobjektet |
+| `errorMessage` | `string` | `error.message` |
 | `userAgent` | `string` | User-agent-streng fra forespørselen |
+| `online` | `boolean` | `navigator.onLine` på klienten, sendt inn via `/api/report-log` |
+| `timestamp` | `number` | Opprinnelig klient-tidspunkt (ms) for når hendelsen faktisk skjedde, sendt inn via `/api/report-log` for logger. Brukes som loggoppføringens `timestamp` i GCP i stedet for mottakstidspunktet |
+| `context` | `Record<string, string \| number \| boolean>` | Ekstra felt for felter som ikke passer i de faste feltene over |
 
 ### Sikkerhet mot log injection
 
@@ -146,9 +170,9 @@ Alle verdier saniteres før logging: linjeskift (`\r`, `\n`, Unicode-linjeskille
 import { logToGcp } from 'src/utils/logging'
 
 export async function deleteBoard(bid: string) {
-    logToGcp('info', 'action:deleteBoard invoked', { bid })
+    logToGcp('info', 'action invoked: deleteBoard', { type: 'server-action', action: 'deleteBoard', bid })
     // ...
-    logToGcp('error', 'action:deleteBoard failed', { bid })
+    logToGcp('error', 'action failed: deleteBoard', { type: 'server-action', action: 'deleteBoard', bid })
 }
 ```
 
@@ -159,9 +183,21 @@ import { logToGcp } from 'src/utils/logging'
 
 export async function POST(req: NextRequest) {
     // ...
-    logToGcp('warning', 'POST /api/mitt-endepunkt: status=403', { bid: boardId })
+    logToGcp('warning', 'request rejected: forbidden', {
+        type: 'http',
+        method: 'POST',
+        path: '/api/mitt-endepunkt',
+        status: 403,
+        bid: boardId,
+    })
     // ...
-    logToGcp('info', 'POST /api/mitt-endepunkt: status=200', { bid: boardId })
+    logToGcp('info', 'request succeeded', {
+        type: 'http',
+        method: 'POST',
+        path: '/api/mitt-endepunkt',
+        status: 200,
+        bid: boardId,
+    })
 }
 ```
 
@@ -171,43 +207,69 @@ Se `tavla/app/api/upload/route.ts` for et godt eksempel: hvert mulige utfall (40
 
 ---
 
-## 3. Feilrapportering fra tavla-visning
+## 3. Rapportering fra tavla-visning (feil og hendelser)
 
-Siden tavla-visning er en separat applikasjon uten tilgang til Firebase Auth eller GCP-credentials, rapporterer den feil via et åpent HTTP-endepunkt.
+Siden tavla-visning er en separat applikasjon uten tilgang til Firebase Auth eller GCP-credentials, rapporterer den feil og hendelser via åpne HTTP-endepunkter.
 
-### Endepunkt
+### Hva tavla-visning sender, og hvor ofte
+
+Koden ligger i `src/Shared/utils/report.ts` i tavla-visning. Kodene havner i `errorCode`-feltet i loggen.
+
+| Kode | Nivå | Når den sendes |
+|------|------|----------------|
+| `fetch_journey_planner` | `info` / `error` | Etter hvert kall til journey-planner. Spørringene poller hvert 30. sekund, så volumet avhenger av antall tiles, ikke bare antall tavler. Dette er det klart største volumet. |
+| `fetch_board` | `info` / `error` | Én gang per sidelasting, når tavla hentes fra `/api/board`. Alt som ikke er `res.ok` rapporteres som feil, også 404. |
+| `showing_cached_data` | `warning` | Når en tile ikke får hentet nye data, men viser mellomlagrede avganger som ikke er utløpt. |
+| `error_screen_cache_expired` | `error` | Når en tile ikke får hentet nye data, og alle mellomlagrede avganger er utløpt, så tilen viser feilskjerm. |
+| `display_error` | `error` | Når en ErrorBoundary fanger en renderingsfeil. |
+
+Dette er nyttig å vite når man teller eller lager alarmer på disse loggene:
+
+- **`online` sendes bare ved feil.** `reportError` tar med `navigator.onLine`, `reportSuccess` gjør det ikke. Vil du fjerne feil fra skjermer som er offline, bruk `COALESCE(BOOL(json_payload.online), TRUE)` i BigQuery. Ellers forsvinner alle suksessradene. En offline skjerm gir rundt 120 `fetch_journey_planner`-feil i timen.
+- **Logger fra en offline skjerm kommer forsinket.** Hvis sendingen feiler, legges loggen i kø og sendes senere, med `timestamp` satt til det opprinnelige tidspunktet. Loggoppføringen havner da bakover i tid, så de siste minuttene er ikke komplette.
+- **`fetch_board` fra klienten har mer støy enn serverloggen.** For feil ved henting av tavler gir `type: 'http'` med `path: '/api/board'` et renere bilde. Den skiller 404 (`warning`) fra serverfeil (`error`).
+
+### 3.1 `/api/report-log` (nåværende)
+
+Generalisert endepunkt som støtter alle logg-nivåer, ikke bare feil.
+
+#### Endepunkt
 
 ```
-POST https://tavla.entur.no/api/report-error
+POST https://tavla.entur.no/api/report-log
 ```
 
-### Bruk fra tavla-visning
+#### Bruk fra tavla-visning
 
 ```typescript
-fetch('https://tavla.entur.no/api/report-error', {
+fetch('https://tavla.entur.no/api/report-log', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-        boardId: '<20-tegns alfanumerisk ID>',
-        errorCode: 'display_error', // eller 'unknown', 'fetch_journey_planner', 'fetch_board'
-        message: '<feilmelding>',
+        boardId: '<20-tegns alfanumerisk ID, eller NSR:Quay:... / NSR:StopPlace:...>',
+        level: 'info', // 'debug' | 'info' | 'warning' | 'error'
+        code: 'fetch_board', // eller 'fetch_journey_planner', 'display_error', 'showing_cached_data', 'error_screen_cache_expired', 'unknown' – utvides etter behov
+        message: '<melding>',
+        errorName: 'TypeError', // valgfri
+        online: true, // valgfri – navigator.onLine på klienten
+        timestamp: Date.now(), // valgfri – originalt tidspunkt, brukt ved batchede logger
     }),
 }).catch(() => {}) // fire-and-forget
 ```
 
-### Sikkerhetstiltak
+#### Sikkerhetstiltak
 
 Endepunktet er åpent, men beskyttet med flere lag:
 
 | Tiltak | Detalj |
 |--------|--------|
-| **Zod-validering** | `boardId` må matche `^[A-Za-z0-9]{20}$`, `errorCode` er fast enum, `message` er en streng |
-| **Content-Length** | Avviser forespørsler over 500 bytes |
-| **Rate-limiting per IP** | Maks 100 forespørsler/minutt per IP-adresse |
-| **Rate-limiting per tavle** | Maks 5 forespørsler/minutt per `boardId` |
+| **Zod-validering** | `boardId` må matche `^[A-Za-z0-9]{20}$` eller `^NSR:(Quay\|StopPlace):\d+$` (case-insensitive), `level` og `code` er faste enums, `message` er en streng, `errorName` (valgfri streng), `online` (valgfri boolean) og `timestamp` (valgfritt positivt heltall) |
+| **Content-Length** | Avviser forespørsler over 520 bytes |
+| **Rate-limiting per IP** | Maks 150 forespørsler/minutt per IP-adresse, gjelder alle nivåer |
+| **Rate-limiting per tavle** | Maks 50 forespørsler/minutt per `boardId`, gjelder alle nivåer |
 | **CORS** | Kun `vis-tavla.entur.no` og `vis-tavla.dev.entur.no` (pluss localhost i dev) |
 
-Rate-limitene lever i minnet på hvert pod og er ikke delte på tvers av instanser – de er per-instans LRU-begrensere.
+Samme grense gjelder uansett nivå (`debug`/`info`/`warning`/`error`) – det finnes ingen egen, romsligere grense for høyfrekvente info/debug-hendelser. Når grensen nås logges det en `warning` til GCP (`jsonPayload.type="tavla-visning"`, meldingen inneholder `rate limited`), slik at faktisk trafikkmønster blir synlig og kan brukes til å justere grensene senere. Selve 429-svaret rammer alle nivåer likt. Rate-limitene lever i minnet på hvert pod og er ikke delte på tvers av instanser – de er per-instans LRU-begrensere.
 
 ---
 
@@ -218,7 +280,7 @@ Rate-limitene lever i minnet på hvert pod og er ikke delte på tvers av instans
 Logger havner i GCP Cloud Logging under:
 - **Prosjekt**: `ent-tavla-prd` (prod) / `ent-tavla-dev` (dev)
 - **Lognavn**: `tavla_admin`
-- **Ressurstype**: `global`
+- **Ressurstype**: `global` (appen kjører på Kubernetes/GKE via Helm, ikke Cloud Run - auto-deteksjon av en mer presis `k8s_container`-ressurs krever at `NAMESPACE_NAME`/`POD_NAME`/`CONTAINER_NAME` settes i deploymentet, som ikke gjøres i dag)
 
 ### Filtrering i GCP Log Viewer
 
@@ -246,12 +308,35 @@ jsonPayload.type="graphql" AND jsonPayload.status>=500
 # Alt relatert til én spesifikk tavle
 jsonPayload.bid="<board-id>"
 
-# Feil fra tavla-visning
+# Alt fra tavla-visning (feil og hendelser, alle nivåer)
 jsonPayload.type="tavla-visning"
+
+# Kun feil fra tavla-visning
+jsonPayload.type="tavla-visning" AND severity="ERROR"
 
 # Kombinasjoner
 jsonPayload.type="server-action" AND severity="ERROR"
 ```
+
+### Spørre mot loggene i BigQuery
+
+Loggene fra prod er også tilgjengelige i BigQuery, som `ent-tavla-prd.tavla_prd_logs._Default`. Det er dette alarmene i Grafana bygger på. Feltene fra `LogFields` ligger i `json_payload` og leses ut med `STRING(...)`, `INT64(...)` eller `BOOL(...)`:
+
+```sql
+SELECT
+  TIMESTAMP_TRUNC(timestamp, HOUR) AS time,
+  STRING(json_payload.action) AS action,
+  COUNT(*) AS feil
+FROM `ent-tavla-prd.tavla_prd_logs._Default`
+WHERE log_id = 'tavla_admin'
+  AND severity = 'ERROR'
+  AND STRING(json_payload.type) = 'server-action'
+  AND timestamp > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+GROUP BY time, action
+ORDER BY time
+```
+
+Filtrer alltid på `timestamp`, slik at spørringen ikke skanner mer enn nødvendig.
 
 ### Konfigurering (miljøvariabler)
 
@@ -301,7 +386,7 @@ Tilgjengelig metrikk:
 |---------|------|-------------|
 | `tavla_active_sessions_current` | Gauge | Antall tavler som aktivt lytter på oppdateringer |
 | `tavla_active_direct_sessions_current` | Gauge | Antall aktive direktelink-tavler (NSR-id i URL, ingen tavle-dokument) |
-| `tavla_sessions_current` | Gauge (labels: `is_mobile`, `is_direct_link`) | Tilnærmet samme telling som de to over, splittet på enhet og direktelink - kan avvike litt siden denne kun teller heartbeats som lar seg parse. Erstatter etter hvert de to eldre metrikkene når dashboards/alerts er migrert. |
+| `tavla_sessions_current` | Gauge (labels: `is_mobile`, `is_direct_link`, `county`) | Tilnærmet samme telling som de to over, splittet på enhet, direktelink og fylke - kan avvike litt siden denne kun teller heartbeats som lar seg parse. `county` er ett av de 15 norske fylkene, `Annet` (verdi utenfor Norge, f.eks. svenske fylker nær grensen) eller `N/A` (heartbeaten inneholdt ikke et county-felt - forventet for direktelenke-tavler inntil de også får en fylke-kilde). Erstatter etter hvert de to eldre metrikkene når dashboards/alerts er migrert. |
 
 Disse metrikkene kan skrapes av Prometheus og visualiseres i Grafana for å overvåke sanntidsbelastning på tjenesten.
 
@@ -315,9 +400,9 @@ I lokalt utviklingsmiljø (`NODE_ENV=development`) skrives alle GCP-logger til k
 {
   "severity": "INFO",
   "timestamp": "2024-01-15T10:30:00.000Z",
+  "message": "action invoked: getFirebaseClientConfig",
   "type": "server-action",
-  "action": "getFirebaseClientConfig",
-  "message": "action:getFirebaseClientConfig invoked"
+  "action": "getFirebaseClientConfig"
 }
 ```
 
@@ -338,6 +423,6 @@ Sentry er deaktivert i development.
 | GraphQL-kall 4xx | GCP (`type: graphql`) | `warning` |
 | GraphQL-kall 5xx | GCP + Sentry | `error` |
 | GraphQL timeout | GCP + Sentry | `error` |
-| Feil fra tavla-visning | GCP (`type: tavla-visning`) | `error` |
+| Logger fra tavla-visning (via `/api/report-log`) | GCP (`type: tavla-visning`) | oppgitt av kalleren (`debug`/`info`/`warning`/`error`) |
 | Klientside unntak (med samtykke) | Sentry | – |
 | Aktive tavle-sesjoner | Prometheus/Grafana | – |

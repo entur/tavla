@@ -6,7 +6,10 @@ import * as Sentry from '@sentry/nextjs'
 import BeaverIllustration from 'assets/illustrations/Beaver.png'
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import {
+    unstable_isUnrecognizedActionError,
+    usePathname,
+} from 'next/navigation'
 import { useEffect } from 'react'
 import { logToGcp } from 'src/utils/logging'
 
@@ -16,18 +19,42 @@ export default function ErrorPage({
     error: Error & { digest?: string }
 }) {
     const path = usePathname()
+    const isStaleAction = unstable_isUnrecognizedActionError(error)
 
     useEffect(() => {
-        Sentry.captureException(error)
-        logToGcp('error', `GET Internal Server Error: ${error.message}`, {
-            status: 500,
-            path,
-        })
-    }, [error, path])
+        async function handleError() {
+            const { name: errorName, message: errorMessage } = error
+
+            if (isStaleAction) {
+                window.location.reload()
+                return
+            }
+
+            Sentry.captureException(error)
+            await logToGcp('error', 'internal server error', {
+                type: 'http',
+                method: 'GET',
+                status: 500,
+                path: path ?? undefined,
+                errorName,
+                errorMessage,
+            }).catch(() => {})
+        }
+
+        handleError()
+    }, [error, path, isStaleAction])
+
+    useEffect(() => {
+        document.title =
+            'Noe gikk galt | Entur Tavla - Sanntidsskjerm og avgangstavle for offentlig transport'
+    }, [])
 
     return (
-        <main className="container flex flex-col items-center pb-10">
-            <Heading3>Au da! Noe gikk galt!</Heading3>
+        <main
+            id="main-content"
+            className="container flex flex-col items-center pb-10"
+        >
+            <Heading3 as="h1">Au da! Noe gikk galt!</Heading3>
             <Image
                 src={BeaverIllustration}
                 className="w-1/2 lg:w-1/4"

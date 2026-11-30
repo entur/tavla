@@ -61,6 +61,7 @@ function DeleteAccount() {
                     close()
                 }}
                 closeLabel="Avbryt sletting"
+                aria-label="Slett bruker"
                 className="flex flex-col text-center"
             >
                 <div className="flex flex-col items-center">
@@ -79,7 +80,7 @@ function DeleteAccount() {
                         der du er eneste medlem, vil bli slettet.
                     </Paragraph>
 
-                    <form action={deleteAccountAction}>
+                    <form action={deleteAccountAction} className="w-full">
                         <SubParagraph className="text-left font-medium">
                             Bekreft ved å skrive inn din e-postadresse
                         </SubParagraph>
@@ -97,21 +98,9 @@ function DeleteAccount() {
                         />
 
                         <ButtonGroup className="mt-8 flex flex-row">
-                            <SubmitButton
-                                variant="primary"
-                                aria-label="Ja, slett"
-                                className="w-1/2"
-                                width="fluid"
-                                onClick={() => {
-                                    posthog.capture('DELETE_USER_BUTTON_MODAL')
-                                }}
-                            >
-                                Ja, slett
-                            </SubmitButton>
                             <Button
                                 type="button"
                                 variant="secondary"
-                                aria-label="Avbryt sletting"
                                 onClick={() => {
                                     capture('delete_user_cancelled', {
                                         method: 'cancel_button',
@@ -121,8 +110,19 @@ function DeleteAccount() {
                                 width="fluid"
                                 className="w-1/2"
                             >
-                                Avbryt
+                                Nei, Avbryt
                             </Button>
+                            <SubmitButton
+                                variant="negative"
+                                aria-label="Ja, slett"
+                                className="w-1/2"
+                                width="fluid"
+                                onClick={() => {
+                                    posthog.capture('DELETE_USER_BUTTON_MODAL')
+                                }}
+                            >
+                                Ja, slett
+                            </SubmitButton>
                         </ButtonGroup>
                     </form>
                 </div>

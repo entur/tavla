@@ -21,7 +21,7 @@ test('creating a board writes to Firestore and lands on the edit page', async ({
         .click()
 
     await page.waitForURL(/\/tavler\/[^/]+\/rediger/)
-    await expect(
-        page.getByRole('textbox', { name: 'Navn på tavlen' }),
-    ).toHaveValue(boardName)
+    await expect(page.getByRole('heading', { name: boardName })).toHaveText(
+        boardName,
+    )
 })

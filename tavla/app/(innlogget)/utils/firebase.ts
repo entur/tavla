@@ -1,14 +1,13 @@
-'use server'
+import 'server-only'
 import * as Sentry from '@sentry/nextjs'
-import { applicationDefault, getApps, initializeApp } from 'firebase-admin'
-import { getAuth } from 'firebase-admin/auth'
-import { getFirestore } from 'firebase-admin/firestore'
+import { adminAuth, adminDb } from 'src/firebaseAdmin'
 import {
+    getBoard,
     getFolderForBoard,
     removeBoardIdFromFolder,
     removeBoardIdFromUser,
     removeOwnerFromFolder,
-} from 'src/firebase'
+} from 'src/firestore'
 import type { BoardDB } from 'src/types/db-types/boards'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { type UserDB, UserDBSchema } from 'src/types/db-types/users'
@@ -16,26 +15,15 @@ import { logToGcp } from 'src/utils/logging'
 import { getBoardsForFolder, getFolderIfUserHasAccess } from '../actions'
 import { getUserFromSessionCookie } from './server'
 
-initializeAdminApp()
-
-export async function initializeAdminApp() {
-    if (getApps().length <= 0) {
-        initializeApp({
-            credential: applicationDefault(),
-            projectId: process.env.GOOGLE_PROJECT_ID,
-        })
-    }
-}
-
 export async function getConfig() {
-    const doc = await getFirestore().collection('config').doc('env').get()
+    const doc = await adminDb().collection('config').doc('env').get()
     return doc.data() as { bucket: string }
 }
 
 export async function verifySession(session?: string) {
     if (!session) return null
     try {
-        return await getAuth().verifySessionCookie(session, true)
+        return await adminAuth().verifySessionCookie(session, true)
     } catch {
         return null
     }
@@ -47,7 +35,7 @@ export async function revokeUserTokenOnLogout() {
         return null
     }
     try {
-        await getAuth().revokeRefreshTokens(user.uid)
+        await adminAuth().revokeRefreshTokens(user.uid)
     } catch {
         return null
     }
@@ -56,14 +44,18 @@ export async function revokeUserTokenOnLogout() {
 export async function getUserWithBoardIds(): Promise<UserDB | null> {
     const user = await getUserFromSessionCookie()
     if (!user) return null
-    const userDoc = await getFirestore().collection('users').doc(user.uid).get()
+    const userDoc = await adminDb().collection('users').doc(user.uid).get()
     const userData = {
         uid: userDoc.id,
         ...userDoc.data(),
     }
     const parsedUser = UserDBSchema.safeParse(userData)
     if (!parsedUser.success) {
-        logToGcp('warning', `User data validation failed: ${parsedUser.error}`)
+        logToGcp('warning', 'user data validation failed', {
+            type: 'server-action',
+            action: 'getUserWithBoardIds',
+            errorMessage: parsedUser.error.message,
+        })
         Sentry.captureMessage('User data validation failed', {
             level: 'warning',
             extra: {
@@ -77,6 +69,9 @@ export async function getUserWithBoardIds(): Promise<UserDB | null> {
 
 export async function userCanEditBoard(bid?: BoardDB['id']) {
     if (!bid) return false
+
+    const board = await getBoard(bid)
+    if (board?.isAnonymousBoard && board?.isDraft) return true
 
     const user = await getUserWithBoardIds()
     const userEditorAccess = user?.owner?.includes(bid)
@@ -97,7 +92,7 @@ export async function deleteBoard(bid: BoardDB['id']) {
     const folder = await getFolderForBoard(bid)
 
     try {
-        await getFirestore().collection('boards').doc(bid).delete()
+        await adminDb().collection('boards').doc(bid).delete()
 
         if (folder?.id) {
             await removeBoardIdFromFolder(folder.id, bid)
@@ -105,11 +100,14 @@ export async function deleteBoard(bid: BoardDB['id']) {
             await removeBoardIdFromUser(user.uid, bid)
         }
     } catch (error) {
-        logToGcp(
-            'error',
-            `Failed to delete board: ${error instanceof Error ? error.message : String(error)}`,
-            { bid },
-        )
+        logToGcp('error', 'deleting board failed', {
+            type: 'server-action',
+            action: 'deleteBoard',
+            bid,
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+        })
         Sentry.captureMessage('Failed to delete board with id: ' + bid)
         throw error
     }
@@ -119,7 +117,7 @@ export async function deleteFolder(folderid: FolderDB['id']) {
     const access = await userCanEditFolder(folderid)
     if (!access) throw 'auth/operation-not-allowed'
     await deleteFolderBoards(folderid)
-    await getFirestore().collection('folders').doc(folderid).delete()
+    await adminDb().collection('folders').doc(folderid).delete()
 }
 
 export async function userCanEditFolder(folderid: FolderDB['id']) {
@@ -148,13 +146,17 @@ export async function deleteFolderBoard(
     const access = await userCanEditFolder(folderid)
     if (!access) throw 'auth/operation-not-allowed'
     try {
-        return getFirestore().collection('boards').doc(bid).delete()
+        return adminDb().collection('boards').doc(bid).delete()
     } catch (error) {
-        logToGcp(
-            'error',
-            `Failed to delete board in folder: ${error instanceof Error ? error.message : String(error)}`,
-            { folderId: folderid, bid },
-        )
+        logToGcp('error', 'deleting board in folder failed', {
+            type: 'server-action',
+            action: 'deleteFolderBoard',
+            folderId: folderid,
+            bid,
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+        })
         Sentry.captureMessage(
             'Erorr while deleting board ' + bid + ' in folder ' + folderid,
         )
@@ -166,11 +168,14 @@ export async function removeUserFromFolder(folderid: string, uid: string) {
     try {
         await removeOwnerFromFolder(folderid, uid)
     } catch (error) {
-        logToGcp(
-            'error',
-            `Failed to remove user from folder: ${error instanceof Error ? error.message : String(error)}`,
-            { folderId: folderid },
-        )
+        logToGcp('error', 'removing user from folder failed', {
+            type: 'server-action',
+            action: 'removeUserFromFolder',
+            folderId: folderid,
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+        })
         Sentry.captureMessage(
             'Error while removing user from folder ' + folderid,
         )
@@ -184,12 +189,15 @@ export async function deleteUserFromFirebaseAuth() {
         return
     }
     try {
-        await getAuth().deleteUser(user.uid)
+        await adminAuth().deleteUser(user.uid)
     } catch (error) {
-        logToGcp(
-            'error',
-            `Failed to delete user from Firebase Auth: ${error instanceof Error ? error.message : String(error)}`,
-        )
+        logToGcp('error', 'deleting user from firebase auth failed', {
+            type: 'server-action',
+            action: 'deleteUserFromFirebaseAuth',
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+        })
         Sentry.captureMessage('Error while deleting user from firebase auth')
         throw error
     }
@@ -201,12 +209,15 @@ export async function deleteUserFromFirestore() {
         return
     }
     try {
-        await getFirestore().collection('users').doc(user.uid).delete()
+        await adminDb().collection('users').doc(user.uid).delete()
     } catch (error) {
-        logToGcp(
-            'error',
-            `Failed to delete user from Firestore: ${error instanceof Error ? error.message : String(error)}`,
-        )
+        logToGcp('error', 'deleting user from firestore failed', {
+            type: 'server-action',
+            action: 'deleteUserFromFirestore',
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+        })
         Sentry.captureMessage('Error while deleting user from firestore')
         throw error
     }

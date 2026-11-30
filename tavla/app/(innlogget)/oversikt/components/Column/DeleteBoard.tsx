@@ -63,6 +63,7 @@ function DeleteBoard({
                     setIsOpen(false)
                 }}
                 closeLabel="Avbryt sletting"
+                aria-label="Slett tavle"
                 className="flex flex-col items-center justify-start text-center"
             >
                 <Image src={sheep} alt="" className="h-1/2 w-1/2" />
@@ -85,14 +86,6 @@ function DeleteBoard({
                     <HiddenInput id="bid" value={board.id} />
                     <FormError {...getFormFeedbackForField('general', state)} />
                     <ButtonGroup className="flex flex-row">
-                        <SubmitButton
-                            variant="primary"
-                            width="fluid"
-                            aria-label="Ja, slett"
-                            className="w-1/2"
-                        >
-                            Ja, slett
-                        </SubmitButton>
                         <Button
                             type="button"
                             variant="secondary"
@@ -103,6 +96,14 @@ function DeleteBoard({
                         >
                             Avbryt
                         </Button>
+                        <SubmitButton
+                            variant="negative"
+                            width="fluid"
+                            aria-label="Ja, slett"
+                            className="w-1/2"
+                        >
+                            Ja, slett
+                        </SubmitButton>
                     </ButtonGroup>
                 </form>
             </Modal>
