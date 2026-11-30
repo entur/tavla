@@ -35,9 +35,9 @@ export function FoldersAndBoardsContent({
         useSearchAndFilter(search, folders, privateBoards, allBoards)
 
     const resultCount = filteredFolders.length + filteredBoards.length
-    const searchStatus = search.trim()
+    const countText = search.trim()
         ? `${resultCount === 0 ? 'Ingen' : resultCount} treff`
-        : ''
+        : `Totalt antall tavler: ${allBoards.length}`
 
     if (elementsListCount === 0) {
         return (
@@ -60,11 +60,10 @@ export function FoldersAndBoardsContent({
                     setSearch('')
                 }}
             />
-            <p className="sr-only" aria-live="polite" aria-atomic="true">
-                {searchStatus}
-            </p>
             <div className="mt-8 flex flex-col">
-                <Label>Totalt antall tavler: {allBoards.length}</Label>
+                <Label as="p" aria-live="polite" aria-atomic="true">
+                    {countText}
+                </Label>
                 {filteredFolders.length === 0 && filteredBoards.length === 0 ? (
                     <EmptyOverview text="Ingen resultater funnet for ditt søk." />
                 ) : (
