@@ -44,7 +44,7 @@ export function FoldersAndBoardsContent({
         const text = search.trim()
             ? `${resultCount === 0 ? 'Ingen' : resultCount} treff`
             : `Totalt antall tavler: ${allBoards.length}`
-        const timer = setTimeout(() => setCountText(text), 1000)
+        const timer = setTimeout(() => setCountText(text), 500)
         return () => clearTimeout(timer)
     }, [
         search,
