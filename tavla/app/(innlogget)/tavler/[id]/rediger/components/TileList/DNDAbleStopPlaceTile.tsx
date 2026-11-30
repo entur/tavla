@@ -22,7 +22,7 @@ export function DNDAbleStopPlaceTile({
         transform,
         transition,
         isDragging,
-    } = useSortable({ id: tile.uuid })
+    } = useSortable({ id: tile.uuid, data: { tile } })
 
     const style = {
         transform: CSS.Transform.toString(transform),

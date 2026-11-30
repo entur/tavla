@@ -94,7 +94,7 @@ function PreviewCarousel({
                 >
                     <iframe
                         className="h-full w-full"
-                        title="Tavle preview"
+                        title="Forhåndsvisning av tavle"
                         src={currentBoard.link}
                         key={currentBoard.link}
                         sandbox="allow-scripts allow-same-origin"
