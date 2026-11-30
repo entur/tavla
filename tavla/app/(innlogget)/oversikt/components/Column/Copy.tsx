@@ -49,11 +49,7 @@ function Copy({ type, bid, board, trackingLocation }: Props) {
         )
     }
     return (
-        <Tooltip
-            content="Kopier lenken til tavla"
-            placement="bottom"
-            id="tooltip-copy-link-board"
-        >
+        <Tooltip content="Kopier lenken til tavla" placement="bottom">
             <IconButton aria-label={ariaLabel} onClick={copy}>
                 <CopyIcon />
             </IconButton>

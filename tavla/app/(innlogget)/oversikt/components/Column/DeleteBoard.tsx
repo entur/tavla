@@ -141,11 +141,7 @@ function DeleteButton({
         )
     }
     return (
-        <Tooltip
-            content={text || ariaLabel}
-            placement="bottom"
-            id="tooltip-delete-board"
-        >
+        <Tooltip content={text || ariaLabel} placement="bottom">
             <IconButton aria-label={ariaLabel} onClick={onClick}>
                 <DeleteIcon aria-label="Slette-ikon" />
             </IconButton>

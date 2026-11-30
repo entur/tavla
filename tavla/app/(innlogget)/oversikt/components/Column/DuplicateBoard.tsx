@@ -29,11 +29,7 @@ function DuplicateBoard({
     }
 
     return (
-        <Tooltip
-            content="Dupliser tavle"
-            placement="bottom"
-            id="tooltip-duplicate-board"
-        >
+        <Tooltip content="Dupliser tavle" placement="bottom">
             <IconButton aria-label={ariaLabel} onClick={handleClick}>
                 <AdditionalIcon aria-label="Dupliser-ikon" />
             </IconButton>

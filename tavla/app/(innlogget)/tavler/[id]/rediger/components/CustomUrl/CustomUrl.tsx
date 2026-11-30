@@ -66,11 +66,7 @@ function CustomUrl({
 
     return (
         <>
-            <Tooltip
-                content="Rediger lenken til tavla"
-                placement="bottom"
-                id="tooltip-edit-url-board-beta"
-            >
+            <Tooltip content="Rediger lenken til tavla" placement="bottom">
                 <IconButton
                     aria-label="Rediger lenken til tavla"
                     onClick={() => {
