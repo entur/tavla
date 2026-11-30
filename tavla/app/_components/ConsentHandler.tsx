@@ -1,6 +1,7 @@
 'use client'
 import { ToastProvider } from '@entur/alert'
 import * as Sentry from '@sentry/react'
+import { redactAuthCodesInProperties } from 'app/_utils/redactAuthCodes'
 import posthog, { type PostHogConfig } from 'posthog-js'
 import { PostHogProvider } from 'posthog-js/react'
 import { type ReactNode, useEffect } from 'react'
@@ -46,14 +47,16 @@ const basePostHogOptions: Partial<PostHogConfig> = {
     opt_out_capturing_by_default: true,
     property_denylist: ['$raw_user_agent'],
     sanitize_properties: (properties) => {
-        const sanitized = { ...properties }
+        const sanitized = redactAuthCodesInProperties(properties)
         delete sanitized.$raw_user_agent
         if (sanitized.$set) {
-            sanitized.$set = { ...sanitized.$set }
+            sanitized.$set = redactAuthCodesInProperties(sanitized.$set)
             delete sanitized.$set.$raw_user_agent
         }
         if (sanitized.$set_once) {
-            sanitized.$set_once = { ...sanitized.$set_once }
+            sanitized.$set_once = redactAuthCodesInProperties(
+                sanitized.$set_once,
+            )
             delete sanitized.$set_once.$raw_user_agent
         }
         return sanitized
