@@ -46,11 +46,7 @@ function Move({ board }: { board: BoardDB }) {
 
     return (
         <>
-            <Tooltip
-                content="Flytt til en annen mappe"
-                placement="bottom"
-                id="tooltip-move-board"
-            >
+            <Tooltip content="Flytt til en annen mappe" placement="bottom">
                 <IconButton
                     aria-label={ariaLabel}
                     onClick={() => setIsOpen(true)}

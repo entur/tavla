@@ -49,11 +49,7 @@ function DeleteFolder({
 
     return (
         <>
-            <Tooltip
-                content="Slett mappe"
-                placement="bottom"
-                id="tooltip-delete-folder"
-            >
+            <Tooltip content="Slett mappe" placement="bottom">
                 <DeleteButton
                     text="Slett mappe"
                     ariaLabel={ariaLabel}
