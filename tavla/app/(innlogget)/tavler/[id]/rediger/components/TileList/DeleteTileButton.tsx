@@ -41,11 +41,7 @@ function DeleteTileButton({
     const [, action, isPending] = useActionState(handleDelete, null)
 
     return (
-        <Tooltip
-            placement="bottom"
-            content="Fjern stoppested"
-            id="tooltip-remove-tile"
-        >
+        <Tooltip placement="bottom" content="Fjern stoppested">
             <SecondarySquareButton
                 onClick={() => startTransition(() => action())}
                 aria-label="Fjern stoppested"

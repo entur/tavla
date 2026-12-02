@@ -9,7 +9,11 @@ function FormError({
     variant?: VariantType
 }) {
     if (!feedback || !variant) return null
-    return <SmallAlertBox variant={variant}>{feedback}</SmallAlertBox>
+    return (
+        <SmallAlertBox variant={variant} role="alert">
+            {feedback}
+        </SmallAlertBox>
+    )
 }
 
 export { FormError }

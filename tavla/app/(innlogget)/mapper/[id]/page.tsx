@@ -98,7 +98,9 @@ async function FolderPage(props: TProps) {
                     <EmptyOverview text="Her var det tomt gitt! Start med å opprette en tavle" />
                 ) : (
                     <div className="flex flex-col">
-                        <Label>Antall tavler: {boardsInFolder.length}</Label>
+                        <Label as="p">
+                            Antall tavler: {boardsInFolder.length}
+                        </Label>
                         <BoardTable boards={boardsInFolder} />
                     </div>
                 )}

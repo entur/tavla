@@ -103,7 +103,9 @@ export function StopPlaceTile({
                 />
             </div>
             {deleteError && (
-                <FeedbackText variant="negative">{deleteError}</FeedbackText>
+                <FeedbackText variant="negative" role="alert">
+                    {deleteError}
+                </FeedbackText>
             )}
         </div>
     )

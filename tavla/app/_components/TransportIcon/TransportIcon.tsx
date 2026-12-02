@@ -22,11 +22,7 @@ const ConditionalTooltip = ({
     children: React.ReactElement
 }) =>
     includeTooltip ? (
-        <Tooltip
-            content={tooltipString}
-            placement="bottom"
-            id={`tooltip-transport-${tooltipString}`}
-        >
+        <Tooltip content={tooltipString} placement="bottom">
             {children}
         </Tooltip>
     ) : (

@@ -10,11 +10,7 @@ function EditBoard({ board }: { board?: BoardDB }) {
         ? `Rediger tavle ${board.meta.title}`
         : 'Rediger tavle'
     return (
-        <Tooltip
-            content="Rediger tavle"
-            placement="bottom"
-            id="tooltip-edit-board"
-        >
+        <Tooltip content="Rediger tavle" placement="bottom">
             <IconButton
                 as={Link}
                 aria-label={ariaLabel}
@@ -29,11 +25,7 @@ function EditBoard({ board }: { board?: BoardDB }) {
 function EditFolder({ fid, name }: { fid?: FolderDB['id']; name?: string }) {
     const ariaLabel = name ? `Rediger mappe ${name}` : 'Rediger mappe'
     return (
-        <Tooltip
-            content="Rediger mappe"
-            placement="bottom"
-            id="tooltip-edit-board"
-        >
+        <Tooltip content="Rediger mappe" placement="bottom">
             <IconButton
                 as={Link}
                 aria-label={ariaLabel}

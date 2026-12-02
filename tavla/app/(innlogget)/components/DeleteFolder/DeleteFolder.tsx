@@ -49,11 +49,7 @@ function DeleteFolder({
 
     return (
         <>
-            <Tooltip
-                content="Slett mappe"
-                placement="bottom"
-                id="tooltip-delete-folder"
-            >
+            <Tooltip content="Slett mappe" placement="bottom">
                 <DeleteButton
                     text="Slett mappe"
                     ariaLabel={ariaLabel}
@@ -97,7 +93,7 @@ function DeleteFolder({
                     Bekreft ved å skrive inn navnet på mappen. Feltet er
                     påkrevd.
                 </SubParagraph>
-                <form action={submit} aria-live="polite" aria-relevant="all">
+                <form action={submit}>
                     <HiddenInput id="oname" value={folder.name} />
                     <HiddenInput id="folderid" value={folder.id} />
 

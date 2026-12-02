@@ -56,7 +56,11 @@ function EditTheme({
                 ariaLabel="Fargetema"
                 onChange={handleChange}
             />
-            {error && <FeedbackText variant="negative">{error}</FeedbackText>}
+            {error && (
+                <FeedbackText variant="negative" role="alert">
+                    {error}
+                </FeedbackText>
+            )}
         </>
     )
 }

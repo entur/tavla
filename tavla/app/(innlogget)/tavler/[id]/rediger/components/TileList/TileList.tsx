@@ -129,7 +129,9 @@ export function TileList({
                         />
                     ))}
                     {error && (
-                        <FeedbackText variant="negative">{error}</FeedbackText>
+                        <FeedbackText variant="negative" role="alert">
+                            {error}
+                        </FeedbackText>
                     )}
                 </div>
             </SortableContext>

@@ -47,11 +47,7 @@ function Open({ type, bid, board, trackingLocation }: Props) {
     }
 
     return (
-        <Tooltip
-            content="Åpne tavle"
-            placement="bottom"
-            id="tooltip-open-board"
-        >
+        <Tooltip content="Åpne tavle" placement="bottom">
             <IconButton
                 as={Link}
                 aria-label={ariaLabel}
