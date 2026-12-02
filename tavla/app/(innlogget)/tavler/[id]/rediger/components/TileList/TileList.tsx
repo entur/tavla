@@ -1,11 +1,15 @@
 'use client'
 
 import {
+    type Active,
+    type Announcements,
     closestCenter,
     DndContext,
     type DragEndEvent,
     KeyboardSensor,
+    type Over,
     PointerSensor,
+    type ScreenReaderInstructions,
     useSensor,
     useSensors,
 } from '@dnd-kit/core'
@@ -22,6 +26,40 @@ import { useEffect, useState } from 'react'
 import type { BoardDB, BoardTileDB } from 'src/types/db-types/boards'
 import { saveUpdatedTileOrder } from './actions'
 import { DNDAbleStopPlaceTile } from './DNDAbleStopPlaceTile'
+
+const screenReaderInstructions: ScreenReaderInstructions = {
+    draggable: `
+    Trykk på mellomromstasten for å plukke opp et stoppested.
+    Bruk piltastene for å flytte stoppestedet.
+    Trykk mellomrom igjen for å slippe stoppestedet på ny plass, eller trykk escape for å avbryte.
+  `,
+}
+
+function getTileName(active: Active | Over) {
+    const tile = active.data.current?.tile as BoardTileDB | undefined
+    return tile?.displayName ?? tile?.name ?? 'stoppestedet'
+}
+
+const announcements: Announcements = {
+    onDragStart({ active }) {
+        return `Plukket opp stoppestedet ${getTileName(active)}.`
+    },
+    onDragOver({ active, over }) {
+        if (over) {
+            return `Stoppestedet ${getTileName(active)} ble flyttet ved ${getTileName(over)}.`
+        }
+        return `Stoppestedet ${getTileName(active)} er ikke lenger over et slippområde.`
+    },
+    onDragEnd({ active, over }) {
+        if (over) {
+            return `Stoppestedet ${getTileName(active)} ble sluppet ved ${getTileName(over)}.`
+        }
+        return `Stoppestedet ${getTileName(active)} ble sluppet.`
+    },
+    onDragCancel({ active }) {
+        return `Flyttingen ble avbrutt. Stoppestedet ${getTileName(active)} ble sluppet.`
+    },
+}
 
 export function TileList({
     board,
@@ -75,6 +113,7 @@ export function TileList({
             sensors={sensors}
             collisionDetection={closestCenter}
             onDragEnd={handleDragEnd}
+            accessibility={{ announcements, screenReaderInstructions }}
         >
             <SortableContext
                 items={tileArray.map((tile) => tile.uuid)}
