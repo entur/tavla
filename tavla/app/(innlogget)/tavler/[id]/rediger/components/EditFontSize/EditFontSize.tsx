@@ -57,7 +57,11 @@ function EditFontSize({
                 ariaLabel="Tekststørrelse"
                 onChange={handleChange}
             />
-            {error && <FeedbackText variant="negative">{error}</FeedbackText>}
+            {error && (
+                <FeedbackText variant="negative" role="alert">
+                    {error}
+                </FeedbackText>
+            )}
         </>
     )
 }

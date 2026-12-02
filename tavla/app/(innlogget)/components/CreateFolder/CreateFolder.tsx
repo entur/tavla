@@ -55,12 +55,7 @@ function CreateFolder() {
                     andre. Tavlene vil også organiseres etter mappe i
                     tavleoversikten.
                 </Paragraph>
-                <form
-                    className="flex w-full flex-col"
-                    action={formAction}
-                    aria-live="polite"
-                    aria-relevant="all"
-                >
+                <form className="flex w-full flex-col" action={formAction}>
                     <Label>Sett navn på mappen. Feltet er påkrevd.</Label>
                     <ClientOnlyTextField
                         size="medium"

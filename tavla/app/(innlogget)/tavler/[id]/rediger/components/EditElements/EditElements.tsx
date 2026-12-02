@@ -74,7 +74,11 @@ function EditElements({
                     Logo
                 </FilterChip>
             </div>
-            {error && <FeedbackText variant="negative">{error}</FeedbackText>}
+            {error && (
+                <FeedbackText variant="negative" role="alert">
+                    {error}
+                </FeedbackText>
+            )}
         </div>
     )
 }
