@@ -10,10 +10,14 @@ import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import { deleteBoardAction } from 'app/(innlogget)/oversikt/utils/actions'
-import { getFormFeedbackForField } from 'app/(innlogget)/utils/forms'
+import {
+    getFormFeedbackForField,
+    type TFormFeedback,
+} from 'app/(innlogget)/utils/forms'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import sheep from 'assets/illustrations/Sheep.png'
+import { isRedirectError } from 'next/dist/client/components/redirect-error'
 import Image from 'next/image'
 import { useActionState, useState } from 'react'
 import type { BoardDB } from 'src/types/db-types/boards'
@@ -30,13 +34,21 @@ function DeleteBoard({
     const { addToast } = useToast()
     const { capture } = usePosthogTracking()
 
-    const [state, deleteBoard] = useActionState(deleteBoardAction, undefined)
-    const [isOpen, setIsOpen] = useState(false)
-
-    const submit = async (data: FormData) => {
-        deleteBoard(data)
-        addToast('Tavle slettet!')
+    async function handleDelete(
+        prevState: TFormFeedback | undefined,
+        data: FormData,
+    ) {
+        try {
+            return await deleteBoardAction(prevState, data)
+        } catch (error) {
+            // deleteBoardAction redirects when the board is deleted
+            if (isRedirectError(error)) addToast('Tavle slettet!')
+            throw error
+        }
     }
+
+    const [state, deleteBoard] = useActionState(handleDelete, undefined)
+    const [isOpen, setIsOpen] = useState(false)
 
     const ariaLabel = board?.meta?.title
         ? `Slett tavle ${board.meta.title}`
@@ -78,11 +90,7 @@ function DeleteBoard({
                     til.
                 </Paragraph>
 
-                <form
-                    action={submit}
-                    onSubmit={() => setIsOpen(false)}
-                    className="w-full"
-                >
+                <form action={deleteBoard} className="w-full">
                     <HiddenInput id="bid" value={board.id} />
                     <FormError {...getFormFeedbackForField('general', state)} />
                     <ButtonGroup className="flex flex-row">
