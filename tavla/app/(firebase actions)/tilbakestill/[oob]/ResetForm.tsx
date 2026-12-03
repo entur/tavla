@@ -33,6 +33,7 @@ function ResetForm({ oob }: { oob: string }) {
             if (error instanceof FirebaseError) {
                 return getFormFeedbackForError(error)
             }
+            return getFormFeedbackForError('general')
         }
         redirect('/?login=email')
     }

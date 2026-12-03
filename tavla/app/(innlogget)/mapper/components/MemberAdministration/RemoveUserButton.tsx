@@ -29,11 +29,11 @@ function RemoveUserButton({
         prevState: TFormFeedback | undefined,
         data: FormData,
     ) {
-        const result = await removeUserAction(prevState, data)
+        const error = await removeUserAction(prevState, data)
 
-        if (!result) addToast('Medlem fjernet fra mappen')
+        if (!error) addToast('Medlem fjernet fra mappen')
 
-        return result
+        return error
     }
 
     const [state, action] = useActionState(handleRemove, undefined)

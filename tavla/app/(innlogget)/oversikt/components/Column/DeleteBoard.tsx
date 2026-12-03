@@ -17,7 +17,6 @@ import {
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import sheep from 'assets/illustrations/Sheep.png'
-import { isRedirectError } from 'next/dist/client/components/redirect-error'
 import Image from 'next/image'
 import { useActionState, useState } from 'react'
 import type { BoardDB } from 'src/types/db-types/boards'
@@ -38,13 +37,14 @@ function DeleteBoard({
         prevState: TFormFeedback | undefined,
         data: FormData,
     ) {
-        try {
-            return await deleteBoardAction(prevState, data)
-        } catch (error) {
-            // deleteBoardAction redirects when the board is deleted
-            if (isRedirectError(error)) addToast('Tavle slettet!')
-            throw error
+        const error = await deleteBoardAction(prevState, data)
+
+        if (!error) {
+            setIsOpen(false)
+            addToast('Tavle slettet!')
         }
+
+        return error
     }
 
     const [state, deleteBoard] = useActionState(handleDelete, undefined)
@@ -92,7 +92,6 @@ function DeleteBoard({
 
                 <form action={deleteBoard} className="w-full">
                     <HiddenInput id="bid" value={board.id} />
-                    <FormError {...getFormFeedbackForField('general', state)} />
                     <ButtonGroup className="flex flex-row">
                         <Button
                             type="button"
@@ -114,6 +113,7 @@ function DeleteBoard({
                         </SubmitButton>
                     </ButtonGroup>
                 </form>
+                <FormError {...getFormFeedbackForField('general', state)} />
             </Modal>
         </>
     )

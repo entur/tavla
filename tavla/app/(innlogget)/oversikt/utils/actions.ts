@@ -29,8 +29,6 @@ export async function deleteBoardAction(
         action: 'deleteBoardAction',
         bid,
     })
-    const folder = await getFolderForBoard(bid)
-
     try {
         await deleteBoard(bid)
         revalidatePath('/')
@@ -44,8 +42,6 @@ export async function deleteBoardAction(
         })
         return handleError(e)
     }
-    if (folder) redirect(`/mapper/${folder?.id}`)
-    redirect('/oversikt')
 }
 
 export async function getNumberOfBoardsInFolder(folderId?: string) {

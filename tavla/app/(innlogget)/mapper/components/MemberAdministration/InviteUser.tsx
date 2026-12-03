@@ -26,14 +26,14 @@ function InviteUser({ folderid }: { folderid?: FolderDB['id'] }) {
         prevState: TFormFeedback | undefined,
         data: FormData,
     ) {
-        const result = await inviteUserAction(prevState, data)
+        const error = await inviteUserAction(prevState, data)
 
-        if (!result) {
+        if (!error) {
             formRef.current?.reset()
             addToast('Medlem lagt til i mappen')
         }
 
-        return result
+        return error
     }
 
     const [state, action] = useActionState(handleInvite, undefined)
