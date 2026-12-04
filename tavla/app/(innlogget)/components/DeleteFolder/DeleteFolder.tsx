@@ -42,7 +42,7 @@ function DeleteFolder({
         if (!error) {
             setIsOpen(false)
             addToast('Mappe slettet!')
-            // Deletes the current page, needs to navigate to the overview page
+            // The action deletes the folder for this page, we need to manually navigate back to the overview page
             router.push('/oversikt')
         }
 
