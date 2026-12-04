@@ -36,7 +36,7 @@ function RemoveUserButton({
         return error
     }
 
-    const [state, action] = useActionState(handleRemove, undefined)
+    const [state, action, isPending] = useActionState(handleRemove, undefined)
 
     return (
         <div className="flex w-full flex-col items-start">
@@ -46,6 +46,8 @@ function RemoveUserButton({
                 <IconButton
                     type="submit"
                     className="gap-2"
+                    loading={isPending}
+                    disabled={isPending}
                     onClick={() => {
                         capture('folder_members_managed', {
                             location: 'folder',
