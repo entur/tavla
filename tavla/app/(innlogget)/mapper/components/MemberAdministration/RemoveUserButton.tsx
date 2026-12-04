@@ -40,7 +40,7 @@ function RemoveUserButton({
 
     return (
         <div className="flex w-full flex-col items-start">
-            <form action={action} aria-live="polite" aria-relevant="all">
+            <form action={action}>
                 <HiddenInput id="uid" value={user?.uid} />
                 <HiddenInput id="folderid" value={folderid} />
                 <IconButton
