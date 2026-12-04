@@ -28,7 +28,10 @@ function DeleteLogo({
         return error
     }
 
-    const [deleteState, action] = useActionState(handleDelete, undefined)
+    const [deleteState, action, isPending] = useActionState(
+        handleDelete,
+        undefined,
+    )
 
     function handleClick() {
         startTransition(() => {
@@ -43,6 +46,8 @@ function DeleteLogo({
                 width="fluid"
                 variant="secondary"
                 onClick={handleClick}
+                loading={isPending}
+                disabled={isPending}
             >
                 Slett logo
                 <DeleteIcon />
