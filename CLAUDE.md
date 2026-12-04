@@ -114,6 +114,8 @@ Backend env vars for local dev: `BACKEND_API_KEY=super_secret_key`, `REDIS_PASSW
 
 **File organization:** Files shared across multiple routes belong in `tavla/app/_components`, `tavla/app/_hooks`, or `tavla/app/_utils`. Route-specific files stay co-located with their route.
 
+**JSDoc on utils:** Every exported (and non-trivial internal) function in a utils file (`tavla/app/_utils/`, `tavla/src/utils/`, or any `_utils` folder) must have a JSDoc comment: a short description, `@param` for each parameter, `@returns`, and `@template` for generic type parameters. See `omitUndefinedValues` in `tavla/src/utils/typeguards.ts` for the expected style.
+
 **GraphQL:** Operations defined in `.graphql` files, types generated via `yarn generate` (config in `codegen.ts` and `graphql.config.json`). Always run `yarn generate` after schema changes.
 
 Codegen writes three files, split deliberately so types flow in one direction (base ← operations ← documents):
