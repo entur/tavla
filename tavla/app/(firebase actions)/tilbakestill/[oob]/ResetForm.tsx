@@ -1,4 +1,5 @@
 'use client'
+import { FormError } from 'app/_components/Form/FormError'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import {
@@ -32,6 +33,7 @@ function ResetForm({ oob }: { oob: string }) {
             if (error instanceof FirebaseError) {
                 return getFormFeedbackForError(error)
             }
+            return getFormFeedbackForError('general')
         }
         redirect('/?login=email')
     }
@@ -54,6 +56,8 @@ function ResetForm({ oob }: { oob: string }) {
                 autoComplete="new-password"
                 {...getFormFeedbackForField('repeat_password', state)}
             />
+            <FormError {...getFormFeedbackForField('user', state)} />
+            <FormError {...getFormFeedbackForField('general', state)} />
             <SubmitButton variant="primary">Tilbakestill passord</SubmitButton>
         </form>
     )
