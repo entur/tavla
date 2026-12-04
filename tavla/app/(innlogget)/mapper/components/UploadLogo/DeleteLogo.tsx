@@ -7,7 +7,7 @@ import {
     getFormFeedbackForField,
     type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
-import { useState } from 'react'
+import { startTransition, useActionState } from 'react'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { remove } from './actions'
 
@@ -18,20 +18,31 @@ function DeleteLogo({
     folderid?: FolderDB['id']
     logo?: FolderDB['logo']
 }) {
-    const [deleteState, setDeleteState] = useState<TFormFeedback>()
     const { addToast } = useToast()
+
+    async function handleDelete(_prevState: TFormFeedback | undefined) {
+        const error = await remove(folderid, logo)
+
+        if (!error) addToast('Logo slettet')
+
+        return error
+    }
+
+    const [deleteState, action] = useActionState(handleDelete, undefined)
+
+    function handleClick() {
+        startTransition(() => {
+            action()
+        })
+    }
+
     return (
         <>
             <Button
                 type="button"
                 width="fluid"
                 variant="secondary"
-                onClick={async () => {
-                    await remove(folderid, logo).then((state) =>
-                        setDeleteState(state),
-                    )
-                    addToast('Logo slettet')
-                }}
+                onClick={handleClick}
             >
                 Slett logo
                 <DeleteIcon />

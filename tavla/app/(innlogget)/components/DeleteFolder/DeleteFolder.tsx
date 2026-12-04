@@ -17,6 +17,7 @@ import {
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import ducks from 'assets/illustrations/Ducks.png'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { useActionState, useState } from 'react'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { deleteFolderAction } from './actions'
@@ -30,8 +31,25 @@ function DeleteFolder({
 }) {
     const { addToast } = useToast()
     const { capture } = usePosthogTracking()
+    const router = useRouter()
 
-    const [state, deleteFolder] = useActionState(deleteFolderAction, undefined)
+    async function handleDelete(
+        prevState: TFormFeedback | undefined,
+        data: FormData,
+    ) {
+        const error = await deleteFolderAction(prevState, data)
+
+        if (!error) {
+            setIsOpen(false)
+            addToast('Mappe slettet!')
+            // Deletes the current page, needs to navigate to the overview page
+            router.push('/oversikt')
+        }
+
+        return error
+    }
+
+    const [state, deleteFolder] = useActionState(handleDelete, undefined)
     const [isOpen, setIsOpen] = useState(false)
 
     const [nameError, setNameError] = useState<TFormFeedback>()
@@ -42,7 +60,6 @@ function DeleteFolder({
             return setNameError(getFormFeedbackForError('folder/name-mismatch'))
 
         deleteFolder(data)
-        addToast('Mappe slettet!')
     }
 
     const ariaLabel = folder.name ? `Slett mappe ${folder.name}` : 'Slett mappe'
