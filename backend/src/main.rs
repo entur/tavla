@@ -74,15 +74,13 @@ struct HeartbeatPayload {
 pub struct ActiveInfo {
     pub bid: String,
     pub tid: Uuid,
-    /// Older heartbeats written before this field existed lack it in Redis;
-    /// default to false rather than fail to parse
-    #[serde(default)]
     pub is_mobile: bool,
     pub screen_width: u32,
     pub screen_height: u32,
     pub app: Option<String>,
     pub is_direct_link: Option<bool>,
     pub county: Option<String>,
+    pub last_seen: Option<u64>,
 }
 
 #[tokio::main]
@@ -529,6 +527,8 @@ async fn heartbeat(
         None => None,
     };
 
+    let now_ms = SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis() as u64;
+
     let key = format!("heartbeat:{}", payload.bid);
     let value = serde_json::to_string(
         &(ActiveInfo {
@@ -540,11 +540,11 @@ async fn heartbeat(
             app: payload.app,
             is_direct_link: payload.is_direct_link,
             county,
+            last_seen: Some(now_ms),
         }),
     )?;
 
     let _: () = connection.set_ex(key, value, HEARTBEAT_TTL_SECS).await?;
 
-    let now_ms = SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis() as u64;
     Ok(Json(HeartbeatAck { time: now_ms }))
 }
