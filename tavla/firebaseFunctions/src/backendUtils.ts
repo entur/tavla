@@ -7,7 +7,8 @@ type SingleActiveBoardFromRedis = {
     is_mobile: boolean
     screen_width: number
     screen_height: number
-    isDirectLink?: boolean
+    is_direct_link: boolean | null
+    last_seen: number | null // null can be removed when all clients have a last_seen timestamp
 }
 
 type ActiveBoardsFromRedis = {

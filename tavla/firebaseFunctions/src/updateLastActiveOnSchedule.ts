@@ -13,7 +13,7 @@ export const updateLastActiveOnSchedule = scheduledFunction(
         const boardsCollection = getFirestore().collection('boards')
 
         const notDirectLinkBoards = activeBoards.clients.filter(
-            (client) => !client.isDirectLink,
+            (client) => !client.is_direct_link,
         )
 
         let successCount = 0
@@ -21,7 +21,7 @@ export const updateLastActiveOnSchedule = scheduledFunction(
         const updatePromises = notDirectLinkBoards.map(async (client) => {
             try {
                 await boardsCollection.doc(client.bid).update({
-                    'meta.lastActiveTimestamp': Date.now(),
+                    'meta.lastActiveTimestamp': client.last_seen ?? Date.now(),
                 })
                 successCount++
             } catch {
