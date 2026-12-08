@@ -221,6 +221,7 @@ Koden ligger i `src/Shared/utils/report.ts` i tavla-visning. Kodene havner i `er
 | `fetch_board` | `info` / `error` | Én gang per sidelasting, når tavla hentes fra `/api/board`. Alt som ikke er `res.ok` rapporteres som feil, også 404. |
 | `showing_cached_data` | `warning` | Når en tile ikke får hentet nye data, men viser mellomlagrede avganger som ikke er utløpt. |
 | `error_screen_cache_expired` | `error` | Når en tile ikke får hentet nye data, og alle mellomlagrede avganger er utløpt, så tilen viser feilskjerm. |
+| `error_screen_no_data` | `error` | Når en tile viser feilskjerm uten å ha hatt data å falle tilbake på, for eksempel fordi første kall feilet eller stoppestedet ikke finnes. Sendes på nytt ved hver sidelasting og hvert nytt forsøk, så tell unike `bid` for å se hvor mange tavler som viser feil. |
 | `display_error` | `error` | Når en ErrorBoundary fanger en renderingsfeil. |
 
 Dette er nyttig å vite når man teller eller lager alarmer på disse loggene:
@@ -248,7 +249,7 @@ fetch('https://tavla.entur.no/api/report-log', {
     body: JSON.stringify({
         boardId: '<20-tegns alfanumerisk ID, eller NSR:Quay:... / NSR:StopPlace:...>',
         level: 'info', // 'debug' | 'info' | 'warning' | 'error'
-        code: 'fetch_board', // eller 'fetch_journey_planner', 'display_error', 'showing_cached_data', 'error_screen_cache_expired', 'unknown' – utvides etter behov
+        code: 'fetch_board', // eller 'fetch_journey_planner', 'display_error', 'showing_cached_data', 'error_screen_cache_expired', 'error_screen_no_data', 'unknown' – utvides etter behov
         message: '<melding>',
         errorName: 'TypeError', // valgfri
         online: true, // valgfri – navigator.onLine på klienten
