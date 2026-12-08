@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - feature/auto-deploy-firebase-functions # TEMP: test dev deploy, remove before merge
     paths:
       - "tavla/firebaseFunctions/**"
       - ".github/workflows/cd-firebase-functions.yml"
@@ -25,6 +26,7 @@ jobs:
 
   deploy-prd:
     needs: [deploy-dev]
+    if: github.ref == 'refs/heads/main' # TEMP: remove before merge
     permissions:
       contents: read
       id-token: write
