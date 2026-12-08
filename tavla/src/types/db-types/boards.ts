@@ -117,6 +117,14 @@ const transportPaletteSchema = z.enum([
     'reis',
 ])
 
+const boardLayoutSchema = z.enum([
+    'auto',
+    'horizontal',
+    'vertical',
+    'highlight',
+    'grid',
+])
+
 export const BoardDBSchema = z.object({
     id: z.string(),
     meta: boardMetaSchema,
@@ -132,6 +140,7 @@ export const BoardDBSchema = z.object({
     isDraft: z.boolean().optional(),
     isArrivals: z.boolean().optional(),
     language: boardLanguageSchema.optional(),
+    layout: boardLayoutSchema.optional(),
 })
 
 export type BoardDB = z.infer<typeof BoardDBSchema>
@@ -145,6 +154,8 @@ export type BoardLanguage = z.infer<typeof boardLanguageSchema>
 export type TransportPalette = z.infer<typeof transportPaletteSchema>
 
 export type BoardFontSize = z.infer<typeof boardFontSizeSchema>
+
+export type BoardLayout = z.infer<typeof boardLayoutSchema>
 
 export type Coordinate = z.infer<typeof coordinateSchema>
 

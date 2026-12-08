@@ -360,6 +360,7 @@ export type EventMap = {
             | 'info_message'
             | 'element_select'
             | 'language'
+            | 'layout'
         value:
             | 'combined'
             | 'separate'
@@ -380,6 +381,11 @@ export type EventMap = {
             | 'logo'
             | 'nb'
             | 'en'
+            | 'auto'
+            | 'vertical'
+            | 'horizontal'
+            | 'highlight'
+            | 'grid'
     }
 
     view_mode_changed: WithLocation<

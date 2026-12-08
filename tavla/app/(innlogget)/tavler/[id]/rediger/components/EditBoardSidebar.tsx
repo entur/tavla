@@ -3,6 +3,7 @@ import { Heading4 } from '@entur/typography'
 import type { LOCATIONS } from 'app/posthog/events'
 import type { BoardDB } from 'types/db-types/boards'
 import { AddStopPlaceTile } from './AddStopPlace/AddStopPlaceTile'
+import { EditBoardLayout } from './EditBoardLayout/EditBoardLayout'
 import { EditElements } from './EditElements/EditElements'
 import { EditFontSize } from './EditFontSize/EditFontSize'
 import { EditInfoMessage } from './EditInfoMessage/EditInfoMessage'
@@ -52,6 +53,12 @@ export function EditBoardSidebar({
                     board={board}
                     trackingLocation={trackingLocation}
                 />
+                {board.tiles.length >= 2 && board.tiles.length <= 4 && (
+                    <EditBoardLayout
+                        board={board}
+                        trackingLocation={trackingLocation}
+                    />
+                )}
             </EditSection>
 
             <EditSection title="Hva vil du vise på tavla?">
