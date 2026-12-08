@@ -53,12 +53,14 @@ export function EditBoardSidebar({
                     board={board}
                     trackingLocation={trackingLocation}
                 />
-                {board.tiles.length >= 2 && board.tiles.length <= 4 && (
-                    <EditBoardLayout
-                        board={board}
-                        trackingLocation={trackingLocation}
-                    />
-                )}
+                {!board.isCombinedTiles &&
+                    board.tiles.length >= 2 &&
+                    board.tiles.length <= 4 && (
+                        <EditBoardLayout
+                            board={board}
+                            trackingLocation={trackingLocation}
+                        />
+                    )}
             </EditSection>
 
             <EditSection title="Hva vil du vise på tavla?">

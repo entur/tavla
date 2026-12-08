@@ -13,20 +13,20 @@ import {
 import type { BoardDB } from 'types/db-types/boards'
 import { type LayoutState, saveLayout } from './actions'
 import { LayoutPreview } from './LayoutPreview'
-import type { LayoutValue } from './validation'
+import { type LayoutValue, layoutSchema } from './validation'
 
 type Props = {
     board: BoardDB
     trackingLocation: EventProps<'board_settings_changed'>['location']
 }
 
-const layoutModes: { value: LayoutValue; title: string }[] = [
-    { value: 'auto', title: 'Automatisk' },
-    { value: 'horizontal', title: 'Horisontal' },
-    { value: 'vertical', title: 'Vertikal' },
-    { value: 'highlight', title: 'Fremhev' },
-    { value: 'grid', title: 'Rutenett' },
-]
+const layoutModes: Record<LayoutValue, string> = {
+    auto: 'Automatisk',
+    horizontal: 'Horisontal',
+    vertical: 'Vertikal',
+    highlight: 'Fremhev',
+    grid: 'Rutenett',
+}
 
 export function EditBoardLayout({ board, trackingLocation }: Props) {
     const { capture } = usePosthogTracking()
@@ -36,7 +36,7 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
         () => getAvailableLayoutModes(tileCount),
         [tileCount],
     )
-    const viewLayoutsVertically = tileCount === 4
+    const viewLayoutsVertically = availableLayoutModes.length >= 5
 
     const [selectedLayout, setSelectedLayout] = useState<LayoutValue>(
         board.layout ?? 'auto',
@@ -127,12 +127,13 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
 }
 
 function isValidLayout(value: LayoutValue, tileCount: number) {
-    if (tileCount < 2 || tileCount >= 5) return value === 'auto'
     if (value === 'highlight') return tileCount === 3 || tileCount === 4
     if (value === 'grid') return tileCount === 4
     return true
 }
 
 function getAvailableLayoutModes(tileCount: number) {
-    return layoutModes.filter((mode) => isValidLayout(mode.value, tileCount))
+    return layoutSchema.options
+        .filter((value) => isValidLayout(value, tileCount))
+        .map((value) => ({ value, title: layoutModes[value] }))
 }
