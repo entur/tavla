@@ -6,7 +6,9 @@ Denne mappen inneholder oppsettet for firebase functions for tavla. Den består 
 
 ## Deploye funksjoner
 
-Foreløpig har vi bare oppsett for å deploye funksjoner fra terminal.
+Funksjonene deployes automatisk av workflowen `cd/firebase-functions` (`.github/workflows/cd-firebase-functions.yml`) når en endring i `tavla/firebaseFunctions/` merges til `main`. Den deployer først til dev og deretter til prd, men bare hvis dev-deployen gikk bra. Workflowen kan også kjøres manuelt fra Actions-fanen.
+
+Du kan fortsatt deploye fra terminal:
 
 1. Kjør `firebase login` for å logge inn i firebase
 

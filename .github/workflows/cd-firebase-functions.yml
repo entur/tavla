@@ -1,0 +1,33 @@
+name: cd/firebase-functions
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "tavla/firebaseFunctions/**"
+      - ".github/workflows/cd-firebase-functions.yml"
+      - ".github/workflows/firebase-functions-deploy.yml"
+
+concurrency:
+  group: cd-firebase-functions
+  cancel-in-progress: false
+
+jobs:
+  deploy-dev:
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/firebase-functions-deploy.yml
+    with:
+      environment: dev
+
+  deploy-prd:
+    needs: [deploy-dev]
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/firebase-functions-deploy.yml
+    with:
+      environment: prd
