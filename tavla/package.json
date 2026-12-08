@@ -102,6 +102,7 @@
     },
     "resolutions": {
         "basic-ftp": "6.2.1",
-        "dompurify": "3.5.0"
+        "dompurify": "3.5.0",
+        "tar": "8.0.2"
     }
 }

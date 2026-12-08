@@ -47,6 +47,4 @@ export async function deleteFolderAction(
         })
         return handleError(e)
     }
-
-    redirect('/oversikt')
 }

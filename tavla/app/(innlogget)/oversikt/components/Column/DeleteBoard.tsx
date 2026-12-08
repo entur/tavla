@@ -10,7 +10,10 @@ import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import { deleteBoardAction } from 'app/(innlogget)/oversikt/utils/actions'
-import { getFormFeedbackForField } from 'app/(innlogget)/utils/forms'
+import {
+    getFormFeedbackForField,
+    type TFormFeedback,
+} from 'app/(innlogget)/utils/forms'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import sheep from 'assets/illustrations/Sheep.png'
@@ -30,13 +33,22 @@ function DeleteBoard({
     const { addToast } = useToast()
     const { capture } = usePosthogTracking()
 
-    const [state, deleteBoard] = useActionState(deleteBoardAction, undefined)
-    const [isOpen, setIsOpen] = useState(false)
+    async function handleDelete(
+        prevState: TFormFeedback | undefined,
+        data: FormData,
+    ) {
+        const error = await deleteBoardAction(prevState, data)
 
-    const submit = async (data: FormData) => {
-        deleteBoard(data)
-        addToast('Tavle slettet!')
+        if (!error) {
+            setIsOpen(false)
+            addToast('Tavle slettet!')
+        }
+
+        return error
     }
+
+    const [state, deleteBoard] = useActionState(handleDelete, undefined)
+    const [isOpen, setIsOpen] = useState(false)
 
     const ariaLabel = board?.meta?.title
         ? `Slett tavle ${board.meta.title}`
@@ -78,13 +90,8 @@ function DeleteBoard({
                     til.
                 </Paragraph>
 
-                <form
-                    action={submit}
-                    onSubmit={() => setIsOpen(false)}
-                    className="w-full"
-                >
+                <form action={deleteBoard} className="w-full">
                     <HiddenInput id="bid" value={board.id} />
-                    <FormError {...getFormFeedbackForField('general', state)} />
                     <ButtonGroup className="flex flex-row">
                         <Button
                             type="button"
@@ -106,6 +113,7 @@ function DeleteBoard({
                         </SubmitButton>
                     </ButtonGroup>
                 </form>
+                <FormError {...getFormFeedbackForField('general', state)} />
             </Modal>
         </>
     )

@@ -1,7 +1,8 @@
 'use client'
 import { ToastProvider } from '@entur/alert'
 import * as Sentry from '@sentry/react'
-import posthog, { type PostHogConfig } from 'posthog-js'
+import { redactAuthCodesInProperties } from 'app/_utils/redactAuthCodes'
+import posthog, { type CaptureResult, type PostHogConfig } from 'posthog-js'
 import { PostHogProvider } from 'posthog-js/react'
 import { type ReactNode, useEffect } from 'react'
 import {
@@ -39,21 +40,54 @@ export function showUC_UI_second() {
     }
 }
 
+function sanitizeProperties<T extends Record<string, unknown>>(
+    properties: T,
+): T {
+    const sanitized = redactAuthCodesInProperties(properties)
+    delete sanitized.$raw_user_agent
+    return sanitized
+}
+
+/**
+ * Removes the raw User-Agent and redacts one-time auth codes from an event's
+ * properties and person properties ($set/$set_once, including the nested
+ * copies inside properties) before it is sent to PostHog.
+ */
+function sanitizeEvent(event: CaptureResult): CaptureResult {
+    const properties = sanitizeProperties(event.properties)
+    if (properties.$set) properties.$set = sanitizeProperties(properties.$set)
+    if (properties.$set_once)
+        properties.$set_once = sanitizeProperties(properties.$set_once)
+    return {
+        ...event,
+        properties,
+        ...(event.$set && { $set: sanitizeProperties(event.$set) }),
+        ...(event.$set_once && {
+            $set_once: sanitizeProperties(event.$set_once),
+        }),
+    }
+}
+
 const basePostHogOptions: Partial<PostHogConfig> = {
     api_host: 'https://eu.i.posthog.com',
     capture_pageview: false,
     autocapture: false,
     opt_out_capturing_by_default: true,
+    disable_session_recording: true,
+    capture_heatmaps: false,
+    property_denylist: ['$raw_user_agent'],
     before_send: (event) => {
-        if (typeof window === 'undefined') return event
-        const hostname = window.location.hostname
-        const isLocal = hostname === 'localhost' || hostname === '127.0.0.1'
-        if (isLocal) {
-            // biome-ignore lint/suspicious/noConsole: Intentional logging for local development
-            console.log('PostHog event (blokkert, localhost):', event)
-            return null
+        if (!event) return null
+        if (typeof window !== 'undefined') {
+            const hostname = window.location.hostname
+            const isLocal = hostname === 'localhost' || hostname === '127.0.0.1'
+            if (isLocal) {
+                // biome-ignore lint/suspicious/noConsole: Intentional logging for local development
+                console.log('PostHog event (blokkert, localhost):', event)
+                return null
+            }
         }
-        return event
+        return sanitizeEvent(event)
     },
     // debug: true, // Used to test if PostHog turns on only with consent
 }

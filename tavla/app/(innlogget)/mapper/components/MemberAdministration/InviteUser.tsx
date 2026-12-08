@@ -6,25 +6,38 @@ import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
-import { getFormFeedbackForField } from 'app/(innlogget)/utils/forms'
+import {
+    getFormFeedbackForField,
+    type TFormFeedback,
+} from 'app/(innlogget)/utils/forms'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { useActionState, useRef } from 'react'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { inviteUserAction } from './actions'
 
 function InviteUser({ folderid }: { folderid?: FolderDB['id'] }) {
-    const [state, formAction] = useActionState(inviteUserAction, undefined)
     const { addToast } = useToast()
 
     const { capture } = usePosthogTracking()
 
     const formRef = useRef<HTMLFormElement>(null)
 
-    const action = async (data: FormData) => {
-        formAction(data)
-        formRef.current?.reset()
-        addToast('Medlem lagt til i mappen')
+    async function handleInvite(
+        prevState: TFormFeedback | undefined,
+        data: FormData,
+    ) {
+        const error = await inviteUserAction(prevState, data)
+
+        if (!error) {
+            formRef.current?.reset()
+            addToast('Medlem lagt til i mappen')
+        }
+
+        return error
     }
+
+    const [state, action] = useActionState(handleInvite, undefined)
+
     return (
         <form action={action} ref={formRef}>
             <Heading3 className="pb-2">Legg til medlem i mappen</Heading3>
