@@ -13,6 +13,7 @@
         "dev:persist": "next dev & yarn emulators",
         "dev:readonly": "next dev & firebase emulators:start --only auth,firestore,storage --project=ent-tavla-dev --import=./.db",
         "emulators": "firebase emulators:start --only auth,firestore,storage --project=ent-tavla-dev --import=./.db --export-on-exit=./.db",
+        "deploy:functions": "firebase deploy --only functions --project",
         "build": "next build",
         "build:prod": "NEXT_PUBLIC_ENV=prod next build",
         "typecheck": "tsc --noEmit --incremental false",

@@ -43,6 +43,7 @@ yarn typecheck                   # TypeScript check
 yarn test                        # Run unit tests (Vitest, run mode)
 yarn test:watch                  # Run unit tests in watch mode
 yarn generate                    # Regenerate GraphQL types (run after schema changes)
+yarn deploy:functions <dev|prd>  # Deploy Firebase Functions (same script CI runs on merge)
 yarn build                       # Build (dev)
 yarn build:prod                  # Build for production
 ```
@@ -91,7 +92,7 @@ Test the running server: `curl localhost:3001/active -H "Authorization: Bearer s
 
 In dev/prd, Redis is Google Memorystore, provisioned with Team Plattform's Terraform module in [`entur/tavla-deployment-config`](https://github.com/entur/tavla-deployment-config); `REDIS_HOST`/`REDIS_PORT`/`REDIS_PASSWORD` come from Secret Manager. Locally, `backend/start-redis.sh` runs a plain Redis.
 
-Firebase Functions (`tavla/firebaseFunctions/`) are deployed by `.github/workflows/cd-firebase-functions.yml` on merge to `main` when files under `tavla/firebaseFunctions/**` change, first to dev and then to prd (`firebase deploy --only functions`, authenticated with Workload Identity Federation).
+Firebase Functions (`tavla/firebaseFunctions/`) are deployed by `.github/workflows/cd-firebase-functions.yml` on merge to `main` when files under `tavla/firebaseFunctions/**` change, first to dev and then to prd (`yarn deploy:functions <env> --non-interactive --force`, authenticated with Workload Identity Federation).
 
 Changing a folder logo calls `POST /update/:bid` for every board in the folder (via `app/_utils/updateBoardsInFolder.ts`), which makes tavla-visning reload and fetch the new logo.
 

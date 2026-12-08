@@ -36,4 +36,4 @@ jobs:
 
       - name: Deploy
         working-directory: tavla
-        run: yarn firebase deploy --only functions --project "${{ inputs.environment }}" --non-interactive --force
+        run: yarn deploy:functions "${{ inputs.environment }}" --non-interactive --force
