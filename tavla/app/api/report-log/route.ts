@@ -19,6 +19,7 @@ const ReportCode = z.enum([
     'fetch_board',
     'showing_cached_data',
     'error_screen_cache_expired',
+    'error_screen_no_data',
 ])
 
 const ReportSchema = z.object({
