@@ -87,7 +87,7 @@ Test the running server: `curl localhost:3001/active -H "Authorization: Bearer s
 2. Backend publishes to Redis channels (`update` global, or `<board-id>` specific)
 3. Frontend long-polls `GET /subscribe/:bid` — returns first event or times out after 90s, then re-subscribes
 4. `active_boards` counter in Redis tracks currently connected boards
-5. `POST /heartbeat` — sent every 60s by tavla-visning for presence/analytics tracking; the response also returns the backend's current time (`{ time: <ms since epoch> }`), which tavla-visning uses to keep its displayed clock correct even when the display hardware's own system clock is wrong
+5. `POST /heartbeat` — sent every 60s by tavla-visning for presence/analytics tracking; the response also returns the backend's current time (`{ time: <ms since epoch> }`), which tavla-visning uses to keep its displayed clock correct even when the display hardware's own system clock is wrong. The same timestamp is stored as `last_seen` in the `heartbeat:<bid>` Redis entry (24h TTL) and returned by `GET /heartbeat/active`
 
 In dev/prd, Redis is Google Memorystore, provisioned with Team Plattform's Terraform module in [`entur/tavla-deployment-config`](https://github.com/entur/tavla-deployment-config); `REDIS_HOST`/`REDIS_PORT`/`REDIS_PASSWORD` come from Secret Manager. Locally, `backend/start-redis.sh` runs a plain Redis.
 
@@ -114,6 +114,14 @@ Backend env vars for local dev: `BACKEND_API_KEY=super_secret_key`, `REDIS_PASSW
 
 **File organization:** Files shared across multiple routes belong in `tavla/app/_components`, `tavla/app/_hooks`, or `tavla/app/_utils`. Route-specific files stay co-located with their route.
 
+**Forms and server actions:** A form calls its server action through a local `handleX` function (e.g. `handleSave`) passed to `useActionState`. Each form component gets its own folder with `actions.ts` (server actions) and `validation.ts` (Zod schema) next to it. Reference: `tavla/app/(innlogget)/tavler/[id]/rediger/components/EditTitle/`.
+
+**Access checks:** Every server action in the edit view (`tavler/[id]/rediger`) that writes to a board checks `userCanEditBoard(bid)` (`tavla/app/(innlogget)/utils/firebase.ts`) before writing, so nobody can change someone else's board.
+
+**PostHog tracking:** Track through `usePosthogTracking()` (`tavla/app/posthog/usePosthogTracking.ts`), not `posthog.capture` directly. Events and their properties are typed in `EventMap` in `tavla/app/posthog/events.ts`, grouped by a `location` from `LOCATIONS` (e.g. `edit_board_page`) so related events get consistent names and are easy to find.
+
+**Firestore access:** Database calls should live in one place. Today they are split between `tavla/src/firestore.ts` and `tavla/app/(innlogget)/utils/firebase.ts`, and `tavla/app/(innlogget)/actions.ts` also calls `adminDb` directly (`tavla/src/utils/firebase.ts` only sets up the client app). Which file becomes the single home is decided in a separate cleanup task. Until then, don't add new `adminDb` calls anywhere else — add a function to `src/firestore.ts` or `app/(innlogget)/utils/firebase.ts` instead.
+
 **JSDoc on utils:** Every exported (and non-trivial internal) function in a utils file (`tavla/app/_utils/`, `tavla/src/utils/`, or any `_utils` folder) must have a JSDoc comment: a short description, `@param` for each parameter, `@returns`, and `@template` for generic type parameters. See `omitUndefinedValues` in `tavla/src/utils/typeguards.ts` for the expected style.
 
 **GraphQL:** Operations defined in `.graphql` files, types generated via `yarn generate` (config in `codegen.ts` and `graphql.config.json`). Always run `yarn generate` after schema changes.
@@ -137,9 +145,21 @@ When adding, removing, or modifying any `.graphql` file under `tavla/src/graphql
 
 **Accessibility:** All UI/UX changes must follow WCAG (semantic HTML, ARIA, color contrast, keyboard navigation).
 
-## Commit Convention (gitmoji subset)
+## Code Style
 
-Start commit messages with an emoji and imperative Norwegian verb:
+Conventions agreed at the developer sync (2026-12-03), shared with `tavla-visning`. They apply to new and changed code — don't rewrite existing code just to follow them.
+
+- **Exports:** put `export` on the declaration (`export function X`, `export type Y`), not in an `export { X }` list at the bottom of the file.
+- **Functions:** use `function` declarations for components and named functions, not `const X = () => …`. Inline callbacks can stay arrow functions.
+- **File names:** name a new component's file after the component (`EditTitle.tsx`), not `index.tsx`. Rename an existing `index.tsx` when you're working in it anyway.
+- **Lists:** prefer `.map` / `.filter` / `.reduce` over `for` loops.
+- **Comments:** write code comments in English.
+- **Component file order:** imports → constants → props type → main component → helper functions.
+- **`T` prefix:** only codegen-generated types — see **Naming convention — `T` prefix** under Key Patterns.
+
+## Commit & PR Title Convention (gitmoji subset)
+
+We squash-merge, so the **PR title** becomes the commit message on `main`. Start PR titles with an emoji and an imperative Norwegian verb. Commits inside a PR are free-form.
 
 | Emoji | When |
 |-------|------|
@@ -153,6 +173,7 @@ Start commit messages with an emoji and imperative Norwegian verb:
 | 🔒 | Security |
 | 📝 | Docs |
 | 📈 | Metrics/telemetry |
+| 🤖 | AI, agents, bots (skills, CLAUDE.md, agent instructions) |
 
 Branch naming: `feature/`, `bugfix/`, `rydding/` prefix + short description.
 
