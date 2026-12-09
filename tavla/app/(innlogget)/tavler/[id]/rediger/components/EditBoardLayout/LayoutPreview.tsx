@@ -1,3 +1,4 @@
+import { TurnableIcon } from 'node_modules/@entur/icons/dist'
 import type { LayoutValue } from './validation'
 
 type Props = {
@@ -58,7 +59,14 @@ export function LayoutPreview({ value, tileCount }: Props) {
             </div>
         )
     }
-    return <div className={PREVIEW_CLASSNAME} />
+    return (
+        <div
+            className={`flex flex-col justify-center items-center ${PREVIEW_CLASSNAME}`}
+        >
+            {' '}
+            <TurnableIcon color="var(--tertiary-background-color)" size="40" />
+        </div>
+    )
 }
 
 function LayoutPreviewTile() {
