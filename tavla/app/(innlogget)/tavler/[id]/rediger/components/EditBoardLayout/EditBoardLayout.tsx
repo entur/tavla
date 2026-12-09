@@ -3,17 +3,12 @@ import { FeedbackText, Radio, RadioGroup } from '@entur/form'
 import { Paragraph, SubParagraph } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
-import {
-    startTransition,
-    useActionState,
-    useEffect,
-    useMemo,
-    useState,
-} from 'react'
+import { startTransition, useActionState, useMemo, useOptimistic } from 'react'
 import type { BoardDB } from 'types/db-types/boards'
 import { type LayoutState, saveLayout } from './actions'
 import { LayoutPreview } from './LayoutPreview'
-import { type LayoutValue, layoutSchema } from './validation'
+import { getAvailableLayoutModes } from './utils'
+import type { LayoutValue } from './validation'
 
 type Props = {
     board: BoardDB
@@ -32,12 +27,17 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
     const { capture } = usePosthogTracking()
 
     const tileCount = board.tiles.length
+
     const availableLayoutModes = useMemo(
-        () => getAvailableLayoutModes(tileCount),
+        () =>
+            getAvailableLayoutModes(tileCount).map((value) => ({
+                value,
+                title: layoutModes[value],
+            })),
         [tileCount],
     )
 
-    const [selectedLayout, setSelectedLayout] = useState<LayoutValue>(
+    const [optimisticLayout, setOptimisticLayout] = useOptimistic(
         board.layout ?? 'auto',
     )
 
@@ -59,18 +59,8 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
 
     const error = state?.status === 'error' ? state.message : undefined
 
-    useEffect(() => {
-        const isSelectedValid = availableLayoutModes.some(
-            (mode) => mode.value === selectedLayout,
-        )
-        if (!isSelectedValid) {
-            setSelectedLayout('auto')
-            startTransition(() => action('auto'))
-        }
-    }, [availableLayoutModes, selectedLayout, action])
-
     function handleChange(value: LayoutValue) {
-        setSelectedLayout(value)
+        setOptimisticLayout(value)
         startTransition(() => {
             action(value)
         })
@@ -95,7 +85,7 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
             >
                 <RadioGroup
                     name="layout"
-                    value={selectedLayout}
+                    value={optimisticLayout}
                     onChange={(e) =>
                         handleChange(e.target.value as LayoutValue)
                     }
@@ -125,16 +115,4 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
             )}
         </div>
     )
-}
-
-function isValidLayoutConfiguration(value: LayoutValue, tileCount: number) {
-    if (value === 'highlight') return tileCount === 3 || tileCount === 4
-    if (value === 'grid') return tileCount === 4
-    return true
-}
-
-function getAvailableLayoutModes(tileCount: number) {
-    return layoutSchema.options
-        .filter((value) => isValidLayoutConfiguration(value, tileCount))
-        .map((value) => ({ value, title: layoutModes[value] }))
 }
