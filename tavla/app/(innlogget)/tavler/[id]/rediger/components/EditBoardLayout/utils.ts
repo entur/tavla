@@ -10,6 +10,8 @@ export function isValidLayoutConfiguration(
     layout: LayoutValue,
     tileCount: number,
 ) {
+    if (layout === 'horizontal' || layout === 'vertical')
+        return tileCount >= 2 && tileCount <= 4
     if (layout === 'highlight') return tileCount === 3 || tileCount === 4
     if (layout === 'grid') return tileCount === 4
     return true
