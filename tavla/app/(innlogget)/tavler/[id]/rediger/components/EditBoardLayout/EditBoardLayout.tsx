@@ -36,7 +36,6 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
         () => getAvailableLayoutModes(tileCount),
         [tileCount],
     )
-    const viewLayoutsVertically = availableLayoutModes.length >= 5
 
     const [selectedLayout, setSelectedLayout] = useState<LayoutValue>(
         board.layout ?? 'auto',
@@ -76,6 +75,8 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
             action(value)
         })
     }
+
+    const viewLayoutsVertically = availableLayoutModes.length >= 5
 
     return (
         <div>
@@ -126,7 +127,7 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
     )
 }
 
-function isValidLayout(value: LayoutValue, tileCount: number) {
+function isValidLayoutConfiguration(value: LayoutValue, tileCount: number) {
     if (value === 'highlight') return tileCount === 3 || tileCount === 4
     if (value === 'grid') return tileCount === 4
     return true
@@ -134,6 +135,6 @@ function isValidLayout(value: LayoutValue, tileCount: number) {
 
 function getAvailableLayoutModes(tileCount: number) {
     return layoutSchema.options
-        .filter((value) => isValidLayout(value, tileCount))
+        .filter((value) => isValidLayoutConfiguration(value, tileCount))
         .map((value) => ({ value, title: layoutModes[value] }))
 }
