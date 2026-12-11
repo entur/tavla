@@ -12,13 +12,14 @@ use axum::{
 const METRICS_UPDATE_INTERVAL_SECS: u64 = 600; // 10 minutes - how often to update Prometheus metrics
 const SUBSCRIBE_TIMEOUT_SECS: u64 = 90; // 1.5 minutes - max wait time for subscribe connections
 const HEARTBEAT_TTL_SECS: u64 = 86400; // 24 hours - how long heartbeats are stored in Redis
+const LAST_SEEN_MAX_BIDS: usize = 100;
 
 use axum_auth::AuthBearer;
 use prometheus::{Encoder, Gauge, GaugeVec, Opts, Registry, TextEncoder};
 use serde_json::{json, to_string, Value};
 use tokio::{net::TcpListener, time};
 
-use redis::{AsyncCommands, ConnectionLike};
+use redis::{aio::MultiplexedConnection, AsyncCommands, ConnectionLike};
 
 use tokio_stream::StreamExt;
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
@@ -299,6 +300,7 @@ async fn main() {
         .route("/heartbeat", post(heartbeat))
         .route("/metrics", get(metrics_handler))
         .route("/heartbeat/active", get(active_boards_heartbeat))
+        .route("/heartbeat/last-seen", post(last_seen))
         .with_state(redis_clients)
         .layer(cors);
 
@@ -376,6 +378,69 @@ async fn active_boards_heartbeat(
         count: clients.len(),
         clients,
     }))
+}
+
+#[derive(Deserialize)]
+struct LastSeenRequest {
+    bids: Vec<String>,
+}
+
+async fn last_seen(
+    AuthBearer(token): AuthBearer,
+    State(state): State<AppState>,
+    Json(payload): Json<LastSeenRequest>,
+) -> Result<Json<HashMap<String, Option<u64>>>, StatusCode> {
+    if token != state.key {
+        return Err(StatusCode::UNAUTHORIZED);
+    }
+
+    if payload.bids.len() > LAST_SEEN_MAX_BIDS {
+        return Err(StatusCode::BAD_REQUEST);
+    }
+
+    let mut connection = state
+        .replicas
+        .get_multiplexed_async_connection()
+        .await
+        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+
+    let last_seen = fetch_last_seen(&mut connection, &payload.bids)
+        .await
+        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+
+    Ok(Json(last_seen))
+}
+
+#[derive(Deserialize)]
+struct LastSeenEntry {
+    last_seen: Option<u64>,
+}
+
+/// Looks up `last_seen` for each bid with a single MGET. A bid maps to `None`
+/// if it has no heartbeat, the entry can't be parsed, or it lacks `last_seen`.
+async fn fetch_last_seen(
+    connection: &mut MultiplexedConnection,
+    bids: &[String],
+) -> redis::RedisResult<HashMap<String, Option<u64>>> {
+    if bids.is_empty() {
+        return Ok(HashMap::new());
+    }
+
+    let keys: Vec<String> = bids.iter().map(|bid| format!("heartbeat:{bid}")).collect();
+
+    let values: Vec<Option<String>> = connection.mget(&keys).await?;
+
+    Ok(bids
+        .iter()
+        .cloned()
+        .zip(values)
+        .map(|(bid, value)| {
+            let last_seen = value
+                .and_then(|v| serde_json::from_str::<LastSeenEntry>(&v).ok())
+                .and_then(|entry| entry.last_seen);
+            (bid, last_seen)
+        })
+        .collect())
 }
 
 async fn check_health(State(mut state): State<AppState>) -> Result<StatusCode, AppError> {

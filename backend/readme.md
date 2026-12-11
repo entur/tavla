@@ -218,6 +218,7 @@ I dev og prd kjører Redis som Google Memorystore, satt opp med Team Plattforms 
 | POST | `/update/:bid` | Ja (Bearer) | Publiserer update for én tavle |
 | POST | `/update` | Ja (Bearer) | Publiserer update til alle |
 | POST | `/reset` | Ja (Bearer) | Nullstiller `active_boards` etter å ha trigget update |
+| POST | `/heartbeat/last-seen` | Ja (Bearer) | Henter `last_seen` for opptil 100 tavler |
 
 > Merk: `/subscribe/:bid` har per nå ingen autentisering – vurder om dette bør endres.
 
@@ -262,6 +263,18 @@ Publiserer et `update`-signal som gjelder alle tavler.
 
 ### POST /reset
 Publiserer først en `update` til alle, venter noen sekunder og setter deretter `active_boards = 0`.
+
+### POST /heartbeat/last-seen
+Krever bearer-token. Henter `last_seen` (ms siden epoch) fra `heartbeat:<bid>` for opptil 100 tavler med én `MGET`.
+Body:
+```json
+{ "bids": ["abc", "def"] }
+```
+Respons:
+```json
+{ "abc": 1765100000000, "def": null }
+```
+`null` betyr ingen heartbeat siste 24 t, en gammel oppføring uten `last_seen`, eller en oppføring som ikke kan leses. Bare `last_seen` leses fra oppføringen, så endringer i andre felt i heartbeat-cachen påvirker ikke endepunktet. Flere enn 100 bids gir 400.
 
 ## Meldingsmodeller
 
