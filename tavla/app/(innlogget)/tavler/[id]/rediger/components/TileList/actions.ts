@@ -8,6 +8,7 @@ import { redirect } from 'next/navigation'
 import { getBoard, updateBoard } from 'src/firestore'
 import type { BoardTileDB } from 'src/types/db-types/boards'
 import { logToGcp } from 'src/utils/logging'
+import { resolveLayout } from '../EditBoardLayout/utils'
 
 export type DeleteTileState =
     | { status: 'success' }
@@ -52,12 +53,21 @@ export async function deleteTile(
                 currentPalette as (typeof countyThemeValues)[number],
             )
 
+        const resolvedLayout = resolveLayout(
+            board?.layout,
+            remainingTiles?.length ?? 0,
+        )
+
         const updatePayload: Record<string, unknown> = {
             tiles: FieldValue.arrayRemove(tileToDelete),
         }
 
         if (shouldResetPalette) {
             updatePayload.transportPalette = 'default'
+        }
+
+        if (resolvedLayout !== board?.layout) {
+            updatePayload.layout = resolvedLayout
         }
 
         await updateBoard(boardId, updatePayload)

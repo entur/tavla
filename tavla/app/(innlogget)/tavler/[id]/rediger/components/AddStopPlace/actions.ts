@@ -7,12 +7,14 @@ import { redirect } from 'next/navigation'
 import { getBoard, updateBoard } from 'src/firestore'
 import type {
     BoardDB,
+    BoardLayout,
     BoardTileDB,
     LocationDB,
     TransportPalette,
 } from 'src/types/db-types/boards'
 import { logToGcp } from 'src/utils/logging'
 import { omitUndefinedValues } from 'src/utils/typeguards'
+import { resolveLayout } from '../EditBoardLayout/utils'
 import {
     closestStopPlacesToTiles,
     getDrivingDistance,
@@ -41,11 +43,14 @@ async function addTiles(bid: BoardDB['id'], tiles: BoardTileDB[]) {
 
     try {
         const currentBoard = await getBoard(bid)
+        const newTileCount = (currentBoard?.tiles.length ?? 0) + tiles.length
+        const resolvedLayout = resolveLayout(currentBoard?.layout, newTileCount)
 
         const updateData: {
             tiles: FieldValue
             isCombinedTiles: boolean
             transportPalette?: TransportPalette
+            layout?: BoardLayout
         } = {
             tiles: FieldValue.arrayUnion(...tiles.map(omitUndefinedValues)),
             isCombinedTiles: currentBoard?.isCombinedTiles || false,
@@ -53,6 +58,10 @@ async function addTiles(bid: BoardDB['id'], tiles: BoardTileDB[]) {
 
         if (!currentBoard?.tiles || currentBoard.tiles.length === 0) {
             updateData.transportPalette = 'default'
+        }
+
+        if (resolvedLayout !== currentBoard?.layout) {
+            updateData.layout = resolvedLayout
         }
 
         await updateBoard(bid, updateData)
