@@ -411,6 +411,11 @@ async fn last_seen(
     Ok(Json(last_seen))
 }
 
+#[derive(Deserialize)]
+struct LastSeenEntry {
+    last_seen: Option<u64>,
+}
+
 /// Looks up `last_seen` for each bid with a single MGET. A bid maps to `None`
 /// if it has no heartbeat, the entry can't be parsed, or it lacks `last_seen`.
 async fn fetch_last_seen(
@@ -423,11 +428,7 @@ async fn fetch_last_seen(
 
     let keys: Vec<String> = bids.iter().map(|bid| format!("heartbeat:{bid}")).collect();
 
-    // Explicit MGET: redis-rs' mget() sends GET when given a single key.
-    let values: Vec<Option<String>> = redis::cmd("MGET")
-        .arg(&keys)
-        .query_async(connection)
-        .await?;
+    let values: Vec<Option<String>> = connection.mget(&keys).await?;
 
     Ok(bids
         .iter()
@@ -435,8 +436,8 @@ async fn fetch_last_seen(
         .zip(values)
         .map(|(bid, value)| {
             let last_seen = value
-                .and_then(|v| serde_json::from_str::<ActiveInfo>(&v).ok())
-                .and_then(|info| info.last_seen);
+                .and_then(|v| serde_json::from_str::<LastSeenEntry>(&v).ok())
+                .and_then(|entry| entry.last_seen);
             (bid, last_seen)
         })
         .collect())

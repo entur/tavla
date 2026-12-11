@@ -274,7 +274,7 @@ Respons:
 ```json
 { "abc": 1765100000000, "def": null }
 ```
-`null` betyr ingen heartbeat siste 24 t, eller en gammel oppføring uten `last_seen`. Flere enn 100 bids gir 400.
+`null` betyr ingen heartbeat siste 24 t, en gammel oppføring uten `last_seen`, eller en oppføring som ikke kan leses. Bare `last_seen` leses fra oppføringen, så endringer i andre felt i heartbeat-cachen påvirker ikke endepunktet. Flere enn 100 bids gir 400.
 
 ## Meldingsmodeller
 
