@@ -88,6 +88,7 @@ Test the running server: `curl localhost:3001/active -H "Authorization: Bearer s
 3. Frontend long-polls `GET /subscribe/:bid` — returns first event or times out after 90s, then re-subscribes
 4. `active_boards` counter in Redis tracks currently connected boards
 5. `POST /heartbeat` — sent every 60s by tavla-visning for presence/analytics tracking; the response also returns the backend's current time (`{ time: <ms since epoch> }`), which tavla-visning uses to keep its displayed clock correct even when the display hardware's own system clock is wrong. The same timestamp is stored as `last_seen` in the `heartbeat:<bid>` Redis entry (24h TTL) and returned by `GET /heartbeat/active`
+6. `POST /heartbeat/last-seen` (bearer auth) — takes `{ "bids": [...] }` (max 100), reads `heartbeat:<bid>` with one `MGET` and returns `{ <bid>: last_seen | null }`
 
 In dev/prd, Redis is Google Memorystore, provisioned with Team Plattform's Terraform module in [`entur/tavla-deployment-config`](https://github.com/entur/tavla-deployment-config); `REDIS_HOST`/`REDIS_PORT`/`REDIS_PASSWORD` come from Secret Manager. Locally, `backend/start-redis.sh` runs a plain Redis.
 
