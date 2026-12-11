@@ -21,7 +21,7 @@ export const updateLastActiveOnSchedule = scheduledFunction(
         const updatePromises = notDirectLinkBoards.map(async (client) => {
             try {
                 await boardsCollection.doc(client.bid).update({
-                    'meta.lastActiveTimestamp': client.last_seen ?? Date.now(),
+                    'meta.lastActiveTimestamp': client.last_seen,
                 })
                 successCount++
             } catch {
