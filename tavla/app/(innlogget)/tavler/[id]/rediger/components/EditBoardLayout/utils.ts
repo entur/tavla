@@ -1,3 +1,4 @@
+import type { BoardDB } from 'types/db-types/boards'
 import { type LayoutValue, layoutSchema } from './validation'
 
 /**
@@ -40,4 +41,22 @@ export function resolveLayout(
 ): LayoutValue {
     if (!layout || !isValidLayoutConfiguration(layout, tileCount)) return 'auto'
     return layout
+}
+
+/**
+ * Checks whether the "Organisering av stoppesteder" layout section should be shown.
+ * @param board - The board, used to check tile count and whether tiles are combined.
+ * @param isEditBoardLayoutEnabled - Whether the EDIT_BOARD_LAYOUT feature flag is on.
+ * @returns true if the layout section should be rendered.
+ */
+export function showEditBoardLayout(
+    board: Pick<BoardDB, 'isCombinedTiles' | 'tiles'>,
+    isEditBoardLayoutEnabled: boolean,
+): boolean {
+    return (
+        isEditBoardLayoutEnabled &&
+        !board.isCombinedTiles &&
+        board.tiles.length >= 2 &&
+        board.tiles.length <= 4
+    )
 }

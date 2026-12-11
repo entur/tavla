@@ -5,6 +5,8 @@ import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { startTransition, useActionState, useMemo, useOptimistic } from 'react'
 import type { BoardDB } from 'types/db-types/boards'
+import { NewFeatureTag } from '../PromoteNewFeature/NewFeatureTag'
+import { ORGANISERING_STOPPESTEDER_ANCHOR_ID } from '../PromoteNewFeature/utils'
 import { type LayoutState, saveLayout } from './actions'
 import { LayoutPreview } from './LayoutPreview'
 import { getAvailableLayoutModes } from './utils'
@@ -70,7 +72,15 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
 
     return (
         <div>
-            <Paragraph className="mb-2">Organisering av stoppesteder</Paragraph>
+            <div className="flex flex-row gap-2">
+                <Paragraph
+                    id={ORGANISERING_STOPPESTEDER_ANCHOR_ID}
+                    className="mb-2 scroll-mt-40"
+                >
+                    Organisering av stoppesteder
+                </Paragraph>
+                <NewFeatureTag />
+            </div>
             <SubParagraph className="mb-4">
                 Velg hvordan stoppestedene skal være organisert på Tavla. Dersom
                 du velger automatisk, vil de organiseres basert på dimensjonene

@@ -45,7 +45,7 @@ async function RootLayout({ children }: { children: ReactNode }) {
     const loggedIn = (await getUserFromSessionCookie()) !== null
 
     return (
-        <html lang="nb">
+        <html lang="nb" className="scroll-smooth">
             <head>
                 <Script
                     strategy="beforeInteractive"
