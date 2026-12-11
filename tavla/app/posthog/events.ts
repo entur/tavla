@@ -360,6 +360,7 @@ export type EventMap = {
             | 'info_message'
             | 'element_select'
             | 'language'
+            | 'layout'
         value:
             | 'combined'
             | 'separate'
@@ -380,6 +381,11 @@ export type EventMap = {
             | 'logo'
             | 'nb'
             | 'en'
+            | 'auto'
+            | 'vertical'
+            | 'horizontal'
+            | 'highlight'
+            | 'grid'
     }
 
     view_mode_changed: WithLocation<
@@ -387,6 +393,14 @@ export type EventMap = {
     > & {
         value: 'Liggende' | 'Stående'
     }
+
+    /* Ny feature-varsel */
+    new_feature_alert_clicked: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    >
+    new_feature_alert_dismissed: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    >
 
     /* FAQ */
     faq_link_clicked: WithLocation<
