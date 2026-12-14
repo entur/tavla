@@ -114,12 +114,12 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
                                 className="sr-only"
                             >
                                 Viser når tavlen sist var i bruk. «Aktiv nå»
-                                betyr at tavlen har vært i bruk de siste 3
+                                betyr at tavlen har vært online de siste 3
                                 minuttene.
                             </span>
                             Sist aktiv
                             <Tooltip
-                                content="Viser når tavlen sist var i bruk. «Aktiv nå» betyr at tavlen har vært i bruk de siste 3 minuttene."
+                                content="Viser når tavlen sist var i bruk. «Aktiv nå» betyr at tavlen har vært online de siste 3 minuttene."
                                 placement="top"
                             >
                                 <ValidationInfoFilledIcon
@@ -203,7 +203,7 @@ function LastActive({ timestamp }: { timestamp?: number }) {
     const { isActive, label } = lastActiveToStatus(timestamp)
     if (isActive) return <BulletBadge variant="success">{label}</BulletBadge>
 
-    return label
+    return <BulletBadge variant="neutral">{label}</BulletBadge>
 }
 
 /**
