@@ -4,7 +4,7 @@ import type { LOCATIONS } from 'app/posthog/events'
 import type { BoardDB } from 'types/db-types/boards'
 import { AddStopPlaceTile } from './AddStopPlace/AddStopPlaceTile'
 import { EditBoardLayout } from './EditBoardLayout/EditBoardLayout'
-import { showEditBoardLayout } from './EditBoardLayout/utils'
+import { isEditBoardLayoutVisible } from './EditBoardLayout/utils'
 import { EditElements } from './EditElements/EditElements'
 import { EditFontSize } from './EditFontSize/EditFontSize'
 import { EditInfoMessage } from './EditInfoMessage/EditInfoMessage'
@@ -56,12 +56,13 @@ export function EditBoardSidebar({
                     board={board}
                     trackingLocation={trackingLocation}
                 />
-                {showEditBoardLayout(board, isEditBoardLayoutEnabled) && (
-                    <EditBoardLayout
-                        board={board}
-                        trackingLocation={trackingLocation}
-                    />
-                )}
+                {isEditBoardLayoutEnabled &&
+                    isEditBoardLayoutVisible(board) && (
+                        <EditBoardLayout
+                            board={board}
+                            trackingLocation={trackingLocation}
+                        />
+                    )}
             </EditSection>
 
             <EditSection title="Hva vil du vise på tavla?">

@@ -10,17 +10,13 @@ import {
 
 type Props = {
     trackingLocation: EventProps<'new_feature_alert_clicked'>['location']
-    showEditBoardLayout: boolean
 }
 
-export function NewFeatureAlert({
-    trackingLocation,
-    showEditBoardLayout,
-}: Props) {
+export function NewFeatureAlert({ trackingLocation }: Props) {
     const { capture } = usePosthogTracking()
     const variant = useNewFeatureBannerVariant()
 
-    if (variant !== 'test' || !showEditBoardLayout) {
+    if (variant !== 'test') {
         return null
     }
 

@@ -1,4 +1,4 @@
-import { TurnableIcon } from 'node_modules/@entur/icons/dist'
+import { TurnableIcon } from '@entur/icons'
 import type { LayoutValue } from './validation'
 
 type Props = {

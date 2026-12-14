@@ -4,7 +4,7 @@ import { isFeatureEnabled } from 'app/posthog/nodePosthogClient'
 import type { BoardDB } from 'src/types/db-types/boards'
 import { BoardLinkActions } from './BoardLinkActions'
 import { BoardTitle } from './BoardTitle'
-import { showEditBoardLayout } from './EditBoardLayout/utils'
+import { isEditBoardLayoutVisible } from './EditBoardLayout/utils'
 import { EditBoardSidebar } from './EditBoardSidebar'
 import { PreviewSection } from './PreviewSection'
 import { NewFeatureAlert } from './PromoteNewFeature/NewFeatureAlert'
@@ -23,10 +23,8 @@ export async function EditBoard({
         FeatureFlags.EDIT_BOARD_LAYOUT,
     )
 
-    const canShowEditBoardLayout = showEditBoardLayout(
-        board,
-        isEditBoardLayoutEnabled,
-    )
+    const renderNewFeatureAlert =
+        isEditBoardLayoutEnabled && isEditBoardLayoutVisible(board)
 
     const trackingLocation = board.isDraft
         ? LOCATIONS.EditBoardWithoutUser
@@ -47,10 +45,10 @@ export async function EditBoard({
                 </section>
 
                 <aside className="w-full shrink-0 lg:w-[536px]">
-                    <NewFeatureAlert
-                        trackingLocation={trackingLocation}
-                        showEditBoardLayout={canShowEditBoardLayout}
-                    />
+                    {renderNewFeatureAlert && (
+                        <NewFeatureAlert trackingLocation={trackingLocation} />
+                    )}
+
                     <BoardTitle
                         board={board}
                         trackingLocation={trackingLocation}
