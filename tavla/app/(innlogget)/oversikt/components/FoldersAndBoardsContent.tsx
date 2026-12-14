@@ -21,12 +21,14 @@ interface FoldersAndBoardsContentProps {
     folders: Folder[]
     privateBoards: BoardDB[]
     allBoards: BoardDB[]
+    lastSeen: Record<string, number>
 }
 
 export function FoldersAndBoardsContent({
     folders,
     privateBoards,
     allBoards,
+    lastSeen,
 }: FoldersAndBoardsContentProps) {
     const elementsListCount = privateBoards.length + folders.length
     const [search, setSearch] = useState('')
@@ -89,6 +91,7 @@ export function FoldersAndBoardsContent({
                     <BoardTable
                         folders={filteredFolders}
                         boards={filteredBoards}
+                        lastSeen={lastSeen}
                     />
                 )}
             </div>

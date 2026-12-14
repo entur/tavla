@@ -1,4 +1,5 @@
 import { Heading1 } from '@entur/typography'
+import { getLastSeen } from 'app/_utils/getLastSeen'
 import {
     getBoards,
     getFoldersForUser,
@@ -29,6 +30,7 @@ async function FoldersAndBoardsPage() {
     const folderBoards =
         allFolderBoardIds.length > 0 ? await getBoards(allFolderBoardIds) : []
     const allBoards = [...privateBoards, ...folderBoards]
+    const lastSeen = await getLastSeen(allBoards.map((board) => board.id))
 
     return (
         <main id="main-content" className="container flex flex-col gap-8 pb-20">
@@ -45,6 +47,7 @@ async function FoldersAndBoardsPage() {
                     folders={folders}
                     privateBoards={privateBoards}
                     allBoards={allBoards}
+                    lastSeen={lastSeen}
                 />
             </div>
         </main>

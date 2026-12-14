@@ -18,12 +18,13 @@ import {
 import { formatTimestamp, lastActiveToStatus } from 'app/(innlogget)/utils/time'
 import type { Folder } from 'app/(innlogget)/utils/types'
 import Link from 'next/link'
-import { Tag } from 'node_modules/@entur/layout'
+import { BulletBadge, Tag } from 'node_modules/@entur/layout'
 import type { BoardDB } from 'src/types/db-types/boards'
 
 type BoardTableProps = {
     folders?: Folder[]
     boards: BoardDB[]
+    lastSeen?: Record<string, number>
 }
 
 type BaseTableItem = {
@@ -36,6 +37,7 @@ type BaseTableItem = {
 type BoardTableItem = BaseTableItem & {
     type: 'board'
     board: BoardDB
+    lastActiveTimestamp?: number
 }
 
 type FolderTableItem = BaseTableItem & {
@@ -57,7 +59,7 @@ const createdLast24Hours = (data: BoardTableItem) => {
     return timestamp >= twentyFourHoursAgo
 }
 
-function BoardTable({ folders = [], boards }: BoardTableProps) {
+function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
     const foldersMapped: TableItem[] = folders.map((folder) => ({
         type: 'folder',
         id: folder.id,
@@ -73,7 +75,10 @@ function BoardTable({ folders = [], boards }: BoardTableProps) {
         name: board.meta.title ?? DEFAULT_BOARD_NAME,
         link: `/tavler/${board.id}/rediger`,
         lastModified: board.meta.dateModified,
-        lastActiveTimestamp: board.meta.lastActiveTimestamp,
+        lastActiveTimestamp: mostRecentTimestamp(
+            board.meta.lastActiveTimestamp,
+            lastSeen[board.id],
+        ),
         board: board,
     }))
 
@@ -108,11 +113,15 @@ function BoardTable({ folders = [], boards }: BoardTableProps) {
                                 id="last-active-description"
                                 className="sr-only"
                             >
-                                Viser når tavlen sist var i bruk.
+                                {
+                                    'Viser når tavlen sist var i bruk. «Aktiv nå» betyr at tavlen har vært i bruk de siste 3 minuttene.'
+                                }
                             </span>
                             Sist aktiv
                             <Tooltip
-                                content="Viser når tavlen sist var i bruk."
+                                content={
+                                    'Viser når tavlen sist var i bruk. «Aktiv nå» betyr at tavlen har vært i bruk de siste 3 minuttene.'
+                                }
                                 placement="top"
                             >
                                 <ValidationInfoFilledIcon
@@ -162,11 +171,13 @@ function BoardTable({ folders = [], boards }: BoardTableProps) {
                                     )}
                             </DataCell>
                             <DataCell>
-                                {lastActiveToStatus(
-                                    data.type === 'board'
-                                        ? data.board.meta.lastActiveTimestamp
-                                        : undefined,
-                                )}
+                                <LastActive
+                                    timestamp={
+                                        data.type === 'board'
+                                            ? data.lastActiveTimestamp
+                                            : undefined
+                                    }
+                                />
                             </DataCell>
                             <DataCell>
                                 {data?.lastModified
@@ -182,6 +193,18 @@ function BoardTable({ folders = [], boards }: BoardTableProps) {
             </Table>
         </div>
     )
+}
+
+function LastActive({ timestamp }: { timestamp?: number }) {
+    const { isActive, label } = lastActiveToStatus(timestamp)
+    if (!isActive) return label
+    return <BulletBadge variant="success">{label}</BulletBadge>
+}
+
+function mostRecentTimestamp(a?: number, b?: number) {
+    if (a === undefined) return b
+    if (b === undefined) return a
+    return Math.max(a, b)
 }
 
 export { BoardTable }
