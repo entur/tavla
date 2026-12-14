@@ -6,14 +6,11 @@ Denne mappen inneholder oppsettet for firebase functions for tavla. Den består 
 
 ## Deploye funksjoner
 
-Foreløpig har vi bare oppsett for å deploye funksjoner fra terminal.
+Funksjonene deployes bare via CI, ikke fra egen maskin. Workflowen `cd/firebase-functions` (`.github/workflows/cd-firebase-functions.yml`) kjører når en endring i `tavla/firebaseFunctions/` merges til `main`. Den deployer først til dev og deretter til prd, men bare hvis dev-deployen gikk bra. Trenger du å deploye på nytt uten en kodeendring, kan du kjøre workflowen manuelt fra Actions-fanen.
 
-1. Kjør `firebase login` for å logge inn i firebase
+For å teste en branch i dev før merge, kjør workflowen `cd/firebase-functions/dev` (`.github/workflows/cd-firebase-functions-dev.yml`) fra Actions-fanen og velg branchen. Den deployer bare til dev, og dev overskrives igjen ved neste deploy fra `main`.
 
-2. For å deploye til enten dev eller prod, kjør `firebase use dev` eller `firebase use prd`. Dette er viktig for å ta i bruk riktig .env-fil.
-
-3. Kjør `firebase deploy --only functions` for å deploye alle functions eller `firebase deploy --only functions:funksjonsnavn` for å deploye en spesifikk funksjon.
-4. Du kan teste manuelt med `gcloud functions call funksjonnavn --gen2` hvis http-endepunkt er satt opp for dette.
+Du kan teste en funksjon manuelt med `gcloud functions call funksjonnavn --gen2` hvis http-endepunkt er satt opp for dette.
 
 Funksjonene ligger under functions i firebase-ui'et. Her er det også lett å finne logger og andre detaljer om funksjonen.
 

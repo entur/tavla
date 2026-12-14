@@ -1,0 +1,13 @@
+name: cd/firebase-functions/dev
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-dev:
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/firebase-functions-deploy.yml
+    with:
+      environment: dev

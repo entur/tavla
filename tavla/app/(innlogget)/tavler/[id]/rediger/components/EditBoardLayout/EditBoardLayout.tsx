@@ -62,8 +62,8 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
     const error = state?.status === 'error' ? state.message : undefined
 
     function handleChange(value: LayoutValue) {
-        setOptimisticLayout(value)
         startTransition(() => {
+            setOptimisticLayout(value)
             action(value)
         })
     }
