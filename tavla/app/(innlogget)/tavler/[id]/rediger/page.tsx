@@ -2,6 +2,8 @@ import { BreadcrumbsNav } from 'app/(innlogget)/tavler/[id]/BreadcrumbsNav'
 import { DEFAULT_BOARD_NAME } from 'app/(innlogget)/utils/constants'
 import { userCanEditBoard } from 'app/(innlogget)/utils/firebase'
 import { getUserFromSessionCookie } from 'app/(innlogget)/utils/server'
+import { FeatureFlags } from 'app/posthog/featureFlags'
+import { isFeatureEnabled } from 'app/posthog/nodePosthogClient'
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { getBoard, getFolderForBoard } from 'src/firestore'
@@ -30,11 +32,14 @@ export default async function EditPage(props: TProps) {
     const user = await getUserFromSessionCookie()
     if (!user?.uid) return redirect('/')
 
-    const [board, folder, access] = await Promise.all([
-        getBoard(bid),
-        getFolderForBoard(bid),
-        userCanEditBoard(bid),
-    ])
+    const [board, folder, access, isEditBoardLayoutEnabled] = await Promise.all(
+        [
+            getBoard(bid),
+            getFolderForBoard(bid),
+            userCanEditBoard(bid),
+            isFeatureEnabled(FeatureFlags.EDIT_BOARD_LAYOUT),
+        ],
+    )
 
     if (!board) return notFound()
     if (!access) return redirect('/')
@@ -46,6 +51,7 @@ export default async function EditPage(props: TProps) {
             <EditBoard
                 board={board}
                 boardLink={boardPreviewLink}
+                isEditBoardLayoutEnabled={isEditBoardLayoutEnabled}
                 breadcrumbs={
                     folder ? (
                         <BreadcrumbsNav

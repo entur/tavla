@@ -1,6 +1,4 @@
 import { LOCATIONS } from 'app/posthog/events'
-import { FeatureFlags } from 'app/posthog/featureFlags'
-import { isFeatureEnabled } from 'app/posthog/nodePosthogClient'
 import type { BoardDB } from 'src/types/db-types/boards'
 import { BoardLinkActions } from './BoardLinkActions'
 import { BoardTitle } from './BoardTitle'
@@ -10,19 +8,17 @@ import { PreviewSection } from './PreviewSection'
 import { NewFeatureAlert } from './PromoteNewFeature/NewFeatureAlert'
 import { PublishDraftBoard } from './PublishDraftBoard/PublishDraftBoard'
 
-export async function EditBoard({
+export function EditBoard({
     board,
     boardLink,
+    isEditBoardLayoutEnabled,
     breadcrumbs,
 }: {
     board: BoardDB
     boardLink: string
+    isEditBoardLayoutEnabled: boolean
     breadcrumbs: React.ReactNode
 }) {
-    const isEditBoardLayoutEnabled = await isFeatureEnabled(
-        FeatureFlags.EDIT_BOARD_LAYOUT,
-    )
-
     const renderNewFeatureAlert =
         isEditBoardLayoutEnabled && isEditBoardLayoutVisible(board)
 
