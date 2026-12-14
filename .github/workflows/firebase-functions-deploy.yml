@@ -1,0 +1,39 @@
+name: firebase-functions-deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub environment and .firebaserc alias (dev or prd)
+        type: string
+        required: true
+
+jobs:
+  deploy:
+    name: Deploy functions to ${{ inputs.environment }}
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+
+      - name: install
+        working-directory: tavla
+        run: yarn install --frozen-lockfile
+
+      - name: Authenticate to Google Cloud
+        uses: entur/gha-meta/.github/actions/cloud-auth@v1
+        with:
+          environment: ${{ inputs.environment }}
+          gcp_workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PROVIDER }}
+          gcp_service_account: ${{ vars.SERVICE_ACCOUNT }}
+
+      - name: Deploy
+        working-directory: tavla
+        run: yarn firebase deploy --only functions --project "${{ inputs.environment }}" --non-interactive --force
