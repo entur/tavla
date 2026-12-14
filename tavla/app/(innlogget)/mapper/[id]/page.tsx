@@ -1,6 +1,7 @@
 import { ButtonGroup } from '@entur/button'
 import { FolderIcon } from '@entur/icons'
 import { Heading1, Label, Paragraph } from '@entur/typography'
+import { getLastSeen } from 'app/_utils/getLastSeen'
 import { getBoardsForFolder } from 'app/(innlogget)/actions'
 import { CreateBoard } from 'app/(innlogget)/components/CreateBoard/CreateBoard'
 import { DeleteFolder } from 'app/(innlogget)/components/DeleteFolder/DeleteFolder'
@@ -64,6 +65,7 @@ async function FolderPage(props: TProps) {
         return notFound()
     }
     const boardsInFolder = await getBoardsForFolder(folder.id)
+    const lastSeen = await getLastSeen(boardsInFolder.map((board) => board.id))
 
     const owners: UserDB['uid'][] = folder.owners ?? []
 
@@ -101,7 +103,10 @@ async function FolderPage(props: TProps) {
                         <Label as="p">
                             Antall tavler: {boardsInFolder.length}
                         </Label>
-                        <BoardTable boards={boardsInFolder} />
+                        <BoardTable
+                            boards={boardsInFolder}
+                            lastSeen={lastSeen}
+                        />
                     </div>
                 )}
             </div>

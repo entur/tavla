@@ -16,6 +16,11 @@ const shortFormat = Intl.DateTimeFormat('no-NB', {
     second: '2-digit',
 }).format
 
+const timeOfDayFormat = Intl.DateTimeFormat('no-NB', {
+    hour: '2-digit',
+    minute: '2-digit',
+}).format
+
 const fullFormat = Intl.DateTimeFormat('no-NB', {
     day: '2-digit',
     month: '2-digit',
@@ -78,24 +83,28 @@ export function formatWalkTime(duration?: number) {
     }
 }
 
+/**
+ * Converts when a board was last active into a status for the "Sist aktiv" column.
+ * Under 3 minutes counts as active, under an hour gives minutes, earlier today gives
+ * "I dag" + time of day, and anything older gives date + time.
+ * @param lastActiveMillis - When the board was last active (ms since epoch); missing or 0 means never
+ * @returns Whether the board is active now, and the text to show
+ */
 export function lastActiveToStatus(lastActiveMillis?: number) {
-    if (!lastActiveMillis) return '-'
+    if (!lastActiveMillis) return { isActive: false, label: '-' }
 
     const timeAgo = Date.now() - lastActiveMillis
 
-    if (timeAgo < 7 * DAY) return 'Siste 7 dager'
-
-    const units = [
-        { divisor: YEAR, singular: 'år', plural: 'år' },
-        { divisor: MONTH, singular: 'måned', plural: 'måneder' },
-        { divisor: 7 * DAY, singular: 'uke', plural: 'uker' },
-    ]
-
-    for (const { divisor, singular, plural } of units) {
-        if (timeAgo >= divisor) {
-            const count = Math.floor(timeAgo / divisor)
-            const unit = count === 1 ? singular : plural
-            return `${count} ${unit} siden`
+    if (timeAgo < 3 * MINUTE) return { isActive: true, label: 'Aktiv nå' }
+    if (timeAgo < HOUR)
+        return {
+            isActive: false,
+            label: `${Math.floor(timeAgo / MINUTE)} min siden`,
         }
-    }
+    if (new Date(lastActiveMillis).toDateString() === new Date().toDateString())
+        return {
+            isActive: false,
+            label: `I dag ${timeOfDayFormat(lastActiveMillis)}`,
+        }
+    return { isActive: false, label: fullFormat(lastActiveMillis) }
 }
