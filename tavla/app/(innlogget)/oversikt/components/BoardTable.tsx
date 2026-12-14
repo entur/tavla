@@ -24,7 +24,7 @@ import type { BoardDB } from 'src/types/db-types/boards'
 type BoardTableProps = {
     folders?: Folder[]
     boards: BoardDB[]
-    lastSeen?: Record<string, number>
+    lastSeen?: Record<string, number | undefined>
 }
 
 type BaseTableItem = {
@@ -113,15 +113,13 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
                                 id="last-active-description"
                                 className="sr-only"
                             >
-                                {
-                                    'Viser når tavlen sist var i bruk. «Aktiv nå» betyr at tavlen har vært i bruk de siste 3 minuttene.'
-                                }
+                                Viser når tavlen sist var i bruk. «Aktiv nå»
+                                betyr at tavlen har vært i bruk de siste 3
+                                minuttene.
                             </span>
                             Sist aktiv
                             <Tooltip
-                                content={
-                                    'Viser når tavlen sist var i bruk. «Aktiv nå» betyr at tavlen har vært i bruk de siste 3 minuttene.'
-                                }
+                                content="Viser når tavlen sist var i bruk. «Aktiv nå» betyr at tavlen har vært i bruk de siste 3 minuttene."
                                 placement="top"
                             >
                                 <ValidationInfoFilledIcon
@@ -195,12 +193,26 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
     )
 }
 
+/**
+ * Renders the last active status for a board.
+ * Displays a green badge if the board is currently active, otherwise shows the last active label only.
+ *
+ * @param timestamp - When the board was last active (ms since epoch)
+ */
 function LastActive({ timestamp }: { timestamp?: number }) {
     const { isActive, label } = lastActiveToStatus(timestamp)
-    if (!isActive) return label
-    return <BulletBadge variant="success">{label}</BulletBadge>
+    if (isActive) return <BulletBadge variant="success">{label}</BulletBadge>
+
+    return label
 }
 
+/**
+ * Returns the most recent of two timestamps.
+ *
+ * @param a - The first timestamp (ms since epoch)
+ * @param b - The second timestamp (ms since epoch)
+ * @returns The most recent timestamp, or undefined if both are undefined
+ */
 function mostRecentTimestamp(a?: number, b?: number) {
     if (a === undefined) return b
     if (b === undefined) return a

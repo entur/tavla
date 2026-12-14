@@ -2,46 +2,24 @@ import type { BoardDB } from 'types/db-types/boards'
 import { getBackendUrl } from 'utils/backendUrl'
 import { logToGcp } from 'utils/logging'
 
-const MAX_BIDS_PER_REQUEST = 100
 const TIMEOUT_MS = 3000
+const PATH = '/heartbeat/last-seen'
+const FETCHURL = `${getBackendUrl()}${PATH}`
 
 /**
  * Fetches when each board last sent a heartbeat, from the backend's heartbeat cache.
- * Boards without a heartbeat in the last 24 hours, and boards in a request that fails, are left out.
- * @param bids - IDs of the boards to look up
- * @returns Map from board ID to last heartbeat (ms since epoch)
+ * Boards without a heartbeat in the last 24 hours have no value. If the request fails, the map is empty.
+ *
+ * @param bids - BoardIDs of the boards to look up
+ * @returns Map from board ID to last heartbeat (ms since epoch), or undefined if it has none
  */
 export async function getLastSeen(
     bids: BoardDB['id'][],
-): Promise<Record<string, number>> {
-    const chunks = Array.from(
-        { length: Math.ceil(bids.length / MAX_BIDS_PER_REQUEST) },
-        (_, i) =>
-            bids.slice(
-                i * MAX_BIDS_PER_REQUEST,
-                (i + 1) * MAX_BIDS_PER_REQUEST,
-            ),
-    )
+): Promise<Record<string, number | undefined>> {
+    if (bids.length === 0) return {}
 
-    const results = await Promise.all(chunks.map(fetchLastSeenChunk))
-
-    return Object.fromEntries(
-        results
-            .flatMap((result) => Object.entries(result))
-            .filter((entry): entry is [string, number] => entry[1] !== null),
-    )
-}
-
-/**
- * Calls `POST /heartbeat/last-seen` for at most 100 boards.
- * @param bids - IDs of the boards to look up
- * @returns The backend's response, or an empty object if the request fails
- */
-async function fetchLastSeenChunk(
-    bids: BoardDB['id'][],
-): Promise<Record<string, number | null>> {
     try {
-        const res = await fetch(`${getBackendUrl()}/heartbeat/last-seen`, {
+        const res = await fetch(FETCHURL, {
             method: 'POST',
             body: JSON.stringify({ bids }),
             headers: {
@@ -54,17 +32,25 @@ async function fetchLastSeenChunk(
             logToGcp('warning', 'last-seen request failed', {
                 type: 'http',
                 method: 'POST',
-                path: '/heartbeat/last-seen',
+                path: PATH,
                 status: res.status,
             })
             return {}
         }
-        return await res.json()
+
+        const lastSeen: Record<string, number | null> = await res.json()
+
+        return Object.fromEntries(
+            Object.entries(lastSeen).map(([bid, timestamp]) => [
+                bid,
+                timestamp ?? undefined,
+            ]),
+        )
     } catch (error) {
         logToGcp('error', 'last-seen request failed', {
             type: 'http',
             method: 'POST',
-            path: '/heartbeat/last-seen',
+            path: PATH,
             errorName: error instanceof Error ? error.name : undefined,
             errorMessage:
                 error instanceof Error ? error.message : String(error),

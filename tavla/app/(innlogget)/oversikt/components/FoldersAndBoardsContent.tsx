@@ -21,7 +21,7 @@ interface FoldersAndBoardsContentProps {
     folders: Folder[]
     privateBoards: BoardDB[]
     allBoards: BoardDB[]
-    lastSeen: Record<string, number>
+    lastSeen: Record<string, number | undefined>
 }
 
 export function FoldersAndBoardsContent({
