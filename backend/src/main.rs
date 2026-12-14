@@ -12,7 +12,7 @@ use axum::{
 const METRICS_UPDATE_INTERVAL_SECS: u64 = 600; // 10 minutes - how often to update Prometheus metrics
 const SUBSCRIBE_TIMEOUT_SECS: u64 = 90; // 1.5 minutes - max wait time for subscribe connections
 const HEARTBEAT_TTL_SECS: u64 = 86400; // 24 hours - how long heartbeats are stored in Redis
-const LAST_SEEN_MAX_BIDS: usize = 100; // Max number of board IDs to request from Redis for last seen information
+const LAST_SEEN_MAX_BIDS: usize = 1000; // Max number of board IDs to request from Redis for last seen information
 
 use axum_auth::AuthBearer;
 use prometheus::{Encoder, Gauge, GaugeVec, Opts, Registry, TextEncoder};
