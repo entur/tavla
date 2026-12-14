@@ -19,7 +19,7 @@ use prometheus::{Encoder, Gauge, GaugeVec, Opts, Registry, TextEncoder};
 use serde_json::{json, to_string, Value};
 use tokio::{net::TcpListener, time};
 
-use redis::{aio::MultiplexedConnection, AsyncCommands, ConnectionLike};
+use redis::{AsyncCommands, ConnectionLike};
 
 use tokio_stream::StreamExt;
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
@@ -398,49 +398,45 @@ async fn last_seen(
         return Err(StatusCode::BAD_REQUEST);
     }
 
+    if payload.bids.is_empty() {
+        return Ok(Json(HashMap::new()));
+    }
+
     let mut connection = state
         .replicas
         .get_multiplexed_async_connection()
         .await
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
 
-    let last_seen = fetch_last_seen(&mut connection, &payload.bids)
+    let keys: Vec<String> = payload
+        .bids
+        .iter()
+        .map(|bid| format!("heartbeat:{bid}"))
+        .collect();
+
+    let values: Vec<Option<String>> = connection
+        .mget(&keys)
         .await
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
 
-    Ok(Json(last_seen))
+    Ok(Json(
+        payload
+            .bids
+            .into_iter()
+            .zip(values)
+            .map(|(bid, value)| {
+                let last_seen = value
+                    .and_then(|v| serde_json::from_str::<LastSeenEntry>(&v).ok())
+                    .and_then(|entry| entry.last_seen);
+                (bid, last_seen)
+            })
+            .collect(),
+    ))
 }
 
 #[derive(Deserialize)]
 struct LastSeenEntry {
     last_seen: Option<u64>,
-}
-
-/// Looks up `last_seen` for each bid with a single MGET. A bid maps to `None`
-/// if it has no heartbeat, the entry can't be parsed, or it lacks `last_seen`.
-async fn fetch_last_seen(
-    connection: &mut MultiplexedConnection,
-    bids: &[String],
-) -> redis::RedisResult<HashMap<String, Option<u64>>> {
-    if bids.is_empty() {
-        return Ok(HashMap::new());
-    }
-
-    let keys: Vec<String> = bids.iter().map(|bid| format!("heartbeat:{bid}")).collect();
-
-    let values: Vec<Option<String>> = connection.mget(&keys).await?;
-
-    Ok(bids
-        .iter()
-        .cloned()
-        .zip(values)
-        .map(|(bid, value)| {
-            let last_seen = value
-                .and_then(|v| serde_json::from_str::<LastSeenEntry>(&v).ok())
-                .and_then(|entry| entry.last_seen);
-            (bid, last_seen)
-        })
-        .collect())
 }
 
 async fn check_health(State(mut state): State<AppState>) -> Result<StatusCode, AppError> {
