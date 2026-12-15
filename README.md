@@ -52,6 +52,9 @@ Mappen [`docs/`](docs/) inneholder mer utfyllende dokumentasjon:
 - [`docs/graphql.md`](docs/graphql.md) – hvordan GraphQL og typegenerering (`graphql-codegen`) henger sammen: dataflyt, de tre genererte filene, og hvordan du legger til og bruker en spørring
 - [`docs/EXPLORER_LINKS.md`](docs/EXPLORER_LINKS.md) – alle GraphQL-spørringene mot Journey Planner v3, klare til å kjøres i GraphQL Explorer
 - [`docs/samtykke.md`](docs/samtykke.md) – samtykke og cookie-banner (Usercentrics): hvordan PostHog og Sentry slås av/på, og hvordan man legger til en ny tjeneste
+- [`docs/logging.md`](docs/logging.md) – strukturert logging til GCP med `logToGcp`, rapportering fra tavla-visning, Sentry og hva som logges hvor
+- [`docs/monitorering.md`](docs/monitorering.md) – alarmene i Grafana som varsler til Slack, og hvordan du lager en ny alarm
+- [`docs/lokal-utvikling.md`](docs/lokal-utvikling.md) – oppsett for å teste ting lokalt som trenger mer enn `yarn dev:persist`, f.eks. logo-opplasting mot Storage-emulatoren
 
 Se ellers `backend/readme.md` og `tavla/README.md`.
 
