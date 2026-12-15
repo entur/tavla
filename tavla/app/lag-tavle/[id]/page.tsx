@@ -2,8 +2,6 @@ import { Heading1, LeadParagraph } from '@entur/typography'
 import { EditBoard } from 'app/(innlogget)/tavler/[id]/rediger/components/EditBoard'
 import { DEFAULT_BOARD_NAME } from 'app/(innlogget)/utils/constants'
 import { userCanEditBoard } from 'app/(innlogget)/utils/firebase'
-import { FeatureFlags } from 'app/posthog/featureFlags'
-import { isFeatureEnabled } from 'app/posthog/nodePosthogClient'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getBoard } from 'src/firestore'
@@ -31,10 +29,9 @@ export async function generateMetadata(props: TProps): Promise<Metadata> {
 export default async function LagTavleEditorPage(props: TProps) {
     const { id: bid } = await props.params
 
-    const [board, access, isEditBoardLayoutEnabled] = await Promise.all([
+    const [board, access] = await Promise.all([
         getBoard(bid),
         userCanEditBoard(bid),
-        isFeatureEnabled(FeatureFlags.EDIT_BOARD_LAYOUT),
     ])
 
     if (!board) return notFound()
@@ -65,7 +62,6 @@ export default async function LagTavleEditorPage(props: TProps) {
             <EditBoard
                 board={board}
                 boardLink={boardPreviewLink}
-                isEditBoardLayoutEnabled={isEditBoardLayoutEnabled}
                 breadcrumbs={null}
             />
         </main>

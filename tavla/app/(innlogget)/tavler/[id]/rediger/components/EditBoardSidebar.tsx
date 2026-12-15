@@ -18,13 +18,11 @@ import { WalkingDistanceForm } from './WalkingDistance/WalkingDistance'
 export function EditBoardSidebar({
     board,
     trackingLocation,
-    isEditBoardLayoutEnabled,
 }: {
     board: BoardDB
     trackingLocation:
         | typeof LOCATIONS.EditBoardPage
         | typeof LOCATIONS.EditBoardWithoutUser
-    isEditBoardLayoutEnabled: boolean
 }) {
     return (
         <div className="flex flex-col gap-8 text-sm">
@@ -56,13 +54,12 @@ export function EditBoardSidebar({
                     board={board}
                     trackingLocation={trackingLocation}
                 />
-                {isEditBoardLayoutEnabled &&
-                    isEditBoardLayoutVisible(board) && (
-                        <EditBoardLayout
-                            board={board}
-                            trackingLocation={trackingLocation}
-                        />
-                    )}
+                {isEditBoardLayoutVisible(board) && (
+                    <EditBoardLayout
+                        board={board}
+                        trackingLocation={trackingLocation}
+                    />
+                )}
             </EditSection>
 
             <EditSection title="Hva vil du vise på tavla?">

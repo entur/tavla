@@ -11,17 +11,12 @@ import { PublishDraftBoard } from './PublishDraftBoard/PublishDraftBoard'
 export function EditBoard({
     board,
     boardLink,
-    isEditBoardLayoutEnabled,
     breadcrumbs,
 }: {
     board: BoardDB
     boardLink: string
-    isEditBoardLayoutEnabled: boolean
     breadcrumbs: React.ReactNode
 }) {
-    const renderNewFeatureAlert =
-        isEditBoardLayoutEnabled && isEditBoardLayoutVisible(board)
-
     const trackingLocation = board.isDraft
         ? LOCATIONS.EditBoardWithoutUser
         : LOCATIONS.EditBoardPage
@@ -41,7 +36,7 @@ export function EditBoard({
                 </section>
 
                 <aside className="w-full shrink-0 lg:w-[536px]">
-                    {renderNewFeatureAlert && (
+                    {isEditBoardLayoutVisible(board) && (
                         <NewFeatureAlert trackingLocation={trackingLocation} />
                     )}
 
@@ -52,7 +47,6 @@ export function EditBoard({
                     <EditBoardSidebar
                         board={board}
                         trackingLocation={trackingLocation}
-                        isEditBoardLayoutEnabled={isEditBoardLayoutEnabled}
                     />
                 </aside>
             </div>
