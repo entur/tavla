@@ -191,11 +191,14 @@ Ikke legg denne filen i git. Du skal nå kunne trykke «Oppdater tavle» lokalt.
 
 ## Arkitektur og flyt
 
-Backend fungerer som et tynt lag mellom frontend og Redis pub/sub:
+Backend fungerer som et tynt lag mellom frontend og Redis pub/sub. Redis brukes bare til pub/sub og heartbeat, ikke til å lagre tavler eller brukere (det ligger i Firestore).
+
+Tavler som står på skjermer må kunne oppdateres uten at noen laster inn nettleseren på nytt. Websockets hadde vært det naturlige valget, men plattformen tillot det ikke, så vi bruker long-poll i stedet: tavlen holder et kall åpent til det kommer en melding eller kallet får timeout, og kobler seg så på igjen. Da ser det ut som om forbindelsen alltid er åpen.
+
 
 1. Frontend kaller REST-endepunkt (for eksempel `/refresh/:bid`).
 2. Backend publiserer en melding til Redis-kanalen for den aktuelle tavlen (eller til felleskanalen `update`).
-3. Frontend holder et long-poll-liknende kall mot `/subscribe/:bid` som returnerer første relevante hendelse (eller timeout etter ~55 sekunder).
+3. Frontend holder et long-poll-liknende kall mot `/subscribe/:bid` som returnerer første relevante hendelse (eller timeout etter 90 sekunder, `SUBSCRIBE_TIMEOUT_SECS`).
 4. Antall aktive tavler spores i Redis-nøkkelen `active_boards` (inkrement/dekrement via Guard-mekanisme i koden).
 
 Kanaler i Redis:
@@ -213,14 +216,17 @@ I dev og prd kjører Redis som Google Memorystore, satt opp med Team Plattforms 
 | GET | `/alive` | Nei | Health check (kobling til Redis) |
 | GET | `/active` | Ja (Bearer) | Returnerer antall aktive tavler (`active_boards`) |
 | GET | `/active/bids` | Ja (Bearer) | Liste over aktive tavlekanaler og teller |
-| GET | `/subscribe/:bid` | (Ingen i dag) | Long-poll: venter på hendelse / timeout |
+| GET | `/subscribe/:bid` | Nei | Long-poll: venter på hendelse / timeout |
 | POST | `/refresh/:bid` | Ja (Bearer) | Publiserer refresh-hendelse med payload |
 | POST | `/update/:bid` | Ja (Bearer) | Publiserer update for én tavle |
 | POST | `/update` | Ja (Bearer) | Publiserer update til alle |
 | POST | `/reset` | Ja (Bearer) | Nullstiller `active_boards` etter å ha trigget update |
+| POST | `/heartbeat` | Nei | Tavlen melder at den vises |
+| GET | `/heartbeat/active` | Ja (Bearer) | Alle aktive heartbeats med detaljer |
 | POST | `/heartbeat/last-seen` | Ja (Bearer) | Henter `last_seen` for opptil 1000 tavler |
+| GET | `/metrics` | Nei | Prometheus-metrikker |
 
-> Merk: `/subscribe/:bid` har per nå ingen autentisering – vurder om dette bør endres.
+
 
 ## Endepunkter (detaljert)
 
@@ -228,7 +234,7 @@ I dev og prd kjører Redis som Google Memorystore, satt opp med Team Plattforms 
 Returnerer 200 hvis Redis er tilgjengelig (master + replica). Ellers 500.
 
 ### GET /active
-Krever bearer-token. Returnerer et heltall (plain text) med antall aktive tavler.
+Krever bearer-token. Returnerer et heltall (plain text) med antall aktive tavler. Tallet er en teller i Redis som går opp og ned når tavler kobler seg på og av, og kan derfor bli feil over tid (se `/reset`). `/active/bids` gir et riktigere bilde.
 
 ### GET /active/bids
 Krever bearer-token. Returnerer JSON:
@@ -240,7 +246,7 @@ Krever bearer-token. Returnerer JSON:
 ```
 
 ### GET /subscribe/:bid
-Abonnerer på tavle-ID `:bid` + felleskanalen `update`. Returnerer første hendelse eller timeout (ca. 55s):
+Abonnerer på tavle-ID `:bid` + felleskanalen `update`. Returnerer første hendelse eller timeout (90 sekunder):
 ```json
 { "type": "refresh", "payload": { /* valgfri JSON */ } }
 { "type": "update" }
@@ -264,6 +270,27 @@ Publiserer et `update`-signal som gjelder alle tavler.
 ### POST /reset
 Publiserer først en `update` til alle, venter noen sekunder og setter deretter `active_boards = 0`.
 
+### POST /heartbeat
+Kalles av tavla-visning med jevne mellomrom så lenge en tavle vises. Pub/sub sier bare hvilke tavler som lytter, mens heartbeat sier noe om hvilke som faktisk vises. Lagres som `heartbeat:<bid>` i Redis med 24 timers TTL, så en tavle som slutter å sende forsvinner av seg selv. Rå user agent lagres ikke, bare om det er en mobil.
+
+Body:
+```json
+{
+  "bid": "abc",
+  "tid": "<uuid per nettleserfane>",
+  "browser": "<user agent>",
+  "screen_width": 1920,
+  "screen_height": 1080,
+  "app": "<app-navn>",
+  "is_direct_link": false,
+  "county": "Oslo"
+}
+```
+`app`, `is_direct_link` og `county` er valgfrie. Respons: `{ "time": <ms siden epoch> }`, som tavla-visning bruker til å holde klokken riktig.
+
+### GET /heartbeat/active
+Krever bearer-token. Returnerer `{ "count": n, "clients": [...] }` med det som er lagret for hver aktive heartbeat.
+
 ### POST /heartbeat/last-seen
 Krever bearer-token. Henter `last_seen` (ms siden epoch) fra `heartbeat:<bid>` for opptil 1000 tavler med én `MGET`.
 Body:
@@ -275,6 +302,9 @@ Respons:
 { "abc": 1765100000000, "def": null }
 ```
 `null` betyr ingen heartbeat siste 24 t, en gammel oppføring uten `last_seen`, eller en oppføring som ikke kan leses. Bare `last_seen` leses fra oppføringen, så endringer i andre felt i heartbeat-cachen påvirker ikke endepunktet. Flere enn 1000 bids gir 400.
+
+### GET /metrics
+Prometheus-format, uten auth. Prometheus i klyngen henter dette direkte fra poden (`common.container.prometheus` i `helm/backend/values.yaml`). Tallene regnes ut fra heartbeat-nøklene hvert 10. minutt (`METRICS_UPDATE_INTERVAL_SECS`). Metrikkene er beskrevet i [docs/logging.md](../docs/logging.md#6-prometheus-metrikker-og-grafana).
 
 ## Meldingsmodeller
 
