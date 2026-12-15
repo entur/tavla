@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 # Script to start Redis for local development
 
@@ -23,10 +24,14 @@ redis-server $(dirname "$0")/redis.conf --daemonize yes
 
 # Wait for Redis to start
 sleep 2
+if ! redis-cli -p 6379 -a super_secret_redis_pw --no-auth-warning PING &> /dev/null; then
+    echo "Redis did not start. See the error above."
+    exit 1
+fi
 
 # Initialize active_boards counter
 echo "Initializing active_boards counter..."
-redis-cli -p 6379 -a super_secret_redis_pw SET active_boards 0
+redis-cli -p 6379 -a super_secret_redis_pw --no-auth-warning SET active_boards 0
 
 echo "Redis setup complete!"
 echo "Redis: localhost:6379"
