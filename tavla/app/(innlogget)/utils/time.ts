@@ -21,6 +21,12 @@ const timeOfDayFormat = Intl.DateTimeFormat('no-NB', {
     minute: '2-digit',
 }).format
 
+const lastActiveDateFormat = Intl.DateTimeFormat('no-NB', {
+    day: 'numeric',
+    month: 'short',
+    year: '2-digit',
+}).format
+
 const fullFormat = Intl.DateTimeFormat('no-NB', {
     day: '2-digit',
     month: '2-digit',
@@ -104,7 +110,10 @@ export function lastActiveToStatus(lastActiveMillis?: number) {
     if (new Date(lastActiveMillis).toDateString() === new Date().toDateString())
         return {
             isActive: false,
-            label: `I dag ${timeOfDayFormat(lastActiveMillis)}`,
+            label: `I dag kl. ${timeOfDayFormat(lastActiveMillis)}`,
         }
-    return { isActive: false, label: fullFormat(lastActiveMillis) }
+    return {
+        isActive: false,
+        label: `${lastActiveDateFormat(lastActiveMillis)} kl. ${timeOfDayFormat(lastActiveMillis)}`,
+    }
 }
