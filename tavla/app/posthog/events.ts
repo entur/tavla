@@ -394,6 +394,14 @@ export type EventMap = {
         value: 'Liggende' | 'Stående'
     }
 
+    /* Ny feature-varsel */
+    new_feature_alert_clicked: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    >
+    new_feature_alert_dismissed: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    >
+
     /* FAQ */
     faq_link_clicked: WithLocation<
         typeof LOCATIONS.Footer | typeof LOCATIONS.NavBar

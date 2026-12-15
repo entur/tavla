@@ -169,6 +169,12 @@
         background-color: var(--main-background-color);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
     body {
         color: var(--main-text-color);
         font-family:
