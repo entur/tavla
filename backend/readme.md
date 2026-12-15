@@ -1,38 +1,38 @@
-# Run instructions
+# Backend
 
-## Quick Start (Recommended)
+## Kom raskt i gang (anbefalt)
 
-For the fastest setup on macOS:
+Raskeste oppsett på macOS:
 
 ```sh
 # Start Redis master/replica
 ./start-redis.sh
 
-# Run the backend
+# Kjør backenden
 ./run-local.sh
 
-# Test the API
+# Test API-et
 curl localhost:3001/active -H "Authorization: Bearer super_secret_key"
 ```
 
-To stop everything:
+Stopp alt:
 ```sh
 ./stop-redis.sh
 ```
 
-## Manual Setup
+## Manuelt oppsett
 
-### Install Rust
+### Installer Rust
 
-The recommended way to install and manage Rust is with the rustup tool:
+Rust installeres og oppdateres enklest med rustup:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-### Install Redis
+### Installer Redis
 
-The code depends on Redis. Download Redis here:
+Backenden trenger Redis. Last ned Redis her:
 [Redis](https://redis.io/docs/latest/get-started/)
 
 ### Start Redis
@@ -47,7 +47,7 @@ Siden vi kjører stacken på Kubernetes må vi etterligne en master/replica-stru
 redis-server -
 ```
 
-Du skal se noe à la:
+Du skal se noe slikt:
 
 ```sh
 ~ > redis-server -
@@ -131,9 +131,9 @@ Avslutt `redis-cli` med `CTRL-C`.
 
 ## Miljøvariabler
 
-| Variabel | Påkrevd | Default | Beskrivelse |
+| Variabel | Påkrevd | Standard | Beskrivelse |
 |----------|---------|---------|-------------|
-| HOST | Nei | 127.0.0.1 | Adresse server binder til |
+| HOST | Nei | 127.0.0.1 | Adressen serveren lytter på |
 | PORT | Nei | 3001 | HTTP-port |
 | BACKEND_API_KEY | Ja | – | Bearer-token for beskyttede endepunkt |
 | REDIS_PASSWORD | Ja | – | Passord for Redis |
@@ -195,6 +195,7 @@ Backend fungerer som et tynt lag mellom frontend og Redis pub/sub. Redis brukes 
 
 Tavler som står på skjermer må kunne oppdateres uten at noen laster inn nettleseren på nytt. Websockets hadde vært det naturlige valget, men plattformen tillot det ikke, så vi bruker long-poll i stedet: tavlen holder et kall åpent til det kommer en melding eller kallet får timeout, og kobler seg så på igjen. Da ser det ut som om forbindelsen alltid er åpen.
 
+Flyten:
 
 1. Frontend kaller REST-endepunkt (for eksempel `/refresh/:bid`).
 2. Backend publiserer en melding til Redis-kanalen for den aktuelle tavlen (eller til felleskanalen `update`).
@@ -213,7 +214,7 @@ I dev og prd kjører Redis som Google Memorystore, satt opp med Team Plattforms 
 
 | Metode | Path | Auth | Beskrivelse |
 |--------|------|------|-------------|
-| GET | `/alive` | Nei | Health check (kobling til Redis) |
+| GET | `/alive` | Nei | Helsesjekk (kobling til Redis) |
 | GET | `/active` | Ja (Bearer) | Returnerer antall aktive tavler (`active_boards`) |
 | GET | `/active/bids` | Ja (Bearer) | Liste over aktive tavlekanaler og teller |
 | GET | `/subscribe/:bid` | Nei | Long-poll: venter på hendelse / timeout |
@@ -226,15 +227,13 @@ I dev og prd kjører Redis som Google Memorystore, satt opp med Team Plattforms 
 | POST | `/heartbeat/last-seen` | Ja (Bearer) | Henter `last_seen` for opptil 1000 tavler |
 | GET | `/metrics` | Nei | Prometheus-metrikker |
 
-
-
 ## Endepunkter (detaljert)
 
 ### GET /alive
 Returnerer 200 hvis Redis er tilgjengelig (master + replica). Ellers 500.
 
 ### GET /active
-Krever bearer-token. Returnerer et heltall (plain text) med antall aktive tavler. Tallet er en teller i Redis som går opp og ned når tavler kobler seg på og av, og kan derfor bli feil over tid (se `/reset`). `/active/bids` gir et riktigere bilde.
+Krever bearer-token. Returnerer et heltall (ren tekst) med antall aktive tavler. Tallet er en teller i Redis som går opp og ned når tavler kobler seg på og av, og kan derfor bli feil over tid (se `/reset`). `/active/bids` gir et riktigere bilde.
 
 ### GET /active/bids
 Krever bearer-token. Returnerer JSON:
@@ -327,7 +326,7 @@ Respons fra `/subscribe/:bid`:
 
 `AppError` konverterer alle feil til en generisk 500 uten detaljlekkasje.
 
-## Typiske feilsituasjoner 
+## Typiske feilsituasjoner
 
 | Problem | Årsak | Løsning |
 |---------|-------|--------|
