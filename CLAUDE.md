@@ -69,7 +69,7 @@ https://raw.githubusercontent.com/entur/design-system/main/skills/entur-linje/SK
 ## Backend Commands (`backend/` directory)
 
 ```bash
-./start-redis.sh   # Start Redis master + replica locally
+./start-redis.sh   # Start Redis locally
 ./run-local.sh     # Start backend with local env vars
 ./stop-redis.sh    # Stop Redis
 cargo run          # Run backend manually (requires env vars set)

@@ -5,7 +5,7 @@
 Raskeste oppsett på macOS:
 
 ```sh
-# Start Redis master/replica
+# Start Redis
 ./start-redis.sh
 
 # Kjør backenden
@@ -37,97 +37,17 @@ Backenden trenger Redis. Last ned Redis her:
 
 ### Start Redis
 
-Siden vi kjører stacken på Kubernetes må vi etterligne en master/replica-struktur lokalt. (Du kan også kjøre hele stacken i en lokal Kubernetes-klynge som Minikube – på eget ansvar.)
-
-`redis-server -` leser konfigurasjon fra stdin. Vi setter samme passord på både master og replica.
-
-**1. Start master (terminal 1):**
+`start-redis.sh` gjør dette for deg. Vil du gjøre det manuelt:
 
 ```sh
-redis-server -
+redis-server --requirepass super_secret_redis_pw
 ```
 
-Du skal se noe slikt:
+I en ny terminal, sett telleren for aktive tavler til 0. `/alive` leser den, og gir feil hvis den mangler:
 
 ```sh
-~ > redis-server -
-82635:C 20 Aug 2024 10:20:39.350 * Reading config from stdin
+redis-cli -a super_secret_redis_pw set active_boards 0
 ```
-
-Skriv inn konfigurasjonen:
-
-```sh
-masterauth super_secret_redis_pw
-requirepass super_secret_redis_pw
-```
-
-Terminalen ser da slik ut:
-
-```sh
-~ > redis-server -
-82635:C 20 Aug 2024 10:20:39.350 * Reading config from stdin
-masterauth super_secret_redis_pw
-requirepass super_secret_redis_pw
-```
-
-Avslutt konfigureringen av første instans med `CTRL-D`.
-
-**2. Start replica (terminal 2):**
-
-```sh
-redis-server -
-```
-
-Du skal se:
-
-```sh
-~ > redis-server -
-82635:C 20 Aug 2024 10:20:39.350 * Reading config from stdin
-```
-
-Skriv inn konfigurasjonen:
-
-```sh
-masterauth super_secret_redis_pw
-requirepass super_secret_redis_pw
-port 6380
-replicaof 127.0.0.1 6379
-```
-
-Terminalen ser da slik ut:
-
-```sh
-~ > redis-server -
-82635:C 20 Aug 2024 10:20:39.350 * Reading config from stdin
-masterauth super_secret_redis_pw
-requirepass super_secret_redis_pw
-port 6380
-replicaof 127.0.0.1 6379
-```
-
-Avslutt med `CTRL-D`.
-
-**3. Verifiser og sett teller (terminal 3):**
-
-Koble til Redis i en ny terminal:
-
-```sh
-redis-cli
-```
-
-Autentiser deg:
-
-```sh
-auth super_secret_redis_pw
-```
-
-Sett `active_boards` (teller for aktive tavler) til 0:
-
-```sh
-set active_boards 0
-```
-
-Avslutt `redis-cli` med `CTRL-C`.
 
 ## Miljøvariabler
 
@@ -139,8 +59,6 @@ Avslutt `redis-cli` med `CTRL-C`.
 | REDIS_PASSWORD | Ja | – | Passord for Redis |
 | REDIS_HOST | Ja | – | Redis-host (127.0.0.1 lokalt) |
 | REDIS_PORT | Ja | – | Redis-port (6379 lokalt) |
-
-> Siden migreringen til Redis Memorystore (#2162) bruker backenden ett enkelt Redis-endepunkt i stedet for separate master/replica-variabler. `start-redis.sh` setter fortsatt opp master+replica lokalt (port 6379/6380), men backenden kobler seg nå bare til porten i `REDIS_PORT` (6379).
 
 Eksempel (kan limes rett inn):
 ```sh
@@ -230,7 +148,7 @@ I dev og prd kjører Redis som Google Memorystore, satt opp med Team Plattforms 
 ## Endepunkter (detaljert)
 
 ### GET /alive
-Returnerer 200 hvis Redis er tilgjengelig (master + replica). Ellers 500.
+Returnerer 200 hvis backenden får kontakt med Redis og kan lese `active_boards`. Ellers 500.
 
 ### GET /active
 Krever bearer-token. Returnerer et heltall (ren tekst) med antall aktive tavler. Tallet er en teller i Redis som går opp og ned når tavler kobler seg på og av, og kan derfor bli feil over tid (se `/reset`). `/active/bids` gir et riktigere bilde.
@@ -333,6 +251,6 @@ Respons fra `/subscribe/:bid`:
 | 401 Unauthorized | Feil token | Sjekk verdien i frontend `.env.local` vs backend eksport |
 | `/subscribe` gir kun timeout | Ingen publisering skjer | Test med `POST /refresh/:bid` og se om klient får svar |
 | `active_boards` blir ikke 0 | Klienter forsvinner uten opprydding | Kall `/reset` eller sett nøkkelen manuelt |
-| 500 på /alive | Redis utilgjengelig | Sjekk at begge instanser kjører og passord stemmer |
+| 500 på /alive | Redis utilgjengelig, eller `active_boards` mangler | Sjekk at Redis kjører, at passordet stemmer og at `active_boards` er satt |
 | Ingen endring i UI | Feil tavle-ID brukt | Verifiser `:bid` i både subscribe og refresh-kall |
 
