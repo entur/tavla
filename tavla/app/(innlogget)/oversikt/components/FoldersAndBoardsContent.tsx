@@ -2,6 +2,7 @@
 import { SearchIcon } from '@entur/icons'
 import { Label } from '@entur/typography'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
+import type { LastSeen } from 'app/_utils/getLastSeen'
 import type { Folder } from 'app/(innlogget)/utils/types'
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
@@ -21,7 +22,7 @@ interface FoldersAndBoardsContentProps {
     folders: Folder[]
     privateBoards: BoardDB[]
     allBoards: BoardDB[]
-    lastSeen: Record<string, number | undefined>
+    lastSeen: LastSeen
 }
 
 export function FoldersAndBoardsContent({

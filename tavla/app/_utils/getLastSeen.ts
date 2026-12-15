@@ -6,6 +6,8 @@ const TIMEOUT_MS = 3000
 const PATH = '/heartbeat/last-seen'
 const FETCHURL = `${getBackendUrl()}${PATH}`
 
+export type LastSeen = Record<BoardDB['id'], number | undefined>
+
 /**
  * Fetches when each board last sent a heartbeat, from the backend's heartbeat cache.
  * Boards without a heartbeat in the last 24 hours have no value. If the request fails, the map is empty.
@@ -13,9 +15,7 @@ const FETCHURL = `${getBackendUrl()}${PATH}`
  * @param bids - BoardIDs of the boards to look up
  * @returns Map from board ID to last heartbeat (ms since epoch), or undefined if it has none
  */
-export async function getLastSeen(
-    bids: BoardDB['id'][],
-): Promise<Record<string, number | undefined>> {
+export async function getLastSeen(bids: BoardDB['id'][]): Promise<LastSeen> {
     if (bids.length === 0) return {}
 
     try {

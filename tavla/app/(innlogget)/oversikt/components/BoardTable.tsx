@@ -11,6 +11,7 @@ import {
     useSortableData,
 } from '@entur/table'
 import { Tooltip } from '@entur/tooltip'
+import type { LastSeen } from 'app/_utils/getLastSeen'
 import { TableActions } from 'app/(innlogget)/oversikt/components/Column/Actions'
 import {
     DEFAULT_BOARD_NAME,
@@ -24,7 +25,7 @@ import type { BoardDB } from 'src/types/db-types/boards'
 type BoardTableProps = {
     folders?: Folder[]
     boards: BoardDB[]
-    lastSeen?: Record<string, number | undefined>
+    lastSeen?: LastSeen
 }
 
 type BaseTableItem = {
