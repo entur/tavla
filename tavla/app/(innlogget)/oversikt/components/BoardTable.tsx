@@ -126,7 +126,7 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
                                 placement="top"
                             >
                                 <ValidationInfoFilledIcon
-                                    className="ml-1"
+                                    className="ml-1 mb-0.5"
                                     style={{ cursor: 'help' }}
                                 />
                             </Tooltip>
