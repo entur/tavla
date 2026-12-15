@@ -10,38 +10,23 @@ const MINUTE_S = 60 * SECOND_S
 const HOUR_S = 60 * MINUTE_S
 const DAY_S = 24 * HOUR_S
 
-const shortFormat = Intl.DateTimeFormat('no-NB', {
+const timeFormat = Intl.DateTimeFormat('no-NB', {
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit',
+    timeZone: 'Europe/Oslo',
 }).format
 
-const timeOfDayFormat = Intl.DateTimeFormat('no-NB', {
-    hour: '2-digit',
-    minute: '2-digit',
-}).format
-
-const lastActiveDateFormat = Intl.DateTimeFormat('no-NB', {
+const dateFormat = Intl.DateTimeFormat('no-NB', {
     day: 'numeric',
     month: 'short',
     year: '2-digit',
+    timeZone: 'Europe/Oslo',
 }).format
 
-const fullFormat = Intl.DateTimeFormat('no-NB', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-}).format
-
-export function formatTimestamp(millis?: number, asTimestamp = false) {
+export function formatTimestamp(millis?: number) {
     if (!millis) return '-'
 
     const timeAgo = Date.now() - millis
-
-    if (asTimestamp)
-        return timeAgo < DAY ? shortFormat(millis) : fullFormat(millis)
 
     if (timeAgo > YEAR) return getTimeSince(timeAgo, YEAR)
     if (timeAgo > MONTH) return getTimeSince(timeAgo, MONTH)
@@ -107,13 +92,23 @@ export function lastActiveToStatus(lastActiveMillis?: number) {
             isActive: false,
             label: `${Math.floor(timeAgo / MINUTE)} min siden`,
         }
-    if (new Date(lastActiveMillis).toDateString() === new Date().toDateString())
+    if (isToday(lastActiveMillis))
         return {
             isActive: false,
-            label: `I dag kl. ${timeOfDayFormat(lastActiveMillis)}`,
+            label: `I dag kl. ${timeFormat(lastActiveMillis)}`,
         }
     return {
         isActive: false,
-        label: `${lastActiveDateFormat(lastActiveMillis)} kl. ${timeOfDayFormat(lastActiveMillis)}`,
+        label: `${dateFormat(lastActiveMillis)} kl. ${timeFormat(lastActiveMillis)}`,
     }
+}
+
+/**
+ * Checks whether a timestamp falls on today's date in Norwegian time. Used because ssr and client may have different local times.
+ *
+ * @param millis - The timestamp to check (ms since epoch)
+ * @returns True if the timestamp is today in Europe/Oslo
+ */
+function isToday(millis: number) {
+    return dateFormat(millis) === dateFormat(Date.now())
 }

@@ -1,5 +1,6 @@
 'use client'
 import { BoardIcon, FolderIcon, ValidationInfoFilledIcon } from '@entur/icons'
+import { BulletBadge, Tag } from '@entur/layout'
 import {
     DataCell,
     HeaderCell,
@@ -18,7 +19,6 @@ import {
 import { formatTimestamp, lastActiveToStatus } from 'app/(innlogget)/utils/time'
 import type { Folder } from 'app/(innlogget)/utils/types'
 import Link from 'next/link'
-import { BulletBadge, Tag } from 'node_modules/@entur/layout'
 import type { BoardDB } from 'src/types/db-types/boards'
 
 type BoardTableProps = {
@@ -90,7 +90,9 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
             order: 'descending',
         })
 
-    const sortedFolders = sortedData?.filter((data) => data.type === 'folder')
+    const sortedFolders = sortedData
+        ?.filter((data) => data.type === 'folder')
+        .sort((a, b) => a.name.localeCompare(b.name, 'no'))
     const sortedBoards = sortedData?.filter((data) => data.type === 'board')
 
     const sortedTableItems: TableItem[] = [...sortedFolders, ...sortedBoards]
@@ -198,15 +200,17 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
 
 /**
  * Renders the last active status for a board.
- * Displays a green badge if the board is currently active, otherwise shows the last active label only.
+ * Displays a green badge if the board is currently active, otherwise a gray badge with when it was last active.
  *
  * @param timestamp - When the board was last active (ms since epoch)
  */
 function LastActive({ timestamp }: { timestamp?: number }) {
     const { isActive, label } = lastActiveToStatus(timestamp)
-    if (isActive) return <BulletBadge variant="success">{label}</BulletBadge>
-
-    return <BulletBadge variant="neutral">{label}</BulletBadge>
+    return (
+        <BulletBadge variant={isActive ? 'success' : 'neutral'}>
+            {label}
+        </BulletBadge>
+    )
 }
 
 /**
