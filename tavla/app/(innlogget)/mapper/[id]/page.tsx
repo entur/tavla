@@ -64,8 +64,10 @@ async function FolderPage(props: TProps) {
     if (!folder?.id) {
         return notFound()
     }
-    const boardsInFolder = await getBoardsForFolder(folder.id)
-    const lastSeen = await getLastSeen(boardsInFolder.map((board) => board.id))
+    const [boardsInFolder, lastSeen] = await Promise.all([
+        getBoardsForFolder(folder.id),
+        getLastSeen(folder.boards ?? []),
+    ])
 
     const owners: UserDB['uid'][] = folder.owners ?? []
 
