@@ -218,7 +218,7 @@ I dev og prd kjører Redis som Google Memorystore, satt opp med Team Plattforms 
 | POST | `/update/:bid` | Ja (Bearer) | Publiserer update for én tavle |
 | POST | `/update` | Ja (Bearer) | Publiserer update til alle |
 | POST | `/reset` | Ja (Bearer) | Nullstiller `active_boards` etter å ha trigget update |
-| POST | `/heartbeat/last-seen` | Ja (Bearer) | Henter `last_seen` for opptil 100 tavler |
+| POST | `/heartbeat/last-seen` | Ja (Bearer) | Henter `last_seen` for opptil 1000 tavler |
 
 > Merk: `/subscribe/:bid` har per nå ingen autentisering – vurder om dette bør endres.
 
@@ -265,7 +265,7 @@ Publiserer et `update`-signal som gjelder alle tavler.
 Publiserer først en `update` til alle, venter noen sekunder og setter deretter `active_boards = 0`.
 
 ### POST /heartbeat/last-seen
-Krever bearer-token. Henter `last_seen` (ms siden epoch) fra `heartbeat:<bid>` for opptil 100 tavler med én `MGET`.
+Krever bearer-token. Henter `last_seen` (ms siden epoch) fra `heartbeat:<bid>` for opptil 1000 tavler med én `MGET`.
 Body:
 ```json
 { "bids": ["abc", "def"] }
