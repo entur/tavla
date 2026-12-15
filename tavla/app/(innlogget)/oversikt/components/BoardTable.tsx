@@ -86,7 +86,7 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
 
     const { sortedData, getSortableHeaderProps, getSortableTableProps } =
         useSortableData(tableItems, {
-            key: 'lastModified',
+            key: 'lastActiveTimestamp',
             order: 'descending',
         })
 
