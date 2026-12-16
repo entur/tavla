@@ -106,7 +106,8 @@ export async function fetcher<Data, Variables>([
                 status,
                 query,
                 variables: mergedVariables,
-                response: body,
+                errors: body?.errors,
+                response: body?.errors ? undefined : body,
             },
         })
         throw error

@@ -99,7 +99,7 @@ logToGcp('error', 'graphql request failed', {
 })
 ```
 
-Nivået er `error` når det ikke kom noe svar (timeout, nettverksfeil) eller svaret hadde 5xx, ellers `warning` (f.eks. `errors` i svaret eller manglende `data`). Samme nivå brukes i Sentry, der spørring, variabler og hele svaret ligger i `extra`.
+Nivået er `error` når det ikke kom noe svar (timeout, nettverksfeil) eller svaret hadde 5xx, ellers `warning` (f.eks. `errors` i svaret eller manglende `data`). Samme nivå brukes i Sentry, der spørring, variabler og `errors` ligger i `extra` (hele svaret når det ikke har `errors`).
 
 #### Firestore-tilgang – `type: 'firestore'`
 
