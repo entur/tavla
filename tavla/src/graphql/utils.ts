@@ -146,23 +146,12 @@ export async function fetchQuery<Data, Variables>(
     ])
 }
 
-/**
- * Extracts the operation name from a GraphQL document.
- * @param query - The GraphQL document as a string.
- * @returns The operation name, or `'unknown'` if none is found.
- */
+/** Operation name from a GraphQL document, or `'unknown'`. */
 function getOperationName(query: string): string {
     return query.match(/\b(?:query|mutation)\s+(\w+)/)?.[1] ?? 'unknown'
 }
 
-/**
- * Classifies a failed GraphQL request, used for log context and Sentry grouping.
- * @template Data - The query result type.
- * @param error - The error thrown during the request.
- * @param status - HTTP status, if a response was received.
- * @param body - Parsed response body, if it was valid JSON and not `null`.
- * @returns The kind of failure.
- */
+/** What kind of failure it was, used for log context and Sentry grouping. */
 function getFailureKind<Data>(
     error: unknown,
     status: number | undefined,
@@ -179,15 +168,7 @@ function getFailureKind<Data>(
     return 'missing-data'
 }
 
-/**
- * Picks the log level for a failed GraphQL request. No response (timeout,
- * network error) or a 5xx response is an error. Everything else (GraphQL
- * errors, missing data, invalid response below 5xx) is usually caused by input
- * or by the upstream API, so it is a warning.
- * @param kind - The kind of failure.
- * @param status - HTTP status, if a response was received.
- * @returns `'error'` or `'warning'`.
- */
+/** `error` when there was no response or a 5xx, otherwise `warning`. */
 function getLogLevel(
     kind: FailureKind,
     status: number | undefined,
