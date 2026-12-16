@@ -12,6 +12,18 @@ export enum FetchErrorTypes {
     TIMEOUT = 'Request timed out',
 }
 
+type GraphQLResponse<Data> = {
+    data?: Data | null
+    errors?: { message?: string }[]
+}
+
+type FailureKind =
+    | 'timeout'
+    | 'network'
+    | 'invalid-response'
+    | 'graphql-errors'
+    | 'missing-data'
+
 async function fetchWithTimeout(
     url: RequestInfo | URL,
     options: RequestInit | undefined,
@@ -23,39 +35,14 @@ async function fetchWithTimeout(
     const timeoutScheduler = setTimeout(() => controller.abort(), timeout)
 
     try {
-        const response = await fetch(url, { ...options, signal })
-        clearTimeout(timeoutScheduler)
-        return response
+        return await fetch(url, { ...options, signal })
     } catch (error) {
-        clearTimeout(timeoutScheduler)
         if (signal.aborted) {
-            logToGcp('error', 'departure fetch timed out', {
-                type: 'graphql',
-                context: { url: String(url) },
-            })
-            Sentry.captureException(new Error('Departure fetch timed out'), {
-                extra: {
-                    url: url,
-                    fetchOptions: options,
-                },
-            })
             throw new Error(FetchErrorTypes.TIMEOUT, { cause: error })
         }
-        logToGcp('error', 'unknown error during fetch', {
-            type: 'graphql',
-            errorName: error instanceof Error ? error.name : undefined,
-            errorMessage:
-                error instanceof Error ? error.message : String(error),
-            context: { url: String(url) },
-        })
-        Sentry.captureException(error, {
-            extra: {
-                message: 'Unknown error occured during fetch',
-                url: url,
-                fetchOptions: options,
-            },
-        })
         throw error
+    } finally {
+        clearTimeout(timeoutScheduler)
     }
 }
 
@@ -75,69 +62,62 @@ export async function fetcher<Data, Variables>([
     const startTime = formatDateToISO(addMinutesToDate(new Date(), offset))
     const mergedVariables = { ...variables, startTime }
 
-    const response = await fetchWithTimeout(
-        GRAPHQL_ENDPOINTS[endpointName],
-        {
-            headers: {
-                'Content-Type': 'application/json',
-                'ET-Client-Name': CLIENT_NAME,
+    let status: number | undefined
+    let body: GraphQLResponse<Data> | undefined
+
+    try {
+        const response = await fetchWithTimeout(
+            GRAPHQL_ENDPOINTS[endpointName],
+            {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'ET-Client-Name': CLIENT_NAME,
+                },
+                body: JSON.stringify({ query, variables: mergedVariables }),
+                method: 'POST',
             },
-            body: JSON.stringify({ query, variables: mergedVariables }),
-            method: 'POST',
-        },
-        timeout,
-    )
+            timeout,
+        )
+        status = response.status
+        body = (await response.json()) as GraphQLResponse<Data>
 
-    logToGcp(
-        response.status >= 500
-            ? 'error'
-            : response.status >= 400
-              ? 'warning'
-              : 'info',
-        'graphql request completed',
-        { type: 'graphql', endpoint: endpointName, status: response.status },
-    )
+        if (body.errors && body.errors.length > 0) {
+            throw new Error(
+                `GraphQL error: ${body.errors[0]?.message || 'Unknown GraphQL error'}`,
+            )
+        }
 
-    const res = await response.json()
+        if (body.data === null || body.data === undefined) {
+            throw new Error('GraphQL returned null/undefined data')
+        }
 
-    if (res.errors && res.errors.length > 0) {
-        const errorMessage = res.errors[0]?.message || 'Unknown GraphQL error'
-        logToGcp('warning', 'graphql response contained errors', {
+        return body.data
+    } catch (error) {
+        const operation = getOperationName(query.toString())
+        const kind = getFailureKind(error, status, body)
+
+        logToGcp('error', 'graphql request failed', {
             type: 'graphql',
             endpoint: endpointName,
-            status: response.status,
-            errorMessage,
+            status,
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+            context: { operation, kind },
         })
-        Sentry.captureMessage(`GraphQL error: ${errorMessage}`, {
-            level: 'warning',
+        Sentry.captureException(error, {
+            tags: { endpoint: endpointName, operation, kind },
+            fingerprint: ['graphql', endpointName, operation, kind],
             extra: {
-                errors: res.errors,
-                query: query,
+                status,
+                query,
                 variables: mergedVariables,
-                endpoint: endpointName,
+                errors: body?.errors,
+                response: kind === 'missing-data' ? body : undefined,
             },
         })
-        throw new Error(`GraphQL error: ${errorMessage}`)
+        throw error
     }
-
-    if (res.data === null || res.data === undefined) {
-        logToGcp('warning', 'graphql returned null/undefined data', {
-            type: 'graphql',
-            endpoint: endpointName,
-            status: response.status,
-        })
-        Sentry.captureMessage('GraphQL returned null/undefined data', {
-            level: 'warning',
-            extra: {
-                response: res,
-                query: query,
-                variables: mergedVariables,
-                endpoint: endpointName,
-            },
-        })
-    }
-
-    return res.data as Data
 }
 
 type TFetchQueryOptions = {
@@ -162,4 +142,37 @@ export async function fetchQuery<Data, Variables>(
         mergedOptions.offset ?? 0,
         mergedOptions.timeout,
     ])
+}
+
+/**
+ * Extracts the operation name from a GraphQL document.
+ * @param query - The GraphQL document as a string.
+ * @returns The operation name, or `'unknown'` if none is found.
+ */
+function getOperationName(query: string): string {
+    return query.match(/\b(?:query|mutation)\s+(\w+)/)?.[1] ?? 'unknown'
+}
+
+/**
+ * Classifies a failed GraphQL request, used for log context and Sentry grouping.
+ * @template Data - The query result type.
+ * @param error - The error thrown during the request.
+ * @param status - HTTP status, if a response was received.
+ * @param body - Parsed response body, if it was valid JSON.
+ * @returns The kind of failure.
+ */
+function getFailureKind<Data>(
+    error: unknown,
+    status: number | undefined,
+    body: GraphQLResponse<Data> | undefined,
+): FailureKind {
+    if (status === undefined) {
+        return error instanceof Error &&
+            error.message === FetchErrorTypes.TIMEOUT
+            ? 'timeout'
+            : 'network'
+    }
+    if (body === undefined) return 'invalid-response'
+    if (body.errors && body.errors.length > 0) return 'graphql-errors'
+    return 'missing-data'
 }

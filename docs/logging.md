@@ -86,18 +86,20 @@ logToGcp('warning', 'upload rejected: invalid token', {
 
 #### GraphQL-kall – `type: 'graphql'`
 
+`fetcher` i `src/graphql/utils.ts` logger **kun feil**, én gang per feilet kall, til GCP og Sentry. Vellykkede kall logges ikke.
+
 ```typescript
-logToGcp('info', 'graphql request completed', {
+logToGcp('error', 'graphql request failed', {
     type: 'graphql',
     endpoint: 'journey-planner',
-    status: 200,
+    status: 200, // mangler ved timeout og nettverksfeil
+    errorName: 'Error',
+    errorMessage: 'GraphQL error: ...',
+    context: { operation: 'StopPlaceQuays', kind: 'graphql-errors' },
 })
 ```
 
-Loggnivå settes automatisk i GraphQL-fetcheren basert på statuskode:
-- 2xx → `info`
-- 4xx → `warning`
-- 5xx → `error`
+`context.kind` er én av `timeout`, `network`, `invalid-response` (svaret er ikke JSON), `graphql-errors` eller `missing-data`. I Sentry grupperes feil på endepunkt, operasjon og `kind`, og `errors`, spørring og variabler ligger i `extra`.
 
 #### Firestore-tilgang – `type: 'firestore'`
 
@@ -300,11 +302,11 @@ jsonPayload.type="http" AND jsonPayload.status>=400
 # Alle 404-feil
 jsonPayload.type="http" AND jsonPayload.status=404
 
-# GraphQL-kall
+# GraphQL-feil (kun feil logges)
 jsonPayload.type="graphql"
 
-# GraphQL-feil
-jsonPayload.type="graphql" AND jsonPayload.status>=500
+# GraphQL-feil for én spørring
+jsonPayload.type="graphql" AND jsonPayload.context.operation="StopPlaceQuays"
 
 # Alt relatert til én spesifikk tavle
 jsonPayload.bid="<board-id>"
@@ -420,10 +422,7 @@ Sentry er deaktivert i development.
 | HTTP-forespørsel 2xx | GCP (`type: http`) | `info` |
 | HTTP-forespørsel 4xx | GCP (`type: http`) | `warning` |
 | HTTP-forespørsel 5xx | GCP (`type: http`) | `error` |
-| GraphQL-kall 2xx | GCP (`type: graphql`) | `info` |
-| GraphQL-kall 4xx | GCP (`type: graphql`) | `warning` |
-| GraphQL-kall 5xx | GCP + Sentry | `error` |
-| GraphQL timeout | GCP + Sentry | `error` |
+| GraphQL-kall feilet (timeout, nettverk, ugyldig svar, `errors`, manglende `data`) | GCP (`type: graphql`) + Sentry | `error` |
 | Logger fra tavla-visning (via `/api/report-log`) | GCP (`type: tavla-visning`) | oppgitt av kalleren (`debug`/`info`/`warning`/`error`) |
 | Klientside unntak (med samtykke) | Sentry | – |
 | Aktive tavle-sesjoner | Prometheus/Grafana | – |
