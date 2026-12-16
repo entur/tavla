@@ -184,7 +184,7 @@ const data = await fetchQuery(StopPlaceQuery, { id: 'NSR:StopPlace:59872' })
   `src/assets/env` og setter `ET-Client-Name`-headeren.
 - Legger automatisk på en `startTime`-variabel (med valgfri `offset` i minutter).
 - Har timeout (15 s som standard).
-- Kaster ved timeout, nettverksfeil, ikke-2xx-status, GraphQL-feil og manglende
+- Kaster ved timeout, nettverksfeil, ugyldig JSON, GraphQL-feil og manglende
   `data`, og logger feilen én gang til GCP og Sentry. Ikke logg den på nytt der du kaller.
 
 ---

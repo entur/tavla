@@ -92,14 +92,14 @@ Alle GraphQL-kall går gjennom `fetchQuery`/`fetcher` i `src/graphql/utils.ts`, 
 logToGcp('error', 'graphql request failed', {
     type: 'graphql',
     endpoint: 'journey-planner',
-    status: 502, // mangler ved timeout og nettverksfeil
+    status: 200, // mangler ved timeout og nettverksfeil
     errorName: 'Error',
-    errorMessage: 'GraphQL request failed with status 502',
+    errorMessage: 'GraphQL error: Unknown stop place id',
     context: { operation: 'StopPlaceQuays' },
 })
 ```
 
-Følgende regnes som feil, logges til GCP og Sentry og kastes videre: timeout, nettverksfeil, statuskode som ikke er 2xx, `errors` i svaret og manglende `data`. Kallstedene skal ikke logge feilen på nytt.
+Følgende regnes som feil, logges til GCP og Sentry og kastes videre: timeout, nettverksfeil, svar som ikke er gyldig JSON, `errors` i svaret og manglende `data`. Statuskoden logges som eget felt (`status`). Kallstedene skal ikke logge feilen på nytt.
 
 #### Firestore-tilgang – `type: 'firestore'`
 
@@ -422,7 +422,7 @@ Sentry er deaktivert i development.
 | HTTP-forespørsel 2xx | GCP (`type: http`) | `info` |
 | HTTP-forespørsel 4xx | GCP (`type: http`) | `warning` |
 | HTTP-forespørsel 5xx | GCP (`type: http`) | `error` |
-| GraphQL-kall feilet (timeout, nettverk, ikke-2xx, `errors`, manglende `data`) | GCP (`type: graphql`) + Sentry | `error` |
+| GraphQL-kall feilet (timeout, nettverk, ugyldig JSON, `errors`, manglende `data`) | GCP (`type: graphql`) + Sentry | `error` |
 | Logger fra tavla-visning (via `/api/report-log`) | GCP (`type: tavla-visning`) | oppgitt av kalleren (`debug`/`info`/`warning`/`error`) |
 | Klientside unntak (med samtykke) | Sentry | – |
 | Aktive tavle-sesjoner | Prometheus/Grafana | – |
