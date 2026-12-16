@@ -86,20 +86,28 @@ logToGcp('warning', 'upload rejected: invalid token', {
 
 #### GraphQL-kall – `type: 'graphql'`
 
-`fetcher` i `src/graphql/utils.ts` logger **kun feil**, én gang per feilet kall, til GCP og Sentry. Vellykkede kall logges ikke.
+`fetcher` i `src/graphql/utils.ts` logger **kun feil**, én gang per feilet kall, til GCP og Sentry. Vellykkede kall logges ikke. Kallstedene kan i tillegg logge med sin egen kontekst.
 
 ```typescript
 logToGcp('error', 'graphql request failed', {
     type: 'graphql',
     endpoint: 'journey-planner',
-    status: 200, // mangler ved timeout og nettverksfeil
-    errorName: 'Error',
-    errorMessage: 'GraphQL error: ...',
-    context: { operation: 'StopPlaceQuays', kind: 'graphql-errors' },
+    status: 503, // mangler ved timeout og nettverksfeil
+    errorName: 'SyntaxError',
+    errorMessage: '...',
+    context: { operation: 'StopPlaceQuays', kind: 'invalid-response' },
 })
 ```
 
-`context.kind` er én av `timeout`, `network`, `invalid-response` (svaret er ikke JSON), `graphql-errors` eller `missing-data`. I Sentry grupperes feil på endepunkt, operasjon og `kind`, og `errors`, spørring og variabler ligger i `extra`.
+Nivået settes etter `kind`, likt i GCP og Sentry:
+
+| `kind` | Nivå |
+|--------|------|
+| `timeout`, `network` | `error` |
+| `invalid-response` (svaret er ikke JSON) | `error` ved 5xx, ellers `warning` |
+| `graphql-errors`, `missing-data` | `warning` |
+
+I Sentry grupperes feil på endepunkt, operasjon og `kind`, og `errors`, spørring og variabler ligger i `extra`.
 
 #### Firestore-tilgang – `type: 'firestore'`
 
@@ -422,7 +430,8 @@ Sentry er deaktivert i development.
 | HTTP-forespørsel 2xx | GCP (`type: http`) | `info` |
 | HTTP-forespørsel 4xx | GCP (`type: http`) | `warning` |
 | HTTP-forespørsel 5xx | GCP (`type: http`) | `error` |
-| GraphQL-kall feilet (timeout, nettverk, ugyldig svar, `errors`, manglende `data`) | GCP (`type: graphql`) + Sentry | `error` |
+| GraphQL-kall feilet: timeout, nettverk, ugyldig svar ved 5xx | GCP (`type: graphql`) + Sentry | `error` |
+| GraphQL-kall feilet: `errors` i svaret, manglende `data`, ugyldig svar ellers | GCP (`type: graphql`) + Sentry | `warning` |
 | Logger fra tavla-visning (via `/api/report-log`) | GCP (`type: tavla-visning`) | oppgitt av kalleren (`debug`/`info`/`warning`/`error`) |
 | Klientside unntak (med samtykke) | Sentry | – |
 | Aktive tavle-sesjoner | Prometheus/Grafana | – |
