@@ -5,8 +5,8 @@ import { DeleteIcon } from '@entur/icons'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import {
+    type FormFeedback,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { useActionState } from 'react'
@@ -26,7 +26,7 @@ function RemoveUserButton({
     const { capture } = usePosthogTracking()
 
     async function handleRemove(
-        prevState: TFormFeedback | undefined,
+        prevState: FormFeedback | undefined,
         data: FormData,
     ) {
         const error = await removeUserAction(prevState, data)

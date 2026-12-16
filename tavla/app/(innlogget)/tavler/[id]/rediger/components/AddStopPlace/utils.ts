@@ -1,7 +1,7 @@
 import type { NormalizedDropdownItemType } from '@entur/dropdown'
 import * as Sentry from '@sentry/nextjs'
 import type { GeoCoordinate } from 'app/(innlogget)/utils/fetch'
-import type { TGeoProperties } from 'app/(innlogget)/utils/geocoder'
+import type { GeoProperties } from 'app/(innlogget)/utils/geocoder'
 import { nanoid } from 'nanoid'
 import {
     DriveDistanceQuery,
@@ -201,7 +201,7 @@ export function formatDistance(meters: number): string {
     return `${(meters / 1000).toFixed(1)} km`
 }
 
-export function getTypeOfPlace(properties: TGeoProperties): TypeOfPlace {
+export function getTypeOfPlace(properties: GeoProperties): TypeOfPlace {
     switch (properties.layer) {
         case 'stopPlace':
             return 'stop_place'

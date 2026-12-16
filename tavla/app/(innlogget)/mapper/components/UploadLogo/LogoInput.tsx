@@ -7,9 +7,9 @@ import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { useRouter } from 'next/navigation'
@@ -18,7 +18,7 @@ import { useFormStatus } from 'react-dom'
 import type { FolderDB } from 'src/types/db-types/folders'
 
 function LogoInput({ folderid }: { folderid?: FolderDB['id'] }) {
-    const [state, setFormError] = useState<TFormFeedback | undefined>()
+    const [state, setFormError] = useState<FormFeedback | undefined>()
     const [file, setFile] = useState<File | null>(null)
     const [fileName, setFileName] = useState<string>()
     const router = useRouter()

@@ -2,8 +2,8 @@
 
 import { deleteFolder } from 'app/(innlogget)/utils/firebase'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { handleError } from 'app/(innlogget)/utils/handleError'
 import { getUserFromSessionCookie } from 'app/(innlogget)/utils/server'
@@ -13,7 +13,7 @@ import type { FolderDB } from 'src/types/db-types/folders'
 import { logToGcp } from 'src/utils/logging'
 
 export async function deleteFolderAction(
-    _prevState: TFormFeedback | undefined,
+    _prevState: FormFeedback | undefined,
     data: FormData,
 ) {
     const user = await getUserFromSessionCookie()

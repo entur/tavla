@@ -18,11 +18,11 @@ import type { UserDB } from 'src/types/db-types/users'
 import { MemberAdministration } from '../components/MemberAdministration/MemberAdministration'
 import { UploadLogo } from '../components/UploadLogo/UploadLogo'
 
-export type TProps = {
+export type Props = {
     params: Promise<{ id: FolderDB['id'] }>
 }
 
-export async function generateMetadata(props: TProps): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
     const params = await props.params
     const { id } = params
     const folder = await getFolder(id)
@@ -54,7 +54,7 @@ async function getAuthenticatedUsers(
     return members
 }
 
-async function FolderPage(props: TProps) {
+async function FolderPage(props: Props) {
     const user = await getUserFromSessionCookie()
     if (!user?.uid) return redirect('/')
 

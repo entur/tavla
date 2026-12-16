@@ -9,11 +9,11 @@ import type { BoardDB } from 'src/types/db-types/boards'
 import { getBoardLinkServer } from 'utils/boardLink'
 import { EditBoard } from './components/EditBoard'
 
-export type TProps = {
+export type Props = {
     params: Promise<{ id: BoardDB['id'] }>
 }
 
-export async function generateMetadata(props: TProps): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
     const { id } = await props.params
     const board = await getBoard(id)
     if (!board) {
@@ -25,7 +25,7 @@ export async function generateMetadata(props: TProps): Promise<Metadata> {
     }
 }
 
-export default async function EditPage(props: TProps) {
+export default async function EditPage(props: Props) {
     const { id: bid } = await props.params
     const user = await getUserFromSessionCookie()
     if (!user?.uid) return redirect('/')

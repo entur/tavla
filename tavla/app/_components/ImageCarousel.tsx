@@ -7,12 +7,12 @@ import type { StaticImport } from 'next/dist/shared/lib/get-img-props'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
-type TImage = {
+type CarouselImage = {
     src: StaticImport | string
     alt: string
 }
 function ImageCarousel() {
-    const images: TImage[] = [
+    const images: CarouselImage[] = [
         {
             src: receptionImage,
             alt: 'En mor og hennes sønn står i en resepsjon, hvor det er en avgangstavle på veggen som viser viktig informasjon',

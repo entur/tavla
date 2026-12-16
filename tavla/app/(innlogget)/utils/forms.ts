@@ -14,25 +14,25 @@ export type InputType =
     | 'closest_stop_places'
     | 'stop_place'
 
-export type TFormFeedback = {
+export type FormFeedback = {
     form_type: InputType
     feedback?: string
     variant?: VariantType
 }
 
-export type TError = FirebaseError | string
+export type FormError = FirebaseError | string
 
 export function getFormFeedbackForField(
     form_type: InputType,
-    feedback?: TFormFeedback,
+    feedback?: FormFeedback,
 ) {
     if (form_type === feedback?.form_type) return feedback
 }
 
 export function getFormFeedbackForError(
-    e?: TError,
+    e?: FormError,
     email?: string,
-): TFormFeedback {
+): FormFeedback {
     let code = e
     if (e instanceof FirebaseError) {
         code = e.code

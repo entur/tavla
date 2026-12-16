@@ -6,8 +6,8 @@ import {
     userCanEditFolder,
 } from 'app/(innlogget)/utils/firebase'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { handleError } from 'app/(innlogget)/utils/handleError'
 import { revalidatePath } from 'next/cache'
@@ -17,7 +17,7 @@ import { addOwnerToFolder } from 'src/firestore'
 import { logToGcp } from 'src/utils/logging'
 
 export async function removeUserAction(
-    _prevState: TFormFeedback | undefined,
+    _prevState: FormFeedback | undefined,
     data: FormData,
 ) {
     const folderId = data.get('folderid')?.toString() ?? ''
@@ -54,7 +54,7 @@ export async function removeUserAction(
 }
 
 export async function inviteUserAction(
-    _prevState: TFormFeedback | undefined,
+    _prevState: FormFeedback | undefined,
     data: FormData,
 ) {
     const folderid = data.get('folderid')?.toString() ?? ''

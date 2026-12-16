@@ -10,9 +10,9 @@ import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import { DeleteButton } from 'app/(innlogget)/oversikt/components/Column/DeleteBoard'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import ducks from 'assets/illustrations/Ducks.png'
@@ -34,7 +34,7 @@ function DeleteFolder({
     const router = useRouter()
 
     async function handleDelete(
-        prevState: TFormFeedback | undefined,
+        prevState: FormFeedback | undefined,
         data: FormData,
     ) {
         const error = await deleteFolderAction(prevState, data)
@@ -52,7 +52,7 @@ function DeleteFolder({
     const [state, deleteFolder] = useActionState(handleDelete, undefined)
     const [isOpen, setIsOpen] = useState(false)
 
-    const [nameError, setNameError] = useState<TFormFeedback>()
+    const [nameError, setNameError] = useState<FormFeedback>()
 
     const submit = async (data: FormData) => {
         const name = data.get('name') as string

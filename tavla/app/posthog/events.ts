@@ -1,5 +1,5 @@
 import type { TypeOfPlace } from 'app/_components/TileSelector/utils'
-import type { TLoginPage } from 'app/(innlogget)/components/Login/types'
+import type { LoginPage } from 'app/(innlogget)/components/Login/types'
 
 export const LOCATIONS = {
     LandingPage: 'landing_page',
@@ -38,7 +38,7 @@ export type EventMap = {
     user_create_started:
         | WithLocation<typeof LOCATIONS.BoardWithoutUser>
         | (WithLocation<typeof LOCATIONS.UserModal> & {
-              context: TLoginPage
+              context: LoginPage
           })
 
     user_create_method_selected: WithLocation<typeof LOCATIONS.UserModal> & {
@@ -56,16 +56,16 @@ export type EventMap = {
               | typeof LOCATIONS.LandingPage
           >
         | (WithLocation<typeof LOCATIONS.UserModal> & {
-              context: TLoginPage
+              context: LoginPage
           })
 
     user_login_method_selected: WithLocation<typeof LOCATIONS.UserModal> & {
         method: 'email' | 'google'
-        context: TLoginPage
+        context: LoginPage
     }
 
     user_modal_closed: {
-        context: TLoginPage
+        context: LoginPage
     }
 
     user_forgot_password: WithLocation<typeof LOCATIONS.UserModal>
@@ -84,7 +84,7 @@ export type EventMap = {
               | typeof LOCATIONS.Footer
           >
         | (WithLocation<typeof LOCATIONS.UserModal> & {
-              context: TLoginPage
+              context: LoginPage
           })
     /* Oversikt */
     board_create_started: WithLocation<

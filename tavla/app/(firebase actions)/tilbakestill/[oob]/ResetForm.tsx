@@ -3,9 +3,9 @@ import { FormError } from 'app/_components/Form/FormError'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { FirebaseError } from 'firebase/app'
 import { confirmPasswordReset, getAuth } from 'firebase/auth'
@@ -15,7 +15,7 @@ import { getClientApp } from 'src/utils/firebase'
 
 function ResetForm({ oob }: { oob: string }) {
     const submit = async (
-        _previousState: TFormFeedback | undefined,
+        _previousState: FormFeedback | undefined,
         data: FormData,
     ) => {
         const password = data.get('password') as string

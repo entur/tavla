@@ -1,4 +1,4 @@
-export type TGeoLayer =
+export type GeoLayer =
     | 'address'
     | 'street'
     | 'stopPlace'
@@ -6,20 +6,20 @@ export type TGeoLayer =
     | 'poi'
     | 'place'
 
-export type TGeoProperties = {
+export type GeoProperties = {
     id?: string
     names?: {
         default?: string
         display?: string
     }
-    layer?: TGeoLayer
+    layer?: GeoLayer
     address?: {
         county?: string
     }
-    stopPlaceTypes?: TStopPlaceType[]
+    stopPlaceTypes?: StopPlaceType[]
 }
 
-export type TStopPlaceType =
+export type StopPlaceType =
     | 'onstreetBus'
     | 'onstreetTram'
     | 'airport'
@@ -35,6 +35,6 @@ export type TStopPlaceType =
     | 'vehicleRailInterchange'
     | 'other'
 
-export function isStopPlace(layer?: TGeoLayer): boolean {
+export function isStopPlace(layer?: GeoLayer): boolean {
     return layer === 'stopPlace'
 }

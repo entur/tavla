@@ -7,9 +7,9 @@ import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import { useSearchParamsSetter } from 'app/(innlogget)/hooks/useSearchParamsSetter'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { handleError } from 'app/(innlogget)/utils/handleError'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
@@ -26,15 +26,15 @@ import { useActionState, useState } from 'react'
 import { getClientApp } from 'src/utils/firebase'
 import { claimBoardForUser, create } from './actions'
 import Google from './Google'
-import type { TLoginPage } from './types'
+import type { LoginPage } from './types'
 
 function Create() {
     const { capture } = usePosthogTracking()
     const [email, setEmail] = useState('')
     const claimBoard = useSearchParams().get('claimBoard') ?? undefined
-    const getPathWithParams = useSearchParamsSetter<TLoginPage>('login')
+    const getPathWithParams = useSearchParamsSetter<LoginPage>('login')
     const submit = async (
-        _previousState: TFormFeedback | undefined,
+        _previousState: FormFeedback | undefined,
         data: FormData,
     ) => {
         const email = data.get('email') as string

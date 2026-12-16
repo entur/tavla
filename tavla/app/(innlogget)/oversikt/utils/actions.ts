@@ -2,7 +2,7 @@
 import * as Sentry from '@sentry/nextjs'
 import { getBoardsForFolder } from 'app/(innlogget)/actions'
 import { deleteBoard, userCanEditFolder } from 'app/(innlogget)/utils/firebase'
-import type { TFormFeedback } from 'app/(innlogget)/utils/forms'
+import type { FormFeedback } from 'app/(innlogget)/utils/forms'
 import { handleError } from 'app/(innlogget)/utils/handleError'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
@@ -20,7 +20,7 @@ import { logToGcp } from 'src/utils/logging'
 import { getUserFromSessionCookie } from '../../utils/server'
 
 export async function deleteBoardAction(
-    _prevState: TFormFeedback | undefined,
+    _prevState: FormFeedback | undefined,
     data: FormData,
 ) {
     const bid = data.get('bid') as BoardDB['id']

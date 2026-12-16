@@ -1,6 +1,6 @@
-export type TEndpointNames = 'journey-planner' | 'mobility' | 'vehicles'
+export type EndpointNames = 'journey-planner' | 'mobility' | 'vehicles'
 
-export const GRAPHQL_ENDPOINTS: Record<TEndpointNames, string> = {
+export const GRAPHQL_ENDPOINTS: Record<EndpointNames, string> = {
     'journey-planner': 'https://api.entur.io/journey-planner/v3/graphql',
     mobility: 'https://api.entur.io/mobility/v2/graphql',
     vehicles: 'https://api.entur.io/realtime/v1/vehicles/graphql',

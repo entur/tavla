@@ -7,8 +7,8 @@ import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import {
+    type FormFeedback,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { useActionState, useRef } from 'react'
@@ -23,7 +23,7 @@ function InviteUser({ folderid }: { folderid?: FolderDB['id'] }) {
     const formRef = useRef<HTMLFormElement>(null)
 
     async function handleInvite(
-        prevState: TFormFeedback | undefined,
+        prevState: FormFeedback | undefined,
         data: FormData,
     ) {
         const error = await inviteUserAction(prevState, data)
