@@ -146,12 +146,23 @@ export async function fetchQuery<Data, Variables>(
     ])
 }
 
-/** Operation name from a GraphQL document, or `'unknown'`. */
+/**
+ * Gets the operation name from a GraphQL document.
+ * @param query - The GraphQL document.
+ * @returns The operation name, or `'unknown'`.
+ */
 function getOperationName(query: string): string {
     return query.match(/\b(?:query|mutation)\s+(\w+)/)?.[1] ?? 'unknown'
 }
 
-/** What kind of failure it was, used for log context and Sentry grouping. */
+/**
+ * Classifies a failed request.
+ * @template Data - The query result type.
+ * @param error - The thrown error.
+ * @param status - HTTP status, if any.
+ * @param body - Parsed response body, if any.
+ * @returns The kind of failure.
+ */
 function getFailureKind<Data>(
     error: unknown,
     status: number | undefined,
@@ -168,7 +179,12 @@ function getFailureKind<Data>(
     return 'missing-data'
 }
 
-/** `error` when there was no response or a 5xx, otherwise `warning`. */
+/**
+ * Picks the log level for a failed request.
+ * @param kind - The kind of failure.
+ * @param status - HTTP status, if any.
+ * @returns `'error'` for no response or 5xx, otherwise `'warning'`.
+ */
 function getLogLevel(
     kind: FailureKind,
     status: number | undefined,
