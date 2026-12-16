@@ -50,7 +50,6 @@ export async function fetcher<Data, Variables>([
 ]) {
     const startTime = formatDateToISO(addMinutesToDate(new Date(), offset))
     const mergedVariables = { ...variables, startTime }
-    const operation = getOperationName(query.toString())
 
     let status: number | undefined
     try {
@@ -86,15 +85,9 @@ export async function fetcher<Data, Variables>([
             throw new Error('GraphQL response is missing data')
         }
 
-        logToGcp('info', 'graphql request completed', {
-            type: 'graphql',
-            endpoint: endpointName,
-            status,
-            context: { operation },
-        })
-
         return res.data as Data
     } catch (error) {
+        const operation = getOperationName(query.toString())
         logToGcp('error', 'graphql request failed', {
             type: 'graphql',
             endpoint: endpointName,
