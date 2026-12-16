@@ -180,9 +180,10 @@ function getFailureKind<Data>(
 }
 
 /**
- * Picks the log level for a failed GraphQL request. Failures where the request
- * itself broke are errors; GraphQL errors and missing data are usually caused
- * by input or by the upstream API, so they are warnings.
+ * Picks the log level for a failed GraphQL request. No response (timeout,
+ * network error) or a 5xx response is an error. Everything else (GraphQL
+ * errors, missing data, invalid response below 5xx) is usually caused by input
+ * or by the upstream API, so it is a warning.
  * @param kind - The kind of failure.
  * @param status - HTTP status, if a response was received.
  * @returns `'error'` or `'warning'`.
@@ -191,14 +192,6 @@ function getLogLevel(
     kind: FailureKind,
     status: number | undefined,
 ): 'error' | 'warning' {
-    switch (kind) {
-        case 'timeout':
-        case 'network':
-            return 'error'
-        case 'invalid-response':
-            return status !== undefined && status >= 500 ? 'error' : 'warning'
-        case 'graphql-errors':
-        case 'missing-data':
-            return 'warning'
-    }
+    if (kind === 'timeout' || kind === 'network') return 'error'
+    return status !== undefined && status >= 500 ? 'error' : 'warning'
 }

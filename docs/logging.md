@@ -101,11 +101,13 @@ logToGcp('error', 'graphql request failed', {
 
 Nivået settes etter `kind`, likt i GCP og Sentry:
 
-| `kind` | Nivå |
-|--------|------|
-| `timeout`, `network` | `error` |
-| `invalid-response` (svaret er ikke JSON) | `error` ved 5xx, ellers `warning` |
-| `graphql-errors`, `missing-data` | `warning` |
+| Situasjon | Nivå |
+|-----------|------|
+| Ikke noe svar (`timeout`, `network`) | `error` |
+| Svar med 5xx (uansett `kind`) | `error` |
+| Alt annet (`graphql-errors`, `missing-data`, `invalid-response` under 5xx) | `warning` |
+
+`kind` er én av `timeout`, `network`, `invalid-response` (svaret er ikke JSON), `graphql-errors` eller `missing-data`.
 
 I Sentry grupperes feil på endepunkt, operasjon og `kind`, og `errors`, spørring og variabler ligger i `extra`.
 
@@ -430,8 +432,8 @@ Sentry er deaktivert i development.
 | HTTP-forespørsel 2xx | GCP (`type: http`) | `info` |
 | HTTP-forespørsel 4xx | GCP (`type: http`) | `warning` |
 | HTTP-forespørsel 5xx | GCP (`type: http`) | `error` |
-| GraphQL-kall feilet: timeout, nettverk, ugyldig svar ved 5xx | GCP (`type: graphql`) + Sentry | `error` |
-| GraphQL-kall feilet: `errors` i svaret, manglende `data`, ugyldig svar ellers | GCP (`type: graphql`) + Sentry | `warning` |
+| GraphQL-kall feilet: timeout, nettverksfeil eller 5xx | GCP (`type: graphql`) + Sentry | `error` |
+| GraphQL-kall feilet ellers: `errors` i svaret, manglende `data`, ugyldig svar | GCP (`type: graphql`) + Sentry | `warning` |
 | Logger fra tavla-visning (via `/api/report-log`) | GCP (`type: tavla-visning`) | oppgitt av kalleren (`debug`/`info`/`warning`/`error`) |
 | Klientside unntak (med samtykke) | Sentry | – |
 | Aktive tavle-sesjoner | Prometheus/Grafana | – |
