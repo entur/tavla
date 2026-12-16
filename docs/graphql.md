@@ -23,7 +23,7 @@ Tavla henter avganger, ankomster, stoppesteder og linjer fra **Entur Journey
 Planner v3** (`https://api.entur.io/journey-planner/v3/graphql`). Vi skriver
 spørringene i `.graphql`-filer, og lar `graphql-codegen` generere TypeScript-typer
 og ferdige spørrings-objekter ut fra dem. Resultatet er at et nettverkskall som
-`fetchQuery(StopPlaceQuery, { id })` er **fullt typesikkert** — både variablene du
+`fetchQuery(StopPlaceCoordinatesQuery, { id })` er **fullt typesikkert** — både variablene du
 sender inn og dataene du får tilbake.
 
 Vi skriver aldri typene for hånd. Alt under `src/types/graphql-schema.ts`,
@@ -47,7 +47,7 @@ Alle stier er relative til `tavla/`.
 | `src/types/graphql-schema.ts` | **Generert** — grunntyper |
 | `src/types/operations.ts` | **Generert** — operasjons-/fragmenttyper |
 | `src/graphql/index.ts` | **Generert** — typede spørrings-objekter |
-| `src/graphql/utils.ts` | `fetchQuery` / `fetcher` —  hjelper for å kjøre spørringer |
+| `src/graphql/utils.ts` | `fetchQuery` — hjelper for å kjøre spørringer |
 
 ---
 
@@ -87,7 +87,7 @@ Det kaller `graphql-codegen` med oppsettet i `codegen.ts`. De viktigste valgene:
 
 - **`schema`**: `./graphql-tools/schema.json` — skjemaet typene baseres på.
 - **`documents`**: `src/**/*.graphql` — spørringene og fragmentene våre.
-- **`typesPrefix: 'T'`** — alle genererte typer får `T`-prefiks (`TStopPlaceQuery`).
+- **`typesPrefix: 'T'`** — alle genererte typer får `T`-prefiks (`TStopPlaceCoordinatesQuery`).
 - **`enumsAsTypes: true`** — enums blir union-typer (`'bus' | 'rail' | …`) i stedet
   for TypeScript-`enum`.
 - **`documentMode: 'string'`** — spørringene genereres som strenger pakket i en
@@ -107,10 +107,10 @@ Codegen skriver **tre** filer, bevisst delt slik at typene flyter i én retning:
    (`TQuay`, `TStopPlace`, `TLine` …), enums (`TTransportMode` …), input-typer og
    scalars. Genereres av `typescript`-pluginen.
 2. **`src/types/operations.ts`** — resultat- og variabeltyper for hver spørring og
-   hvert fragment (`TStopPlaceQuery`, `TLinesFragment`, `TStopPlaceQueryVariables`
+   hvert fragment (`TStopPlaceCoordinatesQuery`, `TLinesFragment`, `TStopPlaceCoordinatesQueryVariables`
    …). Genereres av `typescript-operations` og importerer grunntypene fra
    `graphql-schema`.
-3. **`src/graphql/index.ts`** — de typede spørrings-objektene (`StopPlaceQuery`,
+3. **`src/graphql/index.ts`** — de typede spørrings-objektene (`StopPlaceCoordinatesQuery`,
    `DepartureFragment` …) som du faktisk sender til API-en. Genereres av
    `typed-document-node` og refererer operasjonstypene fra `operations`.
 
@@ -126,8 +126,8 @@ Codegen skriver **tre** filer, bevisst delt slik at typene flyter i én retning:
 | Du trenger … | Importer fra |
 | ------------ | ------------ |
 | En grunntype (`TQuay`, `TTransportMode`, en input-type) | `types/graphql-schema` |
-| En operasjons-/fragmenttype (`TStopPlaceQuery`, `TLinesFragment`) | `types/operations` |
-| Et spørrings-objekt å kjøre (`StopPlaceQuery`) | `src/graphql` |
+| En operasjons-/fragmenttype (`TStopPlaceCoordinatesQuery`, `TLinesFragment`) | `types/operations` |
+| Et spørrings-objekt å kjøre (`StopPlaceCoordinatesQuery`) | `src/graphql` |
 
 ---
 
@@ -171,19 +171,18 @@ Bruk `fetchQuery` fra `src/graphql/utils`. Den er generisk over
 kreves og hva som returneres:
 
 ```ts
-import { StopPlaceQuery } from 'src/graphql'
+import { StopPlaceCoordinatesQuery } from 'src/graphql'
 import { fetchQuery } from 'src/graphql/utils'
 
-// data er typet som TStopPlaceQuery, og { id } sjekkes mot TStopPlaceQueryVariables
-const data = await fetchQuery(StopPlaceQuery, { id: 'NSR:StopPlace:59872' })
+// data er typet som TStopPlaceCoordinatesQuery, og { id } sjekkes mot TStopPlaceCoordinatesQueryVariables
+const data = await fetchQuery(StopPlaceCoordinatesQuery, { id: 'NSR:StopPlace:59872' })
 ```
 
-`fetchQuery` (og den underliggende `fetcher`) gjør jobben for deg:
+`fetchQuery` gjør jobben for deg:
 
-- Velger endepunkt (`journey-planner` som standard) fra `GRAPHQL_ENDPOINTS` i
-  `src/assets/env` og setter `ET-Client-Name`-headeren.
-- Legger automatisk på en `startTime`-variabel (med valgfri `offset` i minutter).
-- Har timeout (15 s).
+- Sender spørringen til Journey Planner (`JOURNEY_PLANNER_ENDPOINT` i
+  `src/assets/env`) og setter `ET-Client-Name`-headeren.
+- Har timeout (15 s som standard, kan overstyres med `{ timeout }`).
 - Kaster ved timeout, nettverksfeil, ugyldig svar, GraphQL-feil og manglende `data`,
   og logger feilen én gang til GCP og Sentry. Vellykkede kall logges ikke.
 
@@ -197,4 +196,4 @@ const data = await fetchQuery(StopPlaceQuery, { id: 'NSR:StopPlace:59872' })
 | `Duplicate identifier`-typer i `graphql-schema.ts` | Genererte filer ute av sync med `codegen.ts` (eller manuelt sammenslått til én fil) | Kjør `yarn generate` på nytt; sjekk at `codegen.ts` fortsatt har tre separate outputs |
 | Mangler nytt felt fra Entur | `schema.json` er utdatert | Oppdater skjemaet via `introspect.js`, kjør `yarn generate` |
 | `Cannot find module 'types/operations'` | Ny generert fil ikke committet | `git add tavla/src/types/operations.ts` |
-| Spørring feiler i runtime, men typer er ok | Feil endepunkt eller manglende variabler | Sjekk `endpoint`-valget til `fetchQuery` og variablene mot `.graphql`-fila |
+| Spørring feiler i runtime, men typer er ok | Manglende eller feil variabler | Sjekk variablene mot `.graphql`-fila |

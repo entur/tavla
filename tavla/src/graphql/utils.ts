@@ -1,14 +1,9 @@
 import * as Sentry from '@sentry/nextjs'
-import {
-    CLIENT_NAME,
-    type EndpointNames,
-    GRAPHQL_ENDPOINTS,
-} from 'src/assets/env'
+import { CLIENT_NAME, JOURNEY_PLANNER_ENDPOINT } from 'src/assets/env'
 import { logToGcp } from 'src/utils/logging'
-import { addMinutesToDate, formatDateToISO } from 'src/utils/time'
 import type { TypedDocumentString } from './index'
 
-export enum FetchErrorTypes {
+enum FetchErrorTypes {
     TIMEOUT = 'Request timed out',
 }
 
@@ -39,37 +34,30 @@ async function fetchWithTimeout(
     }
 }
 
-export async function fetcher<Data, Variables>([
-    query,
-    variables,
-    endpointName,
-    offset,
-    timeout,
-]: [
-    TypedDocumentString<Data, Variables>,
-    Variables,
-    EndpointNames,
-    number,
-    number?,
-]) {
-    const startTime = formatDateToISO(addMinutesToDate(new Date(), offset))
-    const mergedVariables = { ...variables, startTime }
+type FetchQueryOptions = {
+    timeout?: number
+}
 
+export async function fetchQuery<Data, Variables>(
+    query: TypedDocumentString<Data, Variables>,
+    variables: Variables,
+    options?: FetchQueryOptions,
+) {
     let status: number | undefined
     let body: GraphQLResponse<Data> | null | undefined
 
     try {
         const response = await fetchWithTimeout(
-            GRAPHQL_ENDPOINTS[endpointName],
+            JOURNEY_PLANNER_ENDPOINT,
             {
                 headers: {
                     'Content-Type': 'application/json',
                     'ET-Client-Name': CLIENT_NAME,
                 },
-                body: JSON.stringify({ query, variables: mergedVariables }),
+                body: JSON.stringify({ query, variables }),
                 method: 'POST',
             },
-            timeout,
+            options?.timeout,
         )
         status = response.status
         body = (await response.json()) as GraphQLResponse<Data> | null
@@ -92,7 +80,7 @@ export async function fetcher<Data, Variables>([
 
         logToGcp(level, 'graphql request failed', {
             type: 'graphql',
-            endpoint: endpointName,
+            endpoint: 'journey-planner',
             status,
             errorName: error instanceof Error ? error.name : undefined,
             errorMessage:
@@ -101,41 +89,17 @@ export async function fetcher<Data, Variables>([
         })
         Sentry.captureException(error, {
             level,
-            tags: { endpoint: endpointName, operation },
+            tags: { endpoint: 'journey-planner', operation },
             extra: {
                 status,
                 query,
-                variables: mergedVariables,
+                variables,
                 errors: body?.errors,
                 response: body?.errors ? undefined : body,
             },
         })
         throw error
     }
-}
-
-type FetchQueryOptions = {
-    endpoint: EndpointNames
-    offset?: number
-    timeout?: number
-}
-
-export async function fetchQuery<Data, Variables>(
-    query: TypedDocumentString<Data, Variables>,
-    variables: Variables,
-    options?: Partial<FetchQueryOptions>,
-) {
-    const mergedOptions: FetchQueryOptions = {
-        endpoint: 'journey-planner',
-        ...options,
-    }
-    return fetcher([
-        query,
-        variables,
-        mergedOptions.endpoint,
-        mergedOptions.offset ?? 0,
-        mergedOptions.timeout,
-    ])
 }
 
 /**
