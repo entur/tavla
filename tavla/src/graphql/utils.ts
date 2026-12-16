@@ -17,13 +17,6 @@ type GraphQLResponse<Data> = {
     errors?: { message?: string }[]
 }
 
-type FailureKind =
-    | 'timeout'
-    | 'network'
-    | 'invalid-response'
-    | 'graphql-errors'
-    | 'missing-data'
-
 async function fetchWithTimeout(
     url: RequestInfo | URL,
     options: RequestInit | undefined,
@@ -94,8 +87,8 @@ export async function fetcher<Data, Variables>([
         return body.data
     } catch (error) {
         const operation = getOperationName(query.toString())
-        const kind = getFailureKind(error, status, body)
-        const level = getLogLevel(kind, status)
+        const level =
+            status === undefined || status >= 500 ? 'error' : 'warning'
 
         logToGcp(level, 'graphql request failed', {
             type: 'graphql',
@@ -104,18 +97,16 @@ export async function fetcher<Data, Variables>([
             errorName: error instanceof Error ? error.name : undefined,
             errorMessage:
                 error instanceof Error ? error.message : String(error),
-            context: { operation, kind },
+            context: { operation },
         })
         Sentry.captureException(error, {
             level,
-            tags: { endpoint: endpointName, operation, kind },
-            fingerprint: ['graphql', endpointName, operation, kind],
+            tags: { endpoint: endpointName, operation },
             extra: {
                 status,
                 query,
                 variables: mergedVariables,
-                errors: body?.errors,
-                response: kind === 'missing-data' ? body : undefined,
+                response: body,
             },
         })
         throw error
@@ -153,42 +144,4 @@ export async function fetchQuery<Data, Variables>(
  */
 function getOperationName(query: string): string {
     return query.match(/\b(?:query|mutation)\s+(\w+)/)?.[1] ?? 'unknown'
-}
-
-/**
- * Classifies a failed request.
- * @template Data - The query result type.
- * @param error - The thrown error.
- * @param status - HTTP status, if any.
- * @param body - Parsed response body, if any.
- * @returns The kind of failure.
- */
-function getFailureKind<Data>(
-    error: unknown,
-    status: number | undefined,
-    body: GraphQLResponse<Data> | null | undefined,
-): FailureKind {
-    if (status === undefined) {
-        return error instanceof Error &&
-            error.message === FetchErrorTypes.TIMEOUT
-            ? 'timeout'
-            : 'network'
-    }
-    if (!body) return 'invalid-response'
-    if (body.errors && body.errors.length > 0) return 'graphql-errors'
-    return 'missing-data'
-}
-
-/**
- * Picks the log level for a failed request.
- * @param kind - The kind of failure.
- * @param status - HTTP status, if any.
- * @returns `'error'` for no response or 5xx, otherwise `'warning'`.
- */
-function getLogLevel(
-    kind: FailureKind,
-    status: number | undefined,
-): 'error' | 'warning' {
-    if (kind === 'timeout' || kind === 'network') return 'error'
-    return status !== undefined && status >= 500 ? 'error' : 'warning'
 }
