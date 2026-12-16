@@ -1,8 +1,9 @@
 #!/bin/bash
+set -e
 
-# Script to start Redis master/replica setup for local development
+# Script to start Redis for local development
 
-echo "Starting Redis Master and Replica for local development..."
+echo "Starting Redis for local development..."
 
 # Check if Redis is installed
 if ! command -v redis-server &> /dev/null; then
@@ -17,27 +18,23 @@ pkill redis-server 2>/dev/null || true
 # Wait a bit for processes to stop
 sleep 2
 
-# Start Redis master in background
-echo "Starting Redis Master on port 6379..."
-redis-server $(dirname "$0")/redis-master.conf --daemonize yes
+# Start Redis in background
+echo "Starting Redis on port 6379..."
+redis-server $(dirname "$0")/redis.conf --daemonize yes
 
-# Wait for master to start
+# Wait for Redis to start
 sleep 2
-
-# Start Redis replica in background
-echo "Starting Redis Replica on port 6380..."
-redis-server $(dirname "$0")/redis-replica.conf --daemonize yes
-
-# Wait for replica to start
-sleep 2
+if ! redis-cli -p 6379 -a super_secret_redis_pw --no-auth-warning PING &> /dev/null; then
+    echo "Redis did not start. See the error above."
+    exit 1
+fi
 
 # Initialize active_boards counter
 echo "Initializing active_boards counter..."
-redis-cli -p 6379 -a super_secret_redis_pw SET active_boards 0
+redis-cli -p 6379 -a super_secret_redis_pw --no-auth-warning SET active_boards 0
 
 echo "Redis setup complete!"
-echo "Master: localhost:6379"
-echo "Replica: localhost:6380"
+echo "Redis: localhost:6379"
 echo "Password: super_secret_redis_pw"
 echo ""
-echo "To stop Redis, run: pkill redis-server"
+echo "To stop Redis, run: ./stop-redis.sh"

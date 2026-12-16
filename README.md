@@ -37,7 +37,7 @@ Dette repo består av tre tjenester: en backend i /backend, en frontend i /tavla
 | BACKEND_API_KEY | Backend + frontend | Ja | – | Delt bearer key |
 | HOST | Backend | Nei | 0.0.0.0 | Adresse backend binder på |
 | PORT | Backend | Nei | 3001 | Port backend lytter på |
-| REDIS_PASSWORD | Backend/Redis | Ja | – | Passord for master + replica |
+| REDIS_PASSWORD | Backend/Redis | Ja | – | Passord for Redis |
 | REDIS_HOST | Backend | Ja | - Redis-host (127.0.0.1 lokalt)
 | REDIS_PORT | Backend | Ja | - Redis-port (6379 lokalt)
 | NEXT_PUBLIC_ENV | Frontend | Nei | dev | Bygg-/miljøflagg i frontend |
