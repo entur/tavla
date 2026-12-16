@@ -92,6 +92,7 @@ Alle GraphQL-kall går gjennom `fetchQuery`/`fetcher` i `src/graphql/utils.ts`, 
 logToGcp('error', 'graphql request failed', {
     type: 'graphql',
     endpoint: 'journey-planner',
+    status: 502, // mangler ved timeout og nettverksfeil
     errorName: 'Error',
     errorMessage: 'GraphQL request failed with status 502',
     context: { operation: 'StopPlaceQuays' },

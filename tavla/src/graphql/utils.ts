@@ -51,6 +51,7 @@ export async function fetcher<Data, Variables>([
     const startTime = formatDateToISO(addMinutesToDate(new Date(), offset))
     const mergedVariables = { ...variables, startTime }
 
+    let status: number | undefined
     try {
         const response = await fetchWithTimeout(
             GRAPHQL_ENDPOINTS[endpointName],
@@ -64,6 +65,7 @@ export async function fetcher<Data, Variables>([
             },
             timeout,
         )
+        status = response.status
 
         if (!response.ok) {
             throw new Error(
@@ -89,6 +91,7 @@ export async function fetcher<Data, Variables>([
         logToGcp('error', 'graphql request failed', {
             type: 'graphql',
             endpoint: endpointName,
+            status,
             errorName: error instanceof Error ? error.name : undefined,
             errorMessage:
                 error instanceof Error ? error.message : String(error),
@@ -96,7 +99,7 @@ export async function fetcher<Data, Variables>([
         })
         Sentry.captureException(error, {
             tags: { endpoint: endpointName, operation },
-            extra: { variables: mergedVariables },
+            extra: { status, variables: mergedVariables },
         })
         throw error
     }
