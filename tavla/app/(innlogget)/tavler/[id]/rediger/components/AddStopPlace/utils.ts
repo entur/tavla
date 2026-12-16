@@ -1,4 +1,5 @@
 import type { NormalizedDropdownItemType } from '@entur/dropdown'
+import * as Sentry from '@sentry/nextjs'
 import type { GeoCoordinate } from 'app/(innlogget)/utils/fetch'
 import type { TGeoProperties } from 'app/(innlogget)/utils/geocoder'
 import { nanoid } from 'nanoid'
@@ -14,6 +15,7 @@ import type {
     Coordinate,
     TileColumnDB,
 } from 'types/db-types/boards'
+import { logToGcp } from 'utils/logging'
 import type { z } from 'zod'
 import type { closestStopPlacesSchema } from './validation'
 
@@ -100,12 +102,24 @@ export async function getStopPlaceCoordinates(
 }
 
 export async function getQuayCoordinates(quayId?: string): Promise<Coordinate> {
-    const response = await fetchQuery(QuayCoordinatesQuery, {
-        id: quayId ?? '',
-    })
-    return {
-        lat: response.quay?.latitude ?? 0,
-        lng: response.quay?.longitude ?? 0,
+    try {
+        const response = await fetchQuery(QuayCoordinatesQuery, {
+            id: quayId ?? '',
+        })
+        return {
+            lat: response.quay?.latitude ?? 0,
+            lng: response.quay?.longitude ?? 0,
+        }
+    } catch (error) {
+        logToGcp('error', 'failed to get quay coordinates', {
+            type: 'graphql',
+            errorName: error instanceof Error ? error.name : undefined,
+            errorMessage:
+                error instanceof Error ? error.message : String(error),
+            context: { quayId: quayId ?? 'unknown' },
+        })
+        Sentry.captureMessage('getQuayCoordinates failed for quayId' + quayId)
+        throw error
     }
 }
 
