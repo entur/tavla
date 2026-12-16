@@ -4,6 +4,7 @@ import type { LOCATIONS } from 'app/posthog/events'
 import type { BoardDB } from 'types/db-types/boards'
 import { AddStopPlaceTile } from './AddStopPlace/AddStopPlaceTile'
 import { EditBoardLayout } from './EditBoardLayout/EditBoardLayout'
+import { isEditBoardLayoutVisible } from './EditBoardLayout/utils'
 import { EditElements } from './EditElements/EditElements'
 import { EditFontSize } from './EditFontSize/EditFontSize'
 import { EditInfoMessage } from './EditInfoMessage/EditInfoMessage'
@@ -17,13 +18,11 @@ import { WalkingDistanceForm } from './WalkingDistance/WalkingDistance'
 export function EditBoardSidebar({
     board,
     trackingLocation,
-    isEditBoardLayoutEnabled,
 }: {
     board: BoardDB
     trackingLocation:
         | typeof LOCATIONS.EditBoardPage
         | typeof LOCATIONS.EditBoardWithoutUser
-    isEditBoardLayoutEnabled: boolean
 }) {
     return (
         <div className="flex flex-col gap-8 text-sm">
@@ -55,15 +54,12 @@ export function EditBoardSidebar({
                     board={board}
                     trackingLocation={trackingLocation}
                 />
-                {isEditBoardLayoutEnabled &&
-                    !board.isCombinedTiles &&
-                    board.tiles.length >= 2 &&
-                    board.tiles.length <= 4 && (
-                        <EditBoardLayout
-                            board={board}
-                            trackingLocation={trackingLocation}
-                        />
-                    )}
+                {isEditBoardLayoutVisible(board) && (
+                    <EditBoardLayout
+                        board={board}
+                        trackingLocation={trackingLocation}
+                    />
+                )}
             </EditSection>
 
             <EditSection title="Hva vil du vise på tavla?">

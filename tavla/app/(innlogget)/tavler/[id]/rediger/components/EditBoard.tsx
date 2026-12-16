@@ -1,14 +1,14 @@
 import { LOCATIONS } from 'app/posthog/events'
-import { FeatureFlags } from 'app/posthog/featureFlags'
-import { isFeatureEnabled } from 'app/posthog/nodePosthogClient'
 import type { BoardDB } from 'src/types/db-types/boards'
 import { BoardLinkActions } from './BoardLinkActions'
 import { BoardTitle } from './BoardTitle'
+import { isEditBoardLayoutVisible } from './EditBoardLayout/utils'
 import { EditBoardSidebar } from './EditBoardSidebar'
 import { PreviewSection } from './PreviewSection'
+import { NewFeatureAlert } from './PromoteNewFeature/NewFeatureAlert'
 import { PublishDraftBoard } from './PublishDraftBoard/PublishDraftBoard'
 
-export async function EditBoard({
+export function EditBoard({
     board,
     boardLink,
     breadcrumbs,
@@ -17,10 +17,6 @@ export async function EditBoard({
     boardLink: string
     breadcrumbs: React.ReactNode
 }) {
-    const isEditBoardLayoutEnabled = await isFeatureEnabled(
-        FeatureFlags.EDIT_BOARD_LAYOUT,
-    )
-
     const trackingLocation = board.isDraft
         ? LOCATIONS.EditBoardWithoutUser
         : LOCATIONS.EditBoardPage
@@ -40,6 +36,10 @@ export async function EditBoard({
                 </section>
 
                 <aside className="w-full shrink-0 lg:w-[536px]">
+                    {isEditBoardLayoutVisible(board) && (
+                        <NewFeatureAlert trackingLocation={trackingLocation} />
+                    )}
+
                     <BoardTitle
                         board={board}
                         trackingLocation={trackingLocation}
@@ -47,7 +47,6 @@ export async function EditBoard({
                     <EditBoardSidebar
                         board={board}
                         trackingLocation={trackingLocation}
-                        isEditBoardLayoutEnabled={isEditBoardLayoutEnabled}
                     />
                 </aside>
             </div>
