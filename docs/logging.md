@@ -86,9 +86,18 @@ logToGcp('warning', 'upload rejected: invalid token', {
 
 #### GraphQL-kall – `type: 'graphql'`
 
-Alle GraphQL-kall går gjennom `fetchQuery`/`fetcher` i `src/graphql/utils.ts`, som logger **kun feil**, én gang per feilet kall:
+Alle GraphQL-kall går gjennom `fetchQuery`/`fetcher` i `src/graphql/utils.ts`, som logger **nøyaktig én linje per kall**, slik at feilraten kan regnes ut (`failed / (completed + failed)`):
 
 ```typescript
+// Vellykket kall
+logToGcp('info', 'graphql request completed', {
+    type: 'graphql',
+    endpoint: 'journey-planner',
+    status: 200,
+    context: { operation: 'StopPlaceQuays' },
+})
+
+// Feilet kall
 logToGcp('error', 'graphql request failed', {
     type: 'graphql',
     endpoint: 'journey-planner',
@@ -302,8 +311,11 @@ jsonPayload.type="http" AND jsonPayload.status>=400
 # Alle 404-feil
 jsonPayload.type="http" AND jsonPayload.status=404
 
-# GraphQL-feil (kun feil logges)
+# Alle GraphQL-kall (vellykkede og feilede)
 jsonPayload.type="graphql"
+
+# GraphQL-feil
+jsonPayload.type="graphql" AND severity=ERROR
 
 # GraphQL-feil for én spørring
 jsonPayload.type="graphql" AND jsonPayload.context.operation="StopPlaceQuays"
@@ -422,6 +434,7 @@ Sentry er deaktivert i development.
 | HTTP-forespørsel 2xx | GCP (`type: http`) | `info` |
 | HTTP-forespørsel 4xx | GCP (`type: http`) | `warning` |
 | HTTP-forespørsel 5xx | GCP (`type: http`) | `error` |
+| GraphQL-kall vellykket | GCP (`type: graphql`) | `info` |
 | GraphQL-kall feilet (timeout, nettverk, ikke-2xx, `errors`, manglende `data`) | GCP (`type: graphql`) + Sentry | `error` |
 | Logger fra tavla-visning (via `/api/report-log`) | GCP (`type: tavla-visning`) | oppgitt av kalleren (`debug`/`info`/`warning`/`error`) |
 | Klientside unntak (med samtykke) | Sentry | – |

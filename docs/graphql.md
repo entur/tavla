@@ -186,6 +186,7 @@ const data = await fetchQuery(StopPlaceQuery, { id: 'NSR:StopPlace:59872' })
 - Har timeout (15 s som standard).
 - Kaster ved timeout, nettverksfeil, ikke-2xx-status, GraphQL-feil og manglende
   `data`, og logger feilen én gang til GCP og Sentry. Ikke logg den på nytt der du kaller.
+- Logger vellykkede kall som `info` til GCP, slik at feilraten kan regnes ut.
 
 ---
 
