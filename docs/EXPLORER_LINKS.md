@@ -9,45 +9,6 @@ Alle spørringene Tavla bruker mot [Journey Planner v3](https://api.entur.io/jou
 
 ---
 
-## `quaysSearch`
-
-**Kildefil:** [`tavla/src/graphql/queries/quaySearch.graphql`](../tavla/src/graphql/queries/quaySearch.graphql)
-
-**Beskrivelse:** Henter alle perronger (quays) for et stoppested, med linjer per perrong. Brukes i søk/redigeringsvisning.
-
-**Fragmenter:** `lines`
-
-**Eksempelvariabler:**
-```json
-{
-  "stopPlaceId": "NSR:StopPlace:59872"
-}
-```
-
-**[Åpne i GraphQL Explorer](https://api.entur.io/graphql-explorer/journey-planner-v3?query=query%20quaysSearch%28%24stopPlaceId%3A%20String%21%29%20%7B%0A%20%20%20%20stopPlace%28id%3A%20%24stopPlaceId%29%20%7B%0A%20%20%20%20%20%20%20%20quays%28filterByInUse%3A%20true%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20%20%20%20%20description%0A%20%20%20%20%20%20%20%20%20%20%20%20stopPlace%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20transportMode%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20...lines%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%7D%0A%0Afragment%20lines%20on%20Quay%20%7B%0A%20%20%20%20lines%20%7B%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20transportMode%0A%20%20%20%20%20%20%20%20transportSubmode%0A%20%20%20%20%7D%0A%7D&operationName=quaysSearch&variables=%7B%22stopPlaceId%22%3A%22NSR%3AStopPlace%3A59872%22%7D)**
-
----
-
-## `getQuay`
-
-**Kildefil:** [`tavla/src/graphql/queries/quay.graphql`](../tavla/src/graphql/queries/quay.graphql)
-
-**Beskrivelse:** Henter avganger, linjer og driftsavvik for én enkelt perrong. Kjernen i avgangstavla for quay-tavler.
-
-**Fragmenter:** `lines`, `departure`, `situation`
-
-**Eksempelvariabler:**
-```json
-{
-  "quayId": "NSR:Quay:107371",
-  "numberOfDepartures": 20
-}
-```
-
-**[Åpne i GraphQL Explorer](https://api.entur.io/graphql-explorer/journey-planner-v3?query=query%20getQuay%28%0A%20%20%20%20%24quayId%3A%20String%21%0A%20%20%20%20%24whitelistedTransportModes%3A%20%5BTransportMode%5D%0A%20%20%20%20%24whitelistedLines%3A%20%5BID%21%5D%0A%20%20%20%20%24numberOfDepartures%3A%20Int%20%3D%2020%0A%20%20%20%20%24startTime%3A%20DateTime%0A%29%20%7B%0A%20%20%20%20quay%28id%3A%20%24quayId%29%20%7B%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20description%0A%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20...lines%0A%20%20%20%20%20%20%20%20estimatedCalls%28%0A%20%20%20%20%20%20%20%20%20%20%20%20numberOfDepartures%3A%20%24numberOfDepartures%0A%20%20%20%20%20%20%20%20%20%20%20%20whiteListedModes%3A%20%24whitelistedTransportModes%0A%20%20%20%20%20%20%20%20%20%20%20%20whiteListed%3A%20%7B%20lines%3A%20%24whitelistedLines%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20includeCancelledTrips%3A%20true%0A%20%20%20%20%20%20%20%20%20%20%20%20startTime%3A%20%24startTime%0A%20%20%20%20%20%20%20%20%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20...departure%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20situations%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20...situation%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%7D%0A%0Afragment%20lines%20on%20Quay%20%7B%0A%20%20%20%20lines%20%7B%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20transportMode%0A%20%20%20%20%20%20%20%20transportSubmode%0A%20%20%20%20%7D%0A%7D%0A%0Afragment%20departure%20on%20EstimatedCall%20%7B%0A%20%20%20%20quay%20%7B%0A%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%7D%0A%20%20%20%20destinationDisplay%20%7B%0A%20%20%20%20%20%20%20%20frontText%0A%20%20%20%20%20%20%20%20via%0A%20%20%20%20%7D%0A%20%20%20%20aimedDepartureTime%0A%20%20%20%20expectedDepartureTime%0A%20%20%20%20expectedArrivalTime%0A%20%20%20%20serviceJourney%20%7B%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20transportMode%0A%20%20%20%20%20%20%20%20transportSubmode%0A%20%20%20%20%20%20%20%20line%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20%20%20%20%20presentation%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20textColour%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20colour%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%20%20%20%20cancellation%0A%20%20%20%20realtime%0A%20%20%20%20situations%20%7B%0A%20%20%20%20%20%20%20%20...situation%0A%20%20%20%20%7D%0A%7D%0A%0Afragment%20situation%20on%20PtSituationElement%20%7B%0A%20%20%20%20id%0A%20%20%20%20description%20%7B%0A%20%20%20%20%20%20%20%20value%0A%20%20%20%20%20%20%20%20language%0A%20%20%20%20%7D%0A%20%20%20%20summary%20%7B%0A%20%20%20%20%20%20%20%20value%0A%20%20%20%20%20%20%20%20language%0A%20%20%20%20%7D%0A%7D&operationName=getQuay&variables=%7B%22quayId%22%3A%22NSR%3AQuay%3A107371%22%2C%22numberOfDepartures%22%3A20%7D)**
-
----
-
 ## `stopPlaceQuays`
 
 **Kildefil:** [`tavla/src/graphql/queries/stopPlaceQuays.graphql`](../tavla/src/graphql/queries/stopPlaceQuays.graphql)
@@ -64,45 +25,6 @@ Alle spørringene Tavla bruker mot [Journey Planner v3](https://api.entur.io/jou
 ```
 
 **[Åpne i GraphQL Explorer](https://api.entur.io/graphql-explorer/journey-planner-v3?query=query%20stopPlaceQuays%28%24placeId%3A%20String%21%29%20%7B%0A%20%20%20%20stopPlace%28id%3A%20%24placeId%29%20%7B%0A%20%20%20%20%20%20%20%20quays%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20...quay%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%7D%0A%0Afragment%20quay%20on%20Quay%20%7B%0A%20%20%20%20id%0A%20%20%20%20publicCode%0A%20%20%20%20name%0A%20%20%20%20description%0A%20%20%20%20stopPlace%20%7B%0A%20%20%20%20%20%20%20%20transportMode%0A%20%20%20%20%7D%0A%20%20%20%20...lines%0A%7D%0A%0Afragment%20lines%20on%20Quay%20%7B%0A%20%20%20%20lines%20%7B%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20transportMode%0A%20%20%20%20%20%20%20%20transportSubmode%0A%20%20%20%20%7D%0A%7D&operationName=stopPlaceQuays&variables=%7B%22placeId%22%3A%22NSR%3AStopPlace%3A59872%22%7D)**
-
----
-
-## `quayCoordinates`
-
-**Kildefil:** [`tavla/src/graphql/queries/quayCoordinates.graphql`](../tavla/src/graphql/queries/quayCoordinates.graphql)
-
-**Beskrivelse:** Henter geografiske koordinater for én perrong. Brukes til kartvisning og gangavstandsberegning.
-
-**Fragmenter:** ingen
-
-**Eksempelvariabler:**
-```json
-{
-  "id": "NSR:Quay:107371"
-}
-```
-
-**[Åpne i GraphQL Explorer](https://api.entur.io/graphql-explorer/journey-planner-v3?query=query%20quayCoordinates%28%24id%3A%20String%21%29%20%7B%0A%20%20%20%20quay%28id%3A%20%24id%29%20%7B%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20longitude%0A%20%20%20%20%20%20%20%20latitude%0A%20%20%20%20%7D%0A%7D&operationName=quayCoordinates&variables=%7B%22id%22%3A%22NSR%3AQuay%3A107371%22%7D)**
-
----
-
-## `StopPlace`
-
-**Kildefil:** [`tavla/src/graphql/queries/stopPlace.graphql`](../tavla/src/graphql/queries/stopPlace.graphql)
-
-**Beskrivelse:** Henter avganger og driftsavvik for et helt stoppested. Kjernen i avgangstavla for stopPlace-tavler.
-
-**Fragmenter:** `departure`, `situation`
-
-**Eksempelvariabler:**
-```json
-{
-  "stopPlaceId": "NSR:StopPlace:59872",
-  "numberOfDepartures": 20
-}
-```
-
-**[Åpne i GraphQL Explorer](https://api.entur.io/graphql-explorer/journey-planner-v3?query=query%20StopPlace%28%0A%20%20%20%20%24stopPlaceId%3A%20String%21%0A%20%20%20%20%24whitelistedTransportModes%3A%20%5BTransportMode%5D%0A%20%20%20%20%24whitelistedLines%3A%20%5BID%21%5D%0A%20%20%20%20%24numberOfDepartures%3A%20Int%20%3D%2020%0A%20%20%20%20%24startTime%3A%20DateTime%0A%29%20%7B%0A%20%20%20%20stopPlace%28id%3A%20%24stopPlaceId%29%20%7B%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20transportMode%0A%20%20%20%20%20%20%20%20estimatedCalls%28%0A%20%20%20%20%20%20%20%20%20%20%20%20numberOfDepartures%3A%20%24numberOfDepartures%0A%20%20%20%20%20%20%20%20%20%20%20%20whiteListedModes%3A%20%24whitelistedTransportModes%0A%20%20%20%20%20%20%20%20%20%20%20%20whiteListed%3A%20%7B%20lines%3A%20%24whitelistedLines%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20includeCancelledTrips%3A%20true%0A%20%20%20%20%20%20%20%20%20%20%20%20startTime%3A%20%24startTime%0A%20%20%20%20%20%20%20%20%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20...departure%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20situations%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20...situation%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%7D%0A%0Afragment%20departure%20on%20EstimatedCall%20%7B%0A%20%20%20%20quay%20%7B%0A%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%7D%0A%20%20%20%20destinationDisplay%20%7B%0A%20%20%20%20%20%20%20%20frontText%0A%20%20%20%20%20%20%20%20via%0A%20%20%20%20%7D%0A%20%20%20%20aimedDepartureTime%0A%20%20%20%20expectedDepartureTime%0A%20%20%20%20expectedArrivalTime%0A%20%20%20%20serviceJourney%20%7B%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20transportMode%0A%20%20%20%20%20%20%20%20transportSubmode%0A%20%20%20%20%20%20%20%20line%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20%20%20%20%20presentation%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20textColour%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20colour%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%20%20%20%20cancellation%0A%20%20%20%20realtime%0A%20%20%20%20situations%20%7B%0A%20%20%20%20%20%20%20%20...situation%0A%20%20%20%20%7D%0A%7D%0A%0Afragment%20situation%20on%20PtSituationElement%20%7B%0A%20%20%20%20id%0A%20%20%20%20description%20%7B%0A%20%20%20%20%20%20%20%20value%0A%20%20%20%20%20%20%20%20language%0A%20%20%20%20%7D%0A%20%20%20%20summary%20%7B%0A%20%20%20%20%20%20%20%20value%0A%20%20%20%20%20%20%20%20language%0A%20%20%20%20%7D%0A%7D&operationName=StopPlace&variables=%7B%22stopPlaceId%22%3A%22NSR%3AStopPlace%3A59872%22%2C%22numberOfDepartures%22%3A20%7D)**
 
 ---
 
@@ -158,25 +80,6 @@ Alle spørringene Tavla bruker mot [Journey Planner v3](https://api.entur.io/jou
 
 ---
 
-## `StopPlaceName`
-
-**Kildefil:** [`tavla/src/graphql/queries/stopPlaceName.graphql`](../tavla/src/graphql/queries/stopPlaceName.graphql)
-
-**Beskrivelse:** Henter kun navn og ID for et stoppested. Brukes til å vise stoppestedsnavn i UI-et.
-
-**Fragmenter:** ingen
-
-**Eksempelvariabler:**
-```json
-{
-  "id": "NSR:StopPlace:59872"
-}
-```
-
-**[Åpne i GraphQL Explorer](https://api.entur.io/graphql-explorer/journey-planner-v3?query=query%20StopPlaceName%28%24id%3A%20String%21%29%20%7B%0A%20%20%20%20stopPlace%28id%3A%20%24id%29%20%7B%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%7D%0A%7D&operationName=StopPlaceName&variables=%7B%22id%22%3A%22NSR%3AStopPlace%3A59872%22%7D)**
-
----
-
 ## `QuayEstimatedCalls`
 
 **Kildefil:** [`tavla/src/graphql/queries/quayEstimatedCalls.graphql`](../tavla/src/graphql/queries/quayEstimatedCalls.graphql)
@@ -219,25 +122,6 @@ Alle spørringene Tavla bruker mot [Journey Planner v3](https://api.entur.io/jou
 
 ---
 
-## `QuayName`
-
-**Kildefil:** [`tavla/src/graphql/queries/quayName.graphql`](../tavla/src/graphql/queries/quayName.graphql)
-
-**Beskrivelse:** Henter navn, beskrivelse og offentlig kode for én perrong. Brukes til visning i UI-et.
-
-**Fragmenter:** ingen
-
-**Eksempelvariabler:**
-```json
-{
-  "id": "NSR:Quay:107371"
-}
-```
-
-**[Åpne i GraphQL Explorer](https://api.entur.io/graphql-explorer/journey-planner-v3?query=query%20QuayName%28%24id%3A%20String%21%29%20%7B%0A%20%20%20%20quay%28id%3A%20%24id%29%20%7B%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20description%0A%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%7D%0A%7D&operationName=QuayName&variables=%7B%22id%22%3A%22NSR%3AQuay%3A107371%22%7D)**
-
----
-
 ## `stopPlaceCoordinates`
 
 **Kildefil:** [`tavla/src/graphql/queries/stopPlaceCoordinate.graphql`](../tavla/src/graphql/queries/stopPlaceCoordinate.graphql)
@@ -257,37 +141,14 @@ Alle spørringene Tavla bruker mot [Journey Planner v3](https://api.entur.io/jou
 
 ---
 
-## `quayEdit`
-
-**Kildefil:** [`tavla/src/graphql/queries/quayEdit.graphql`](../tavla/src/graphql/queries/quayEdit.graphql)
-
-**Beskrivelse:** Henter perrong med tilhørende linjer for bruk i redigeringspanelet.
-
-**Fragmenter:** `lines`
-
-**Eksempelvariabler:**
-```json
-{
-  "placeId": "NSR:Quay:107371"
-}
-```
-
-**[Åpne i GraphQL Explorer](https://api.entur.io/graphql-explorer/journey-planner-v3?query=query%20quayEdit%28%24placeId%3A%20String%21%29%20%7B%0A%20%20%20%20quay%28id%3A%20%24placeId%29%20%7B%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20...lines%0A%20%20%20%20%7D%0A%7D%0A%0Afragment%20lines%20on%20Quay%20%7B%0A%20%20%20%20lines%20%7B%0A%20%20%20%20%20%20%20%20id%0A%20%20%20%20%20%20%20%20publicCode%0A%20%20%20%20%20%20%20%20name%0A%20%20%20%20%20%20%20%20transportMode%0A%20%20%20%20%20%20%20%20transportSubmode%0A%20%20%20%20%7D%0A%7D&operationName=quayEdit&variables=%7B%22placeId%22%3A%22NSR%3AQuay%3A107371%22%7D)**
-
----
-
 ## Fragmentoversikt
 
 | Fragment | Type | Avhenger av | Brukes i |
 |----------|------|-------------|----------|
-| `situation` | `PtSituationElement` | — | `getQuay`, `StopPlace` |
-| `lines` | `Quay` | — | `quaysSearch`, `getQuay`, `stopPlaceQuays`, `quayEdit` |
+| `lines` | `Quay` | — | `stopPlaceQuays` |
 | `quay` | `Quay` | `lines` | `stopPlaceQuays` |
-| `departure` | `EstimatedCall` | `situation` | `getQuay`, `StopPlace` |
 
 ## Fragmentfiler
 
-- [`tavla/src/graphql/fragments/situation.graphql`](../tavla/src/graphql/fragments/situation.graphql)
 - [`tavla/src/graphql/fragments/lines.graphql`](../tavla/src/graphql/fragments/lines.graphql)
 - [`tavla/src/graphql/fragments/quay.graphql`](../tavla/src/graphql/fragments/quay.graphql)
-- [`tavla/src/graphql/fragments/departure.graphql`](../tavla/src/graphql/fragments/departure.graphql)

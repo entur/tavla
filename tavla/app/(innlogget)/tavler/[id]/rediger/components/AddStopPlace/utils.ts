@@ -1,11 +1,7 @@
-import type { NormalizedDropdownItemType } from '@entur/dropdown'
 import * as Sentry from '@sentry/nextjs'
-import type { GeoCoordinate } from 'app/(innlogget)/utils/fetch'
-import type { GeoProperties } from 'app/(innlogget)/utils/geocoder'
 import { nanoid } from 'nanoid'
 import {
     DriveDistanceQuery,
-    QuayCoordinatesQuery,
     StopPlaceCoordinatesQuery,
     WalkDistanceQuery,
 } from 'src/graphql'
@@ -13,6 +9,7 @@ import { fetchQuery } from 'src/graphql/utils'
 import type {
     BoardTileDB,
     Coordinate,
+    LocationDB,
     TileColumnDB,
 } from 'types/db-types/boards'
 import { logToGcp } from 'utils/logging'
@@ -31,12 +28,6 @@ const DEFAULT_ARRIVAL_COLUMNS: TileColumnDB[] = [
     'time',
 ]
 
-export type TypeOfPlace =
-    | 'stop_place'
-    | 'address'
-    | 'other'
-    | 'current_position'
-
 export function closestStopPlacesToTiles(
     closestStopPlaces: z.infer<typeof closestStopPlacesSchema>,
     isArrivals = false,
@@ -53,7 +44,7 @@ export function closestStopPlacesToTiles(
     }))
 }
 
-export async function getWalkingDistance(
+async function getWalkingDistance(
     from?: Coordinate,
     to?: Coordinate,
 ): Promise<number | undefined> {
@@ -91,7 +82,7 @@ export async function getWalkingDistance(
     }
 }
 
-export async function getDrivingDistance(
+async function getDrivingDistance(
     from?: Coordinate,
     to?: Coordinate,
 ): Promise<number | undefined> {
@@ -129,7 +120,7 @@ export async function getDrivingDistance(
     }
 }
 
-export async function getStopPlaceCoordinates(
+async function getStopPlaceCoordinates(
     stopPlaceId?: string,
 ): Promise<Coordinate> {
     try {
@@ -155,62 +146,45 @@ export async function getStopPlaceCoordinates(
     }
 }
 
-export async function getQuayCoordinates(quayId?: string): Promise<Coordinate> {
-    try {
-        const response = await fetchQuery(QuayCoordinatesQuery, {
-            id: quayId ?? '',
-        })
-        return {
-            lat: response.quay?.latitude ?? 0,
-            lng: response.quay?.longitude ?? 0,
-        }
-    } catch (error) {
-        logToGcp('error', 'failed to get quay coordinates', {
-            type: 'graphql',
-            errorName: error instanceof Error ? error.name : undefined,
-            errorMessage:
-                error instanceof Error ? error.message : String(error),
-            context: { quayId: quayId ?? 'unknown' },
-        })
-        Sentry.captureMessage('getQuayCoordinates failed for quayId' + quayId)
-        throw error
+export async function getTileWithWalkingDistance(
+    tile: BoardTileDB,
+    location: LocationDB | undefined,
+): Promise<BoardTileDB> {
+    if (!location) {
+        delete tile.walkingDistance
+        delete tile.drivingDistance
+        return tile
     }
-}
+    logToGcp('info', 'action invoked: getWalkingDistanceTile', {
+        type: 'server-action',
+        action: 'getWalkingDistanceTile',
+    })
+    const fromCoordinates = await getStopPlaceCoordinates(tile.stopPlaceId)
+    const toCoordinates = location.coordinate
 
-export function sortCountiesAlphabetically(
-    counties: NormalizedDropdownItemType[],
-): NormalizedDropdownItemType[] {
-    return counties.sort((a, b) => a.label.localeCompare(b.label, 'nb'))
-}
+    const [walkingResult, drivingResult] = await Promise.allSettled([
+        getWalkingDistance(fromCoordinates, toCoordinates),
+        getDrivingDistance(fromCoordinates, toCoordinates),
+    ])
 
-export function haversineDistance(a: GeoCoordinate, b: GeoCoordinate): number {
-    const R = 6371000 // Earth radius in meters
-    const toRad = (deg: number) => (deg * Math.PI) / 180
-    const dLat = toRad(b.lat - a.lat)
-    const dLon = toRad(b.lon - a.lon)
-    const sinLat = Math.sin(dLat / 2)
-    const sinLon = Math.sin(dLon / 2)
-    const h =
-        sinLat * sinLat +
-        Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * sinLon * sinLon
-    return 2 * R * Math.asin(Math.sqrt(h))
-}
+    const walkingDistance =
+        walkingResult.status === 'fulfilled' ? walkingResult.value : undefined
+    const drivingDistance =
+        drivingResult.status === 'fulfilled' ? drivingResult.value : undefined
 
-export function formatDistance(meters: number): string {
-    if (meters < 1000) return `${Math.round(meters)} m`
-    return `${(meters / 1000).toFixed(1)} km`
-}
+    const newTile = { ...tile }
 
-export function getTypeOfPlace(properties: GeoProperties): TypeOfPlace {
-    switch (properties.layer) {
-        case 'stopPlace':
-            return 'stop_place'
-        case 'address':
-        case 'street':
-            return 'address'
-        case 'poi':
-            return 'other'
-        default:
-            return 'other'
+    if (walkingDistance !== undefined) {
+        newTile.walkingDistance = { distance: walkingDistance }
+    } else {
+        delete newTile.walkingDistance
     }
+
+    if (drivingDistance !== undefined) {
+        newTile.drivingDistance = { distance: drivingDistance }
+    } else {
+        delete newTile.drivingDistance
+    }
+
+    return newTile
 }
