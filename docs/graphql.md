@@ -183,8 +183,9 @@ const data = await fetchQuery(StopPlaceQuery, { id: 'NSR:StopPlace:59872' })
 - Velger endepunkt (`journey-planner` som standard) fra `GRAPHQL_ENDPOINTS` i
   `src/assets/env` og setter `ET-Client-Name`-headeren.
 - Legger automatisk på en `startTime`-variabel (med valgfri `offset` i minutter).
-- Har timeout (15 s), og logger feil til GCP og Sentry.
-- Kaster ved GraphQL-feil og varsler ved tomt `data`-svar.
+- Har timeout (15 s).
+- Kaster ved timeout, nettverksfeil, ugyldig svar, GraphQL-feil og manglende `data`,
+  og logger feilen én gang til GCP og Sentry. Vellykkede kall logges ikke.
 
 ---
 
