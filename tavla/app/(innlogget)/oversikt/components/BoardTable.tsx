@@ -91,9 +91,7 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
             order: 'descending',
         })
 
-    const sortedFolders = sortedData
-        ?.filter((data) => data.type === 'folder')
-        .sort((a, b) => a.name.localeCompare(b.name, 'no'))
+    const sortedFolders = sortedData?.filter((data) => data.type === 'folder')
     const sortedBoards = sortedData?.filter((data) => data.type === 'board')
 
     const sortedTableItems: TableItem[] = [...sortedFolders, ...sortedBoards]
