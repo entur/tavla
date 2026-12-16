@@ -11,7 +11,7 @@ import { logout } from './actions'
 import { Create } from './Create'
 import { Email } from './Email'
 import { Reset } from './Reset'
-import type { TLoginPage } from './types'
+import type { LoginPage } from './types'
 
 function Login({ loggedIn }: { loggedIn: boolean }) {
     const router = useRouter()
@@ -57,21 +57,21 @@ function Login({ loggedIn }: { loggedIn: boolean }) {
                 size="small"
                 closeLabel="Avbryt"
                 className="w-11/12 lg:w-full"
-                aria-label={pageLabel(pageParam as TLoginPage)}
+                aria-label={pageLabel(pageParam as LoginPage)}
                 onDismiss={() => {
                     router.push(pathname ?? '/')
                     capture('user_modal_closed', {
-                        context: pageParam as TLoginPage,
+                        context: pageParam as LoginPage,
                     })
                 }}
             >
-                <Page page={pageParam as TLoginPage} />
+                <Page page={pageParam as LoginPage} />
             </Modal>
         </>
     )
 }
 
-function Page({ page }: { page: TLoginPage }) {
+function Page({ page }: { page: LoginPage }) {
     switch (page) {
         case 'email':
             return <Email />
@@ -86,7 +86,7 @@ function Page({ page }: { page: TLoginPage }) {
     }
 }
 
-function pageLabel(page: TLoginPage) {
+function pageLabel(page: LoginPage) {
     switch (page) {
         case 'create':
             return 'Opprett ny bruker'

@@ -1,8 +1,8 @@
 import * as Sentry from '@sentry/nextjs'
 import {
     CLIENT_NAME,
+    type EndpointNames,
     GRAPHQL_ENDPOINTS,
-    type TEndpointNames,
 } from 'src/assets/env'
 import { logToGcp } from 'src/utils/logging'
 import { addMinutesToDate, formatDateToISO } from 'src/utils/time'
@@ -68,7 +68,7 @@ export async function fetcher<Data, Variables>([
 ]: [
     TypedDocumentString<Data, Variables>,
     Variables,
-    TEndpointNames,
+    EndpointNames,
     number,
     number?,
 ]) {
@@ -140,8 +140,8 @@ export async function fetcher<Data, Variables>([
     return res.data as Data
 }
 
-type TFetchQueryOptions = {
-    endpoint: TEndpointNames
+type FetchQueryOptions = {
+    endpoint: EndpointNames
     offset?: number
     timeout?: number
 }
@@ -149,9 +149,9 @@ type TFetchQueryOptions = {
 export async function fetchQuery<Data, Variables>(
     query: TypedDocumentString<Data, Variables>,
     variables: Variables,
-    options?: Partial<TFetchQueryOptions>,
+    options?: Partial<FetchQueryOptions>,
 ) {
-    const mergedOptions: TFetchQueryOptions = {
+    const mergedOptions: FetchQueryOptions = {
         endpoint: 'journey-planner',
         ...options,
     }

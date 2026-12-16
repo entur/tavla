@@ -3,14 +3,14 @@
 import * as Sentry from '@sentry/nextjs'
 import { isEmptyOrSpaces } from 'app/(innlogget)/tavler/[id]/utils'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { handleError } from 'app/(innlogget)/utils/handleError'
 import { validEmail } from 'src/utils/email'
 import { logToGcp } from 'src/utils/logging'
 
-async function postForm(_prevState: TFormFeedback | undefined, data: FormData) {
+async function postForm(_prevState: FormFeedback | undefined, data: FormData) {
     logToGcp('info', 'action invoked: postForm', {
         type: 'server-action',
         action: 'postForm',

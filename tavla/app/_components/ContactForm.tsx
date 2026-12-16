@@ -4,9 +4,9 @@ import { Checkbox, TextArea } from '@entur/form'
 import { Label, Paragraph, SubParagraph } from '@entur/typography'
 import { isEmptyOrSpaces } from 'app/(innlogget)/tavler/[id]/utils'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { useState } from 'react'
@@ -20,7 +20,7 @@ function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
     const { capture } = usePosthogTracking()
 
     const { addToast } = useToast()
-    const [formState, setFormError] = useState<TFormFeedback | undefined>(
+    const [formState, setFormError] = useState<FormFeedback | undefined>(
         undefined,
     )
     const [disabledEmail, setDisabledEmail] = useState(false)

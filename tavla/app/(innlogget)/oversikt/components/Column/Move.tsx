@@ -12,8 +12,8 @@ import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import { useFolderDropdown } from 'app/(innlogget)/hooks/useFolders'
 import { moveBoardAction } from 'app/(innlogget)/oversikt/utils/actions'
 import {
+    type FormFeedback,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { useState } from 'react'
 import type { BoardDB } from 'src/types/db-types/boards'
@@ -21,7 +21,7 @@ import type { BoardDB } from 'src/types/db-types/boards'
 function Move({ board }: { board: BoardDB }) {
     const { addToast } = useToast()
     const [isOpen, setIsOpen] = useState(false)
-    const [error, setError] = useState<TFormFeedback | undefined>(undefined)
+    const [error, setError] = useState<FormFeedback | undefined>(undefined)
 
     const submit = async (data: FormData) => {
         const resultingError = await moveBoardAction(data)

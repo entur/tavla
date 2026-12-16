@@ -2,8 +2,8 @@
 
 import * as Sentry from '@sentry/nextjs'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { handleError } from 'app/(innlogget)/utils/handleError'
 import { getUserFromSessionCookie } from 'app/(innlogget)/utils/server'
@@ -12,7 +12,7 @@ import { createFolder } from 'src/firestore'
 import { logToGcp } from 'src/utils/logging'
 
 export async function createFolderAction(
-    _prevState: TFormFeedback | undefined,
+    _prevState: FormFeedback | undefined,
     data: FormData,
 ) {
     const name = data.get('name')?.toString() ?? ''

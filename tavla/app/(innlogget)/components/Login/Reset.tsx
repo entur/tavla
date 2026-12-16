@@ -4,9 +4,9 @@ import { TextField } from '@entur/form'
 import { Heading3, Paragraph } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import {
+    type FormFeedback,
     getFormFeedbackForError,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import musk from 'assets/illustrations/Musk.png'
 import { FirebaseError } from 'firebase/app'
@@ -17,7 +17,7 @@ import { getClientApp } from 'src/utils/firebase'
 
 function Reset() {
     const submit = async (
-        _previousState: TFormFeedback | undefined,
+        _previousState: FormFeedback | undefined,
         data: FormData,
     ) => {
         const email = data.get('email') as string

@@ -1,11 +1,11 @@
 import { LRUCache } from 'lru-cache'
 
-type TOptions = {
+type Options = {
     maxUniqueTokens?: number
     interval?: number
 }
 
-export default function rateLimit(options: TOptions) {
+export default function rateLimit(options: Options) {
     const cache = new LRUCache({
         max: options.maxUniqueTokens || 500,
         ttl: options.interval || 60 * 1000,

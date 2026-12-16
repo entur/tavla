@@ -9,11 +9,11 @@ import type { BoardDB } from 'src/types/db-types/boards'
 import { getBoardLinkServer } from 'utils/boardLink'
 import { PublishedBoardInfo } from './components/PublishedBoardInfo'
 
-export type TProps = {
+export type Props = {
     params: Promise<{ id: BoardDB['id'] }>
 }
 
-export async function generateMetadata(props: TProps): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
     const { id } = await props.params
     const board = await getBoard(id)
     if (!board) {
@@ -26,7 +26,7 @@ export async function generateMetadata(props: TProps): Promise<Metadata> {
     }
 }
 
-export default async function LagTavleEditorPage(props: TProps) {
+export default async function LagTavleEditorPage(props: Props) {
     const { id: bid } = await props.params
 
     const [board, access] = await Promise.all([

@@ -2,8 +2,8 @@ import type { NormalizedDropdownItemType } from '@entur/dropdown'
 import { HomeIcon, MapPinIcon } from '@entur/icons'
 import TransportIcon from 'app/_components/TransportIcon/TransportIcon'
 import type {
-    TGeoProperties,
-    TStopPlaceType,
+    GeoProperties,
+    StopPlaceType,
 } from 'app/(innlogget)/utils/geocoder'
 import { uniq } from 'lodash'
 import { createElement } from 'react'
@@ -49,7 +49,7 @@ export function themeToDropdownItem(
 }
 
 export function stopPlaceTypeToTransportMode(
-    stopPlaceType: TStopPlaceType,
+    stopPlaceType: StopPlaceType,
 ): TTransportMode {
     switch (stopPlaceType) {
         case 'onstreetBus':
@@ -93,7 +93,7 @@ const getTravelTagsFromTransportMode = (transportModes: TTransportMode[]) => {
     })
 }
 
-export function getIcons(properties: TGeoProperties) {
+export function getIcons(properties: GeoProperties) {
     switch (properties.layer) {
         case 'address':
         case 'street':

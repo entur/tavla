@@ -11,8 +11,8 @@ import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import { deleteBoardAction } from 'app/(innlogget)/oversikt/utils/actions'
 import {
+    type FormFeedback,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
@@ -34,7 +34,7 @@ function DeleteBoard({
     const { capture } = usePosthogTracking()
 
     async function handleDelete(
-        prevState: TFormFeedback | undefined,
+        prevState: FormFeedback | undefined,
         data: FormData,
     ) {
         const error = await deleteBoardAction(prevState, data)

@@ -20,7 +20,7 @@ import type { TStopPlacesHaveDeparturesQuery } from 'types/operations'
 import { getRelevantSubmode } from 'utils/transport'
 import { hasField, isNotNullOrUndefined } from 'utils/typeguards'
 import { getIcons, travelTagsFromModes } from '../tavler/[id]/utils'
-import { isStopPlace, type TGeoProperties } from './geocoder'
+import { type GeoProperties, isStopPlace } from './geocoder'
 
 export type GeoCoordinate = {
     lat: number
@@ -30,15 +30,15 @@ export type GeoCoordinate = {
 // Geocoder v3 returns a GeoJSON FeatureCollection. `properties` is normalised
 // back to the flat shape the rest of the app consumes via the helpers in
 // `./geocoder`.
-type TGeoFeature = {
-    properties: TGeoProperties
+type GeoFeature = {
+    properties: GeoProperties
     geometry: {
         coordinates: [number, number]
     }
 }
 
-type TGeoResponse = {
-    features?: TGeoFeature[]
+type GeoResponse = {
+    features?: GeoFeature[]
 }
 
 function toGeoCoordinate(coordinates: [number, number]): GeoCoordinate {
@@ -54,7 +54,7 @@ export type Place = {
     name?: string
 }
 
-type TCounty = {
+type County = {
     fylkesnavn: string
     fylkesnummer: string
 }
@@ -62,8 +62,8 @@ type TCounty = {
 export async function fetchCounties(): Promise<NormalizedDropdownItemType[]> {
     return fetch(COUNTY_ENDPOINT)
         .then((res) => res.json())
-        .then((counties: TCounty[]) => {
-            return counties.map((county: TCounty) => ({
+        .then((counties: County[]) => {
+            return counties.map((county: County) => ({
                 value: county.fylkesnummer,
                 label: county.fylkesnavn,
             }))
@@ -141,7 +141,7 @@ export async function fetchPlaces(
             countyIds.map((id) => `KVE:TopographicPlace:${id}`).join(','),
         )
 
-    const data: TGeoResponse = await fetch(
+    const data: GeoResponse = await fetch(
         `${GEOCODER_ENDPOINT}/autocomplete?${searchParams}`,
         {
             headers: {
@@ -199,7 +199,7 @@ export async function fetchClosestStopPlaces(
 ): Promise<NormalizedDropdownItemType<Place>[]> {
     const requestSize = numberOfStopPlaces * 2
 
-    const data: TGeoResponse = await fetch(
+    const data: GeoResponse = await fetch(
         `${GEOCODER_ENDPOINT}/reverse?lat=${coordinates.lat}&lon=${coordinates.lon}&radius=${areaRadiusInKm}&layers=stopPlace&limit=${requestSize}`,
         {
             headers: {
@@ -257,7 +257,7 @@ export async function fetchPoints(
         },
     })
         .then((res) => res.json())
-        .then((data: TGeoResponse) => {
+        .then((data: GeoResponse) => {
             return (data.features ?? []).map(({ properties, geometry }) => {
                 const label = properties.names?.display ?? ''
                 return {

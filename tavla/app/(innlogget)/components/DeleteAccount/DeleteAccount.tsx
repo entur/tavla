@@ -13,8 +13,8 @@ import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import { useSearchParamsModal } from 'app/(innlogget)/hooks/useSearchParamsModal'
 import {
+    type FormFeedback,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import sheep from 'assets/illustrations/Sheep.png'
@@ -30,7 +30,7 @@ function DeleteAccount() {
     const posthog = usePostHog()
 
     const submit = async (
-        _prevState: TFormFeedback | undefined,
+        _prevState: FormFeedback | undefined,
         data: FormData,
     ) => {
         const formFeedback = await deleteAccount(data)

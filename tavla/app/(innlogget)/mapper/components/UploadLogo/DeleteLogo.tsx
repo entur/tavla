@@ -4,8 +4,8 @@ import { Button } from '@entur/button'
 import { DeleteIcon } from '@entur/icons'
 import { FormError } from 'app/_components/Form/FormError'
 import {
+    type FormFeedback,
     getFormFeedbackForField,
-    type TFormFeedback,
 } from 'app/(innlogget)/utils/forms'
 import { startTransition, useActionState } from 'react'
 import type { FolderDB } from 'src/types/db-types/folders'
@@ -20,7 +20,7 @@ function DeleteLogo({
 }) {
     const { addToast } = useToast()
 
-    async function handleDelete(_prevState: TFormFeedback | undefined) {
+    async function handleDelete(_prevState: FormFeedback | undefined) {
         const error = await remove(folderid, logo)
 
         if (!error) addToast('Logo slettet')
