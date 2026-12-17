@@ -1,5 +1,4 @@
 import type { NormalizedDropdownItemType } from '@entur/dropdown'
-import { sortCountiesAlphabetically } from 'app/_components/TileSelector/utils'
 import { fetchCounties } from 'app/(innlogget)/utils/fetch'
 import { useEffect, useState } from 'react'
 
@@ -27,3 +26,9 @@ function useCountyFilter() {
 }
 
 export { useCountyFilter }
+
+function sortCountiesAlphabetically(
+    counties: NormalizedDropdownItemType[],
+): NormalizedDropdownItemType[] {
+    return counties.sort((a, b) => a.label.localeCompare(b.label, 'nb'))
+}
