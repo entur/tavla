@@ -5,6 +5,7 @@ import {
     GRAPHQL_ENDPOINTS,
 } from 'src/assets/env'
 import { logToGcp } from 'src/utils/logging'
+import { addMinutesToDate, formatDateToISO } from 'src/utils/time'
 import type { TypedDocumentString } from './index'
 
 export enum FetchErrorTypes {
@@ -42,8 +43,18 @@ export async function fetcher<Data, Variables>([
     query,
     variables,
     endpointName,
+    offset,
     timeout,
-]: [TypedDocumentString<Data, Variables>, Variables, EndpointNames, number?]) {
+]: [
+    TypedDocumentString<Data, Variables>,
+    Variables,
+    EndpointNames,
+    number,
+    number?,
+]) {
+    const startTime = formatDateToISO(addMinutesToDate(new Date(), offset))
+    const mergedVariables = { ...variables, startTime }
+
     let status: number | undefined
     let body: GraphQLResponse<Data> | null | undefined
 
@@ -55,7 +66,7 @@ export async function fetcher<Data, Variables>([
                     'Content-Type': 'application/json',
                     'ET-Client-Name': CLIENT_NAME,
                 },
-                body: JSON.stringify({ query, variables }),
+                body: JSON.stringify({ query, variables: mergedVariables }),
                 method: 'POST',
             },
             timeout,
@@ -94,7 +105,7 @@ export async function fetcher<Data, Variables>([
             extra: {
                 status,
                 query,
-                variables,
+                variables: mergedVariables,
                 errors: body?.errors,
                 response: body?.errors ? undefined : body,
             },
@@ -105,6 +116,7 @@ export async function fetcher<Data, Variables>([
 
 type FetchQueryOptions = {
     endpoint: EndpointNames
+    offset?: number
     timeout?: number
 }
 
@@ -121,6 +133,7 @@ export async function fetchQuery<Data, Variables>(
         query,
         variables,
         mergedOptions.endpoint,
+        mergedOptions.offset ?? 0,
         mergedOptions.timeout,
     ])
 }
