@@ -178,7 +178,7 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
                                         timestamp={data.lastActiveTimestamp}
                                     />
                                 ) : (
-                                    '-'
+                                    ''
                                 )}
                             </DataCell>
                             <DataCell>

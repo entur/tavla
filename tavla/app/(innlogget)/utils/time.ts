@@ -82,8 +82,7 @@ export function formatWalkTime(duration?: number) {
  * @returns Whether the board is active now, and the text to show
  */
 export function lastActiveToStatus(lastActiveMillis?: number) {
-    if (!lastActiveMillis)
-        return { isActive: false, label: 'Ingen aktivitet registrert' }
+    if (!lastActiveMillis) return { isActive: false, label: '-' }
 
     const timeAgo = Date.now() - lastActiveMillis
 
@@ -100,7 +99,7 @@ export function lastActiveToStatus(lastActiveMillis?: number) {
         }
     return {
         isActive: false,
-        label: `${dateFormat(lastActiveMillis)} kl. ${timeFormat(lastActiveMillis)}`,
+        label: `${dateFormat(lastActiveMillis)}, kl. ${timeFormat(lastActiveMillis)}`,
     }
 }
 
