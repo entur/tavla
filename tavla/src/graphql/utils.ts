@@ -1,9 +1,13 @@
 import * as Sentry from '@sentry/nextjs'
-import { CLIENT_NAME, JOURNEY_PLANNER_ENDPOINT } from 'src/assets/env'
+import {
+    CLIENT_NAME,
+    type EndpointNames,
+    GRAPHQL_ENDPOINTS,
+} from 'src/assets/env'
 import { logToGcp } from 'src/utils/logging'
 import type { TypedDocumentString } from './index'
 
-enum FetchErrorTypes {
+export enum FetchErrorTypes {
     TIMEOUT = 'Request timed out',
 }
 
@@ -34,21 +38,18 @@ async function fetchWithTimeout(
     }
 }
 
-type FetchQueryOptions = {
-    timeout?: number
-}
-
-export async function fetchQuery<Data, Variables>(
-    query: TypedDocumentString<Data, Variables>,
-    variables: Variables,
-    options?: FetchQueryOptions,
-) {
+export async function fetcher<Data, Variables>([
+    query,
+    variables,
+    endpointName,
+    timeout,
+]: [TypedDocumentString<Data, Variables>, Variables, EndpointNames, number?]) {
     let status: number | undefined
     let body: GraphQLResponse<Data> | null | undefined
 
     try {
         const response = await fetchWithTimeout(
-            JOURNEY_PLANNER_ENDPOINT,
+            GRAPHQL_ENDPOINTS[endpointName],
             {
                 headers: {
                     'Content-Type': 'application/json',
@@ -57,7 +58,7 @@ export async function fetchQuery<Data, Variables>(
                 body: JSON.stringify({ query, variables }),
                 method: 'POST',
             },
-            options?.timeout,
+            timeout,
         )
         status = response.status
         body = (await response.json()) as GraphQLResponse<Data> | null
@@ -80,7 +81,7 @@ export async function fetchQuery<Data, Variables>(
 
         logToGcp(level, 'graphql request failed', {
             type: 'graphql',
-            endpoint: 'journey-planner',
+            endpoint: endpointName,
             status,
             errorName: error instanceof Error ? error.name : undefined,
             errorMessage:
@@ -89,7 +90,7 @@ export async function fetchQuery<Data, Variables>(
         })
         Sentry.captureException(error, {
             level,
-            tags: { endpoint: 'journey-planner', operation },
+            tags: { endpoint: endpointName, operation },
             extra: {
                 status,
                 query,
@@ -100,6 +101,28 @@ export async function fetchQuery<Data, Variables>(
         })
         throw error
     }
+}
+
+type FetchQueryOptions = {
+    endpoint: EndpointNames
+    timeout?: number
+}
+
+export async function fetchQuery<Data, Variables>(
+    query: TypedDocumentString<Data, Variables>,
+    variables: Variables,
+    options?: Partial<FetchQueryOptions>,
+) {
+    const mergedOptions: FetchQueryOptions = {
+        endpoint: 'journey-planner',
+        ...options,
+    }
+    return fetcher([
+        query,
+        variables,
+        mergedOptions.endpoint,
+        mergedOptions.timeout,
+    ])
 }
 
 /**

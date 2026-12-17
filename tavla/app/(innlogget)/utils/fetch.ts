@@ -4,7 +4,7 @@ import {
     CLIENT_NAME,
     COUNTY_ENDPOINT,
     GEOCODER_ENDPOINT,
-    JOURNEY_PLANNER_ENDPOINT,
+    GRAPHQL_ENDPOINTS,
 } from 'src/assets/env'
 import { StopPlacesHaveDeparturesQuery } from 'src/graphql'
 import type { LocationDB } from 'src/types/db-types/boards'
@@ -82,7 +82,7 @@ async function fetchStopPlaceIdsWithDepartures(
 ): Promise<Map<string, StopPlaceTransportModes>> {
     if (ids.length === 0) return new Map()
 
-    const response = await fetch(JOURNEY_PLANNER_ENDPOINT, {
+    const response = await fetch(GRAPHQL_ENDPOINTS['journey-planner'], {
         headers: {
             'Content-Type': 'application/json',
             'ET-Client-Name': CLIENT_NAME,

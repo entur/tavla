@@ -86,7 +86,7 @@ logToGcp('warning', 'upload rejected: invalid token', {
 
 #### GraphQL-kall – `type: 'graphql'`
 
-`fetchQuery` i `src/graphql/utils.ts` logger **kun feil**, én gang per feilet kall, til GCP og Sentry. Vellykkede kall logges ikke. Kallstedene kan i tillegg logge med sin egen kontekst.
+`fetcher` i `src/graphql/utils.ts` logger **kun feil**, én gang per feilet kall, til GCP og Sentry. Vellykkede kall logges ikke. Kallstedene kan i tillegg logge med sin egen kontekst.
 
 ```typescript
 logToGcp('error', 'graphql request failed', {
