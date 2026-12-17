@@ -1,8 +1,4 @@
 import type { NormalizedDropdownItemType } from '@entur/dropdown'
-import {
-    getTypeOfPlace,
-    type TypeOfPlace,
-} from 'app/_components/TileSelector/utils'
 import { uniq, uniqBy } from 'lodash'
 import {
     CLIENT_NAME,
@@ -44,6 +40,12 @@ type GeoResponse = {
 function toGeoCoordinate(coordinates: [number, number]): GeoCoordinate {
     return { lon: coordinates[0], lat: coordinates[1] }
 }
+
+export type TypeOfPlace =
+    | 'stop_place'
+    | 'address'
+    | 'other'
+    | 'current_position'
 
 export type Place = {
     id: string
@@ -274,4 +276,18 @@ export async function fetchPoints(
             })
         })
         .then((items) => uniqBy(items, (item) => item.label))
+}
+
+function getTypeOfPlace(properties: GeoProperties): TypeOfPlace {
+    switch (properties.layer) {
+        case 'stopPlace':
+            return 'stop_place'
+        case 'address':
+        case 'street':
+            return 'address'
+        case 'poi':
+            return 'other'
+        default:
+            return 'other'
+    }
 }

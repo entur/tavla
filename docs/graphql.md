@@ -23,7 +23,7 @@ Tavla henter avganger, ankomster, stoppesteder og linjer fra **Entur Journey
 Planner v3** (`https://api.entur.io/journey-planner/v3/graphql`). Vi skriver
 spørringene i `.graphql`-filer, og lar `graphql-codegen` generere TypeScript-typer
 og ferdige spørrings-objekter ut fra dem. Resultatet er at et nettverkskall som
-`fetchQuery(StopPlaceQuery, { id })` er **fullt typesikkert** — både variablene du
+`fetchQuery(StopPlaceCoordinatesQuery, { id })` er **fullt typesikkert** — både variablene du
 sender inn og dataene du får tilbake.
 
 Vi skriver aldri typene for hånd. Alt under `src/types/graphql-schema.ts`,
@@ -87,7 +87,7 @@ Det kaller `graphql-codegen` med oppsettet i `codegen.ts`. De viktigste valgene:
 
 - **`schema`**: `./graphql-tools/schema.json` — skjemaet typene baseres på.
 - **`documents`**: `src/**/*.graphql` — spørringene og fragmentene våre.
-- **`typesPrefix: 'T'`** — alle genererte typer får `T`-prefiks (`TStopPlaceQuery`).
+- **`typesPrefix: 'T'`** — alle genererte typer får `T`-prefiks (`TStopPlaceCoordinatesQuery`).
 - **`enumsAsTypes: true`** — enums blir union-typer (`'bus' | 'rail' | …`) i stedet
   for TypeScript-`enum`.
 - **`documentMode: 'string'`** — spørringene genereres som strenger pakket i en
@@ -107,10 +107,10 @@ Codegen skriver **tre** filer, bevisst delt slik at typene flyter i én retning:
    (`TQuay`, `TStopPlace`, `TLine` …), enums (`TTransportMode` …), input-typer og
    scalars. Genereres av `typescript`-pluginen.
 2. **`src/types/operations.ts`** — resultat- og variabeltyper for hver spørring og
-   hvert fragment (`TStopPlaceQuery`, `TLinesFragment`, `TStopPlaceQueryVariables`
+   hvert fragment (`TStopPlaceCoordinatesQuery`, `TLinesFragment`, `TStopPlaceCoordinatesQueryVariables`
    …). Genereres av `typescript-operations` og importerer grunntypene fra
    `graphql-schema`.
-3. **`src/graphql/index.ts`** — de typede spørrings-objektene (`StopPlaceQuery`,
+3. **`src/graphql/index.ts`** — de typede spørrings-objektene (`StopPlaceCoordinatesQuery`,
    `DepartureFragment` …) som du faktisk sender til API-en. Genereres av
    `typed-document-node` og refererer operasjonstypene fra `operations`.
 
@@ -126,8 +126,8 @@ Codegen skriver **tre** filer, bevisst delt slik at typene flyter i én retning:
 | Du trenger … | Importer fra |
 | ------------ | ------------ |
 | En grunntype (`TQuay`, `TTransportMode`, en input-type) | `types/graphql-schema` |
-| En operasjons-/fragmenttype (`TStopPlaceQuery`, `TLinesFragment`) | `types/operations` |
-| Et spørrings-objekt å kjøre (`StopPlaceQuery`) | `src/graphql` |
+| En operasjons-/fragmenttype (`TStopPlaceCoordinatesQuery`, `TLinesFragment`) | `types/operations` |
+| Et spørrings-objekt å kjøre (`StopPlaceCoordinatesQuery`) | `src/graphql` |
 
 ---
 
@@ -171,11 +171,11 @@ Bruk `fetchQuery` fra `src/graphql/utils`. Den er generisk over
 kreves og hva som returneres:
 
 ```ts
-import { StopPlaceQuery } from 'src/graphql'
+import { StopPlaceCoordinatesQuery } from 'src/graphql'
 import { fetchQuery } from 'src/graphql/utils'
 
-// data er typet som TStopPlaceQuery, og { id } sjekkes mot TStopPlaceQueryVariables
-const data = await fetchQuery(StopPlaceQuery, { id: 'NSR:StopPlace:59872' })
+// data er typet som TStopPlaceCoordinatesQuery, og { id } sjekkes mot TStopPlaceCoordinatesQueryVariables
+const data = await fetchQuery(StopPlaceCoordinatesQuery, { id: 'NSR:StopPlace:59872' })
 ```
 
 `fetchQuery` (og den underliggende `fetcher`) gjør jobben for deg:

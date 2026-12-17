@@ -1,5 +1,5 @@
-import type { TypeOfPlace } from 'app/_components/TileSelector/utils'
 import type { LoginPage } from 'app/(innlogget)/components/Login/types'
+import type { TypeOfPlace } from 'app/(innlogget)/utils/fetch'
 
 export const LOCATIONS = {
     LandingPage: 'landing_page',

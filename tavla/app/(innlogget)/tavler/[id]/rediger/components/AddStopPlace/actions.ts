@@ -15,12 +15,7 @@ import type {
 import { logToGcp } from 'src/utils/logging'
 import { omitUndefinedValues } from 'src/utils/typeguards'
 import { resolveLayout } from '../EditBoardLayout/utils'
-import {
-    closestStopPlacesToTiles,
-    getDrivingDistance,
-    getStopPlaceCoordinates,
-    getWalkingDistance,
-} from './utils'
+import { closestStopPlacesToTiles, getTileWithWalkingDistance } from './utils'
 import { parseClosestStopPlaces } from './validation'
 
 export type AddStopPlaceFormState =
@@ -77,65 +72,6 @@ async function addTiles(bid: BoardDB['id'], tiles: BoardTileDB[]) {
         Sentry.captureMessage(
             'Failed to save tile to board in firestore. BoardID: ' + bid,
         )
-        throw error
-    }
-}
-
-export async function getTileWithWalkingDistance(
-    tile: BoardTileDB,
-    location: LocationDB | undefined,
-): Promise<BoardTileDB> {
-    if (!location) {
-        delete tile.walkingDistance
-        delete tile.drivingDistance
-        return tile
-    }
-    logToGcp('info', 'action invoked: getWalkingDistanceTile', {
-        type: 'server-action',
-        action: 'getWalkingDistanceTile',
-    })
-    const fromCoordinates = await getStopPlaceCoordinates(tile.stopPlaceId)
-    const toCoordinates = location.coordinate
-
-    try {
-        const [walkingResult, drivingResult] = await Promise.allSettled([
-            getWalkingDistance(fromCoordinates, toCoordinates),
-            getDrivingDistance(fromCoordinates, toCoordinates),
-        ])
-
-        const walkingDistance =
-            walkingResult.status === 'fulfilled'
-                ? walkingResult.value
-                : undefined
-        const drivingDistance =
-            drivingResult.status === 'fulfilled'
-                ? drivingResult.value
-                : undefined
-
-        const newTile = { ...tile }
-
-        if (walkingDistance !== undefined) {
-            newTile.walkingDistance = { distance: walkingDistance }
-        } else {
-            delete newTile.walkingDistance
-        }
-
-        if (drivingDistance !== undefined) {
-            newTile.drivingDistance = { distance: drivingDistance }
-        } else {
-            delete newTile.drivingDistance
-        }
-
-        return newTile
-    } catch (error) {
-        logToGcp('error', 'action failed: getWalkingDistanceTile', {
-            type: 'server-action',
-            action: 'getWalkingDistanceTile',
-            errorName: error instanceof Error ? error.name : undefined,
-            errorMessage:
-                error instanceof Error ? error.message : String(error),
-        })
-        Sentry.captureMessage('Failed to add walking distance to tile')
         throw error
     }
 }
