@@ -1,3 +1,4 @@
+import 'server-only'
 import type { BoardDB } from 'types/db-types/boards'
 import { getBackendUrl } from 'utils/backendUrl'
 import { logToGcp } from 'utils/logging'
