@@ -10,27 +10,23 @@ const MINUTE_S = 60 * SECOND_S
 const HOUR_S = 60 * MINUTE_S
 const DAY_S = 24 * HOUR_S
 
-const shortFormat = Intl.DateTimeFormat('no-NB', {
+const timeFormat = Intl.DateTimeFormat('no-NB', {
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit',
+    timeZone: 'Europe/Oslo',
 }).format
 
-const fullFormat = Intl.DateTimeFormat('no-NB', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
+const dateFormat = Intl.DateTimeFormat('no-NB', {
+    day: 'numeric',
+    month: 'short',
+    year: '2-digit',
+    timeZone: 'Europe/Oslo',
 }).format
 
-export function formatTimestamp(millis?: number, asTimestamp = false) {
+export function formatTimestamp(millis?: number) {
     if (!millis) return '-'
 
     const timeAgo = Date.now() - millis
-
-    if (asTimestamp)
-        return timeAgo < DAY ? shortFormat(millis) : fullFormat(millis)
 
     if (timeAgo > YEAR) return getTimeSince(timeAgo, YEAR)
     if (timeAgo > MONTH) return getTimeSince(timeAgo, MONTH)
@@ -78,24 +74,41 @@ export function formatWalkTime(duration?: number) {
     }
 }
 
+/**
+ * Converts when a board was last active into a status for the "Sist aktiv" column.
+ * Under 3 minutes counts as active, under an hour gives minutes, earlier today gives
+ * "I dag" + time of day, and anything older gives date + time.
+ * @param lastActiveMillis - When the board was last active (ms since epoch); missing or 0 means never
+ * @returns Whether the board is active now, and the text to show
+ */
 export function lastActiveToStatus(lastActiveMillis?: number) {
-    if (!lastActiveMillis) return '-'
+    if (!lastActiveMillis) return { isActive: false, label: '-' }
 
     const timeAgo = Date.now() - lastActiveMillis
 
-    if (timeAgo < 7 * DAY) return 'Siste 7 dager'
-
-    const units = [
-        { divisor: YEAR, singular: 'år', plural: 'år' },
-        { divisor: MONTH, singular: 'måned', plural: 'måneder' },
-        { divisor: 7 * DAY, singular: 'uke', plural: 'uker' },
-    ]
-
-    for (const { divisor, singular, plural } of units) {
-        if (timeAgo >= divisor) {
-            const count = Math.floor(timeAgo / divisor)
-            const unit = count === 1 ? singular : plural
-            return `${count} ${unit} siden`
+    if (timeAgo < 3 * MINUTE) return { isActive: true, label: 'Aktiv nå' }
+    if (timeAgo < HOUR)
+        return {
+            isActive: false,
+            label: `${Math.floor(timeAgo / MINUTE)} min siden`,
         }
+    if (isToday(lastActiveMillis))
+        return {
+            isActive: false,
+            label: `I dag kl. ${timeFormat(lastActiveMillis)}`,
+        }
+    return {
+        isActive: false,
+        label: `${dateFormat(lastActiveMillis)}, kl. ${timeFormat(lastActiveMillis)}`,
     }
+}
+
+/**
+ * Checks whether a timestamp falls on today's date in Norwegian time. Used because ssr and client may have different local times.
+ *
+ * @param millis - The timestamp to check (ms since epoch)
+ * @returns True if the timestamp is today in Europe/Oslo
+ */
+function isToday(millis: number) {
+    return dateFormat(millis) === dateFormat(Date.now())
 }

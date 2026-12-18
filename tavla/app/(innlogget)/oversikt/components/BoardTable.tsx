@@ -1,5 +1,6 @@
 'use client'
 import { BoardIcon, FolderIcon, ValidationInfoFilledIcon } from '@entur/icons'
+import { BulletBadge, Tag } from '@entur/layout'
 import {
     DataCell,
     HeaderCell,
@@ -10,6 +11,7 @@ import {
     useSortableData,
 } from '@entur/table'
 import { Tooltip } from '@entur/tooltip'
+import type { LastSeen } from 'app/_utils/getLastSeen'
 import { TableActions } from 'app/(innlogget)/oversikt/components/Column/Actions'
 import {
     DEFAULT_BOARD_NAME,
@@ -18,12 +20,12 @@ import {
 import { formatTimestamp, lastActiveToStatus } from 'app/(innlogget)/utils/time'
 import type { Folder } from 'app/(innlogget)/utils/types'
 import Link from 'next/link'
-import { Tag } from 'node_modules/@entur/layout'
 import type { BoardDB } from 'src/types/db-types/boards'
 
 type BoardTableProps = {
     folders?: Folder[]
     boards: BoardDB[]
+    lastSeen?: LastSeen
 }
 
 type BaseTableItem = {
@@ -36,6 +38,7 @@ type BaseTableItem = {
 type BoardTableItem = BaseTableItem & {
     type: 'board'
     board: BoardDB
+    lastActiveTimestamp?: number
 }
 
 type FolderTableItem = BaseTableItem & {
@@ -57,7 +60,7 @@ const createdLast24Hours = (data: BoardTableItem) => {
     return timestamp >= twentyFourHoursAgo
 }
 
-function BoardTable({ folders = [], boards }: BoardTableProps) {
+function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
     const foldersMapped: TableItem[] = folders.map((folder) => ({
         type: 'folder',
         id: folder.id,
@@ -73,7 +76,10 @@ function BoardTable({ folders = [], boards }: BoardTableProps) {
         name: board.meta.title ?? DEFAULT_BOARD_NAME,
         link: `/tavler/${board.id}/rediger`,
         lastModified: board.meta.dateModified,
-        lastActiveTimestamp: board.meta.lastActiveTimestamp,
+        lastActiveTimestamp: mostRecentTimestamp(
+            board.meta.lastActiveTimestamp,
+            lastSeen[board.id],
+        ),
         board: board,
     }))
 
@@ -108,15 +114,17 @@ function BoardTable({ folders = [], boards }: BoardTableProps) {
                                 id="last-active-description"
                                 className="sr-only"
                             >
-                                Viser når tavlen sist var i bruk.
+                                Viser når tavlen sist var i bruk. «Aktiv nå»
+                                betyr at tavlen har vært online de siste 3
+                                minuttene.
                             </span>
                             Sist aktiv
                             <Tooltip
-                                content="Viser når tavlen sist var i bruk."
+                                content="Viser når tavlen sist var i bruk. «Aktiv nå» betyr at tavlen har vært online de siste 3 minuttene."
                                 placement="top"
                             >
                                 <ValidationInfoFilledIcon
-                                    className="ml-1"
+                                    className="ml-1 mb-0.5"
                                     style={{ cursor: 'help' }}
                                 />
                             </Tooltip>
@@ -162,10 +170,12 @@ function BoardTable({ folders = [], boards }: BoardTableProps) {
                                     )}
                             </DataCell>
                             <DataCell>
-                                {lastActiveToStatus(
-                                    data.type === 'board'
-                                        ? data.board.meta.lastActiveTimestamp
-                                        : undefined,
+                                {data.type === 'board' ? (
+                                    <LastActive
+                                        timestamp={data.lastActiveTimestamp}
+                                    />
+                                ) : (
+                                    ''
                                 )}
                             </DataCell>
                             <DataCell>
@@ -182,6 +192,34 @@ function BoardTable({ folders = [], boards }: BoardTableProps) {
             </Table>
         </div>
     )
+}
+
+/**
+ * Renders the last active status for a board.
+ * Displays a green badge if the board is currently active, otherwise a gray badge with when it was last active.
+ *
+ * @param timestamp - When the board was last active (ms since epoch)
+ */
+function LastActive({ timestamp }: { timestamp?: number }) {
+    const { isActive, label } = lastActiveToStatus(timestamp)
+    return (
+        <BulletBadge variant={isActive ? 'success' : 'neutral'}>
+            {label}
+        </BulletBadge>
+    )
+}
+
+/**
+ * Returns the most recent of two timestamps.
+ *
+ * @param a - timestamp (ms since epoch)
+ * @param b - timestamp (ms since epoch)
+ * @returns The most recent timestamp, or undefined if both are undefined
+ */
+function mostRecentTimestamp(a?: number, b?: number) {
+    if (a === undefined) return b
+    if (b === undefined) return a
+    return Math.max(a, b)
 }
 
 export { BoardTable }

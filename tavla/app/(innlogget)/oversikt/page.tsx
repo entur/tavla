@@ -1,4 +1,5 @@
 import { Heading1 } from '@entur/typography'
+import { getLastSeen } from 'app/_utils/getLastSeen'
 import {
     getBoards,
     getFoldersForUser,
@@ -26,8 +27,12 @@ async function FoldersAndBoardsPage() {
     const allFolderBoardIds = folders
         .flatMap((folder) => folder.boards || [])
         .filter(Boolean)
-    const folderBoards =
-        allFolderBoardIds.length > 0 ? await getBoards(allFolderBoardIds) : []
+    const privateBoardIds = privateBoards.map((board) => board.id)
+
+    const [folderBoards, lastSeen] = await Promise.all([
+        getBoards(allFolderBoardIds),
+        getLastSeen([...privateBoardIds, ...allFolderBoardIds]),
+    ])
     const allBoards = [...privateBoards, ...folderBoards]
 
     return (
@@ -45,6 +50,7 @@ async function FoldersAndBoardsPage() {
                     folders={folders}
                     privateBoards={privateBoards}
                     allBoards={allBoards}
+                    lastSeen={lastSeen}
                 />
             </div>
         </main>

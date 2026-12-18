@@ -1,7 +1,11 @@
 import { ButtonGroup } from '@entur/button'
 import { FolderIcon } from '@entur/icons'
 import { Heading1, Label, Paragraph } from '@entur/typography'
-import { getBoardsForFolder } from 'app/(innlogget)/actions'
+import { getLastSeen } from 'app/_utils/getLastSeen'
+import {
+    getBoardsForFolder,
+    getFolderIfUserHasAccess,
+} from 'app/(innlogget)/actions'
 import { CreateBoard } from 'app/(innlogget)/components/CreateBoard/CreateBoard'
 import { DeleteFolder } from 'app/(innlogget)/components/DeleteFolder/DeleteFolder'
 import { BoardTable } from 'app/(innlogget)/oversikt/components/BoardTable'
@@ -59,11 +63,14 @@ async function FolderPage(props: Props) {
     if (!user?.uid) return redirect('/')
 
     const params = await props.params
-    const folder = await getFolder(params.id)
+    const folder = await getFolderIfUserHasAccess(params.id)
     if (!folder?.id) {
         return notFound()
     }
-    const boardsInFolder = await getBoardsForFolder(folder.id)
+    const [boardsInFolder, lastSeen] = await Promise.all([
+        getBoardsForFolder(folder.id),
+        getLastSeen(folder.boards ?? []),
+    ])
 
     const owners: UserDB['uid'][] = folder.owners ?? []
 
@@ -101,7 +108,10 @@ async function FolderPage(props: Props) {
                         <Label as="p">
                             Antall tavler: {boardsInFolder.length}
                         </Label>
-                        <BoardTable boards={boardsInFolder} />
+                        <BoardTable
+                            boards={boardsInFolder}
+                            lastSeen={lastSeen}
+                        />
                     </div>
                 )}
             </div>
