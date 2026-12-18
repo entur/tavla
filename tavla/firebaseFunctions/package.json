@@ -1,5 +1,6 @@
 {
     "name": "@utils/firebase-functions",
+    "license": "EUPL-1.2",
     "main": "dist/index.js",
     "dependencies": {
         "firebase-admin": "14.6.0",

@@ -70,7 +70,6 @@ Pull requests med kode håndteres i dag kun av kjerneteamet for å sikre konsist
 
 ## Lisenser og betingelser
 
-Kode: EUPL-1.2 (se `LICENSE`)
-Fonter: Egen lisens (Nationale – https://playtype.com/typefaces/nationale/)
-Varemerker (logo, illustrasjoner, bilder): Kun for Entur.
+Copyright © Entur AS. Koden er lisensiert under [EUPL-1.2](LICENSE) (Licensed under the EUPL).
 
+Fonter, logoer, illustrasjoner, bilder og varemerker er ikke omfattet av lisensen. Tredjepartslogoer tilhører sine eiere.
