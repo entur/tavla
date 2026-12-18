@@ -70,10 +70,6 @@ Pull requests med kode håndteres i dag kun av kjerneteamet for å sikre konsist
 
 ## Lisenser og betingelser
 
-Copyright © Entur AS. Licensed under the EUPL.
+Copyright © Entur AS. Koden er lisensiert under [EUPL-1.2](LICENSE) (Licensed under the EUPL).
 
-- **Kode:** [EUPL-1.2](LICENSE)
-- **Fonter:** Egen lisens ([Nationale](https://playtype.com/typefaces/nationale/)). Fontfilene i `tavla/public/fonts/` er ikke omfattet av EUPL.
-- **Logoer, illustrasjoner og bilder:** Bildefilene i `tavla/src/assets/logos/`, `tavla/src/assets/illustrations/`, `tavla/public/images/`, `tavla/public/illustrations/` og ikonene i `tavla/public/` er ikke omfattet av EUPL. Alle rettigheter forbeholdt Entur AS. Tredjepartslogoer tilhører sine eiere.
-- **Varemerker:** EUPL gir ingen rett til å bruke Enturs navn eller varemerker.
-
+Fonter, logoer, illustrasjoner, bilder og varemerker er ikke omfattet av lisensen. Tredjepartslogoer tilhører sine eiere.
