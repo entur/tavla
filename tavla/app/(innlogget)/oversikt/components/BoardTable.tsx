@@ -86,10 +86,7 @@ function BoardTable({ folders = [], boards, lastSeen = {} }: BoardTableProps) {
     const tableItems: TableItem[] = foldersMapped.concat(boardsMapped)
 
     const { sortedData, getSortableHeaderProps, getSortableTableProps } =
-        useSortableData(tableItems, {
-            key: 'lastActiveTimestamp',
-            order: 'descending',
-        })
+        useSortableData(tableItems, { key: 'name', order: 'ascending' })
 
     const sortedFolders = sortedData?.filter((data) => data.type === 'folder')
     const sortedBoards = sortedData?.filter((data) => data.type === 'board')
