@@ -212,8 +212,8 @@ function LastActive({ timestamp }: { timestamp?: number }) {
 /**
  * Returns the most recent of two timestamps.
  *
- * @param a - The first timestamp (ms since epoch)
- * @param b - The second timestamp (ms since epoch)
+ * @param a - timestamp (ms since epoch)
+ * @param b - timestamp (ms since epoch)
  * @returns The most recent timestamp, or undefined if both are undefined
  */
 function mostRecentTimestamp(a?: number, b?: number) {
