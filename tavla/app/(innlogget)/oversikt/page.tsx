@@ -1,13 +1,13 @@
 import { Heading1 } from '@entur/typography'
 import { getLastSeen } from 'app/_utils/getLastSeen'
 import {
-    getBoards,
     getFoldersForUser,
     getPrivateBoardsForUser,
 } from 'app/(innlogget)/actions'
 import { getUserFromSessionCookie } from 'app/(innlogget)/utils/server'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
+import { getBoards } from 'src/firestore/boards'
 import { CreateBoard } from '../components/CreateBoard/CreateBoard'
 import { CreateFolder } from '../components/CreateFolder/CreateFolder'
 import { FoldersAndBoardsContent } from './components/FoldersAndBoardsContent'
