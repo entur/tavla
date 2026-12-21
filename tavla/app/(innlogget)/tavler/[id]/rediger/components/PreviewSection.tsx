@@ -37,7 +37,7 @@ export function PreviewSection({
     const headingId = useId()
     const settingsId = useId()
     const [settingsOpen, setSettingsOpen] = useState(false)
-    const screen = orient(SCREEN_SIZES[screenSize].size, viewMode)
+    const screen = applyViewMode(SCREEN_SIZES[screenSize].size, viewMode)
 
     return (
         <div className="flex flex-col gap-4">
@@ -120,7 +120,7 @@ export function PreviewSection({
     )
 }
 
-function orient({ width, height }: ScreenSize, viewMode: ViewMode) {
+function applyViewMode({ width, height }: ScreenSize, viewMode: ViewMode) {
     const long = Math.max(width, height)
     const short = Math.min(width, height)
     return viewMode === 'Stående'
