@@ -2,10 +2,13 @@
 import * as Sentry from '@sentry/nextjs'
 import { COUNTY_THEME_MAP } from 'app/_utils/colorPalettes'
 import { userCanEditBoard } from 'app/(innlogget)/utils/firebase'
-import { FieldValue } from 'firebase-admin/firestore'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { getBoard, updateBoard } from 'src/firestore'
+import {
+    getBoard,
+    removeTileFromBoard,
+    updateBoard,
+} from 'src/firestore/boards'
 import type { BoardTileDB } from 'src/types/db-types/boards'
 import { logToGcp } from 'src/utils/logging'
 import { resolveLayout } from '../EditBoardLayout/utils'
@@ -59,7 +62,7 @@ export async function deleteTile(
         )
 
         const updatePayload: Record<string, unknown> = {
-            tiles: FieldValue.arrayRemove(tileToDelete),
+            tiles: removeTileFromBoard(tileToDelete),
         }
 
         if (shouldResetPalette) {

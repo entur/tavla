@@ -1,10 +1,9 @@
 'use server'
 import * as Sentry from '@sentry/nextjs'
 import { userCanEditBoard } from 'app/(innlogget)/utils/firebase'
-import { FieldValue } from 'firebase-admin/firestore'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { updateBoard } from 'src/firestore'
+import { clearInfoMessage, updateBoard } from 'src/firestore/boards'
 import { logToGcp } from 'src/utils/logging'
 import { infoMessageSchema } from './validation'
 
@@ -38,7 +37,7 @@ export async function saveInfoMessage(
             footer:
                 infoMessage.length > 0
                     ? { footer: infoMessage }
-                    : FieldValue.delete(),
+                    : clearInfoMessage(),
         })
     } catch (error) {
         logToGcp('error', 'action failed: saveInfoMessage', {

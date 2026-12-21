@@ -5,12 +5,8 @@ import { revalidatePath } from 'next/cache'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { adminAuth } from 'src/firebaseAdmin'
-import {
-    addBoardIdToUser,
-    createUser,
-    getBoard,
-    updateBoard,
-} from 'src/firestore'
+import { addBoardIdToUser, createUser } from 'src/firestore'
+import { getBoard, updateBoard } from 'src/firestore/boards'
 import type { BoardDB } from 'src/types/db-types/boards'
 import type { UserDB } from 'src/types/db-types/users'
 import { logToGcp } from 'src/utils/logging'
