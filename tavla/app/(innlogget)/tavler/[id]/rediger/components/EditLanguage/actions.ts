@@ -8,9 +8,7 @@ import { logToGcp } from 'utils/logging'
 import { type LanguageValue, languageSchema } from './validation'
 
 export type LanguageState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveLanguage(
     bid: string,

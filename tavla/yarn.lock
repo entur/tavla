@@ -281,20 +281,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@biomejs/biome@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/biome@npm:2.6.10"
+"@biomejs/biome@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/biome@npm:2.6.11"
   dependencies:
-    "@biomejs/cli-android-arm64": "npm:2.6.10"
-    "@biomejs/cli-android-x64": "npm:2.6.10"
-    "@biomejs/cli-darwin-arm64": "npm:2.6.10"
-    "@biomejs/cli-darwin-x64": "npm:2.6.10"
-    "@biomejs/cli-linux-arm64": "npm:2.6.10"
-    "@biomejs/cli-linux-arm64-musl": "npm:2.6.10"
-    "@biomejs/cli-linux-x64": "npm:2.6.10"
-    "@biomejs/cli-linux-x64-musl": "npm:2.6.10"
-    "@biomejs/cli-win32-arm64": "npm:2.6.10"
-    "@biomejs/cli-win32-x64": "npm:2.6.10"
+    "@biomejs/cli-android-arm64": "npm:2.6.11"
+    "@biomejs/cli-android-x64": "npm:2.6.11"
+    "@biomejs/cli-darwin-arm64": "npm:2.6.11"
+    "@biomejs/cli-darwin-x64": "npm:2.6.11"
+    "@biomejs/cli-linux-arm64": "npm:2.6.11"
+    "@biomejs/cli-linux-arm64-musl": "npm:2.6.11"
+    "@biomejs/cli-linux-x64": "npm:2.6.11"
+    "@biomejs/cli-linux-x64-musl": "npm:2.6.11"
+    "@biomejs/cli-win32-arm64": "npm:2.6.11"
+    "@biomejs/cli-win32-x64": "npm:2.6.11"
   dependenciesMeta:
     "@biomejs/cli-android-arm64":
       optional: true
@@ -318,76 +318,76 @@ __metadata:
       optional: true
   bin:
     biome: bin/biome
-  checksum: 10/1b843fbb85a32011de27373aca39bb2bb96587b94792586b11edda73007991add08172dd6e213d5660bd3a1c14bcc7dc696c05f18c9d0d735f607961d2c4fb96
+  checksum: 10/96d520c76dfb0c64a94f6c7924aee22d6a86186644fcef0eab88f165f39733161ab24dea027ce2b225211a897eb4a4e154670c03e611f0b29822fcbf8b05b142
   languageName: node
   linkType: hard
 
-"@biomejs/cli-android-arm64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-android-arm64@npm:2.6.10"
+"@biomejs/cli-android-arm64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-android-arm64@npm:2.6.11"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-android-x64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-android-x64@npm:2.6.10"
+"@biomejs/cli-android-x64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-android-x64@npm:2.6.11"
   conditions: os=android & cpu=x64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-darwin-arm64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-darwin-arm64@npm:2.6.10"
+"@biomejs/cli-darwin-arm64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-darwin-arm64@npm:2.6.11"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-darwin-x64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-darwin-x64@npm:2.6.10"
+"@biomejs/cli-darwin-x64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-darwin-x64@npm:2.6.11"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-arm64-musl@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-linux-arm64-musl@npm:2.6.10"
+"@biomejs/cli-linux-arm64-musl@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-linux-arm64-musl@npm:2.6.11"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-arm64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-linux-arm64@npm:2.6.10"
+"@biomejs/cli-linux-arm64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-linux-arm64@npm:2.6.11"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-x64-musl@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-linux-x64-musl@npm:2.6.10"
+"@biomejs/cli-linux-x64-musl@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-linux-x64-musl@npm:2.6.11"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-x64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-linux-x64@npm:2.6.10"
+"@biomejs/cli-linux-x64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-linux-x64@npm:2.6.11"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@biomejs/cli-win32-arm64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-win32-arm64@npm:2.6.10"
+"@biomejs/cli-win32-arm64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-win32-arm64@npm:2.6.11"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-win32-x64@npm:2.6.10":
-  version: 2.6.10
-  resolution: "@biomejs/cli-win32-x64@npm:2.6.10"
+"@biomejs/cli-win32-x64@npm:2.6.11":
+  version: 2.6.11
+  resolution: "@biomejs/cli-win32-x64@npm:2.6.11"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -504,70 +504,70 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@entur/alert@npm:0.22.3":
-  version: 0.22.3
-  resolution: "@entur/alert@npm:0.22.3"
+"@entur/alert@npm:0.22.6":
+  version: 0.22.6
+  resolution: "@entur/alert@npm:0.22.6"
   dependencies:
-    "@entur/button": "npm:^5.2.3"
-    "@entur/expand": "npm:^4.1.3"
+    "@entur/button": "npm:^5.2.4"
+    "@entur/expand": "npm:^4.1.4"
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.3"
-    "@entur/typography": "npm:^3.2.2"
+    "@entur/tooltip": "npm:^6.1.6"
+    "@entur/typography": "npm:^3.3.0"
     "@entur/utils": "npm:^0.17.0"
     classnames: "npm:^2.5.1"
     copy-text-to-clipboard: "npm:^2.2.0"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/7a0ffc3005e4692168e172ae922bdc41c394395f33191e77f0976918aa684da7ccdbfdfef251f10e718d12f625b79fefe66bc6522a324d0edf27d5dfae717278
+  checksum: 10/31ba2666a3a884623cb07738c8b9f33ee4bfb7a553dc9aa973fceb7358b2f955e14a299fcb8cb1088f54a9cfead777b3201707b5f26899d4facaac7621ac6b7f
   languageName: node
   linkType: hard
 
-"@entur/button@npm:5.2.3, @entur/button@npm:^5.2.3":
-  version: 5.2.3
-  resolution: "@entur/button@npm:5.2.3"
+"@entur/button@npm:5.2.4, @entur/button@npm:^5.2.4":
+  version: 5.2.4
+  resolution: "@entur/button@npm:5.2.4"
   dependencies:
-    "@entur/loader": "npm:^0.9.3"
+    "@entur/loader": "npm:^0.9.4"
     "@entur/tokens": "npm:^4.4.0"
     "@entur/utils": "npm:^0.17.0"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/cfe722420cb11a4df94a1d14ece361bed43e80e01a949042926b2fbdc22f64d1debc00e722dc4f0a8c2344404034df0ba47283085870e2f23cfcb7a62f06deb5
+  checksum: 10/f1c302e6d6b9f80d6ec863a26940a2196fa40d685a0d158b88f31b90f8bd817e7adbfc982ee81e20c5cab6772d15d2ed86999237642bdc26b62da86c3a90a72f
   languageName: node
   linkType: hard
 
-"@entur/chip@npm:0.14.1, @entur/chip@npm:^0.14.1":
-  version: 0.14.1
-  resolution: "@entur/chip@npm:0.14.1"
+"@entur/chip@npm:0.14.4, @entur/chip@npm:^0.14.4":
+  version: 0.14.4
+  resolution: "@entur/chip@npm:0.14.4"
   dependencies:
-    "@entur/form": "npm:^10.3.3"
+    "@entur/form": "npm:^10.3.6"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/loader": "npm:^0.9.3"
+    "@entur/loader": "npm:^0.9.4"
     "@entur/tokens": "npm:^4.4.0"
     "@entur/utils": "npm:^0.17.0"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/3e71f58d9c8b33c945c337c29965b35daa18c99991cfa19ecd2bdd0a0ba44f47f548fd390e296b0d49390208d9dce8e0052f36cc287233bcdeaacfc91167fecf
+  checksum: 10/d2243b21230241d42f71360ed32fa0b77e517fd1f1487098987a8f661a6c7082e07d3b87743e8e14baecb669841e9117ca7d6dd349fb61d379958e98a74f559d
   languageName: node
   linkType: hard
 
-"@entur/dropdown@npm:9.4.1":
-  version: 9.4.1
-  resolution: "@entur/dropdown@npm:9.4.1"
+"@entur/dropdown@npm:9.4.4":
+  version: 9.4.4
+  resolution: "@entur/dropdown@npm:9.4.4"
   dependencies:
     "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.3"
-    "@entur/chip": "npm:^0.14.1"
-    "@entur/form": "npm:^10.3.3"
+    "@entur/button": "npm:^5.2.4"
+    "@entur/chip": "npm:^0.14.4"
+    "@entur/form": "npm:^10.3.6"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/loader": "npm:^0.9.3"
+    "@entur/loader": "npm:^0.9.4"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.3"
+    "@entur/tooltip": "npm:^6.1.6"
     "@entur/utils": "npm:^0.17.0"
     "@floating-ui/react-dom": "npm:^2.1.6"
     classnames: "npm:^2.5.1"
@@ -575,42 +575,42 @@ __metadata:
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/342bf271d673b42acb06bc8daa3c33cb486bcd3cd23f933145bf9e9be8076f60a2fcefd769cf4f7c4581d75210f5c7ac4ce8c3f074144f7bce4124591bcdc6cf
+  checksum: 10/8f0e45b57f93a3ec68ca07809f4981d7fc1923233569f24c0d267b3650e8598094f0d3ea4f9c876601aa08363a9dbcfc3ca21ba4e1551e1db28982b998ee732c
   languageName: node
   linkType: hard
 
-"@entur/expand@npm:4.1.3, @entur/expand@npm:^4.1.3":
-  version: 4.1.3
-  resolution: "@entur/expand@npm:4.1.3"
+"@entur/expand@npm:4.1.4, @entur/expand@npm:^4.1.4":
+  version: 4.1.4
+  resolution: "@entur/expand@npm:4.1.4"
   dependencies:
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/typography": "npm:^3.2.2"
+    "@entur/typography": "npm:^3.3.0"
     "@entur/utils": "npm:^0.17.0"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/552e547573d57fe2962f3c5ff29ff06240ee10a883c05004d096de5f562ee014da6cb1c857fa0ce3878a2cf346d9e9677a720d1ec598b3766f0551608e601734
+  checksum: 10/57ef33de21dbc7be09286c6cc2e792c38d1da74c76cee018d86dff92e4d95bf71c84f04acd72a619f5a4ab6737282548fb7e67714e3b23951c7a80573b5ed459
   languageName: node
   linkType: hard
 
-"@entur/form@npm:10.3.3, @entur/form@npm:^10.3.3":
-  version: 10.3.3
-  resolution: "@entur/form@npm:10.3.3"
+"@entur/form@npm:10.3.6, @entur/form@npm:^10.3.6":
+  version: 10.3.6
+  resolution: "@entur/form@npm:10.3.6"
   dependencies:
     "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.3"
+    "@entur/button": "npm:^5.2.4"
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.3"
-    "@entur/typography": "npm:^3.2.2"
+    "@entur/tooltip": "npm:^6.1.6"
+    "@entur/typography": "npm:^3.3.0"
     "@entur/utils": "npm:^0.17.0"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/f1d5c8c1c99becd828818c8b35649fcb89dd00844a70596be8650cb5a4afc624b14b04a52078f9e46c98a0cf8af1fcdbdf0fe95371c95c5d69a34fb95b0242f4
+  checksum: 10/21972b054ed1d71980e161fafb070f25ccf4814a8ecf04f3723cc43ebc1c17f3316f234a1980a62ad230f487b1b77d36bcf3462b6b6c557ff956bd4acf043a1b
   languageName: node
   linkType: hard
 
@@ -625,97 +625,97 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@entur/layout@npm:5.1.3, @entur/layout@npm:^5.1.3":
-  version: 5.1.3
-  resolution: "@entur/layout@npm:5.1.3"
+"@entur/layout@npm:5.3.0, @entur/layout@npm:^5.3.0":
+  version: 5.3.0
+  resolution: "@entur/layout@npm:5.3.0"
   dependencies:
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/typography": "npm:^3.2.2"
+    "@entur/typography": "npm:^3.3.0"
     "@entur/utils": "npm:^0.17.0"
     classnames: "npm:^2.5.1"
     tiny-warning: "npm:^1.0.3"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/a2b2464a8dab972ec3e8290214f8dcd71cc62f4aa4e706381e4d763e71b99792bc092a1f66d044d759b5bb1590f775279823ffde78980fe1b1c3bba4fc93dccb
+  checksum: 10/782b4e7bd6d7d594b7cd547a93ec4b351a6eae5358b446fda03a91aff1172d6ef1d637a6766b2370bc4ae4ececca41d1235e1256ceb5bc9d953944a7f123e25a
   languageName: node
   linkType: hard
 
-"@entur/loader@npm:0.9.3, @entur/loader@npm:^0.9.3":
-  version: 0.9.3
-  resolution: "@entur/loader@npm:0.9.3"
+"@entur/loader@npm:0.9.4, @entur/loader@npm:^0.9.4":
+  version: 0.9.4
+  resolution: "@entur/loader@npm:0.9.4"
   dependencies:
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/typography": "npm:^3.2.2"
+    "@entur/typography": "npm:^3.3.0"
     "@entur/utils": "npm:^0.17.0"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/e5bd4fd1dac49c3e51d3df241ee59671c9c1aec95bc89b536b7a4edd70d190e4269d1fd8d71dd4a6bc17d3ba623a5375adb69e6f74407cd4d5e5d6a3b6cb5e6d
+  checksum: 10/85fc6d5d0dd4e880e4175b931243f199f6bea39cb04376bb2cc646aca508bba054352f969d923410bcfef70ed4a874c509c50a00efea9d5066038a2e1d5479da
   languageName: node
   linkType: hard
 
-"@entur/menu@npm:7.5.2":
-  version: 7.5.2
-  resolution: "@entur/menu@npm:7.5.2"
+"@entur/menu@npm:7.5.5":
+  version: 7.5.5
+  resolution: "@entur/menu@npm:7.5.5"
   dependencies:
     "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.3"
-    "@entur/expand": "npm:^4.1.3"
+    "@entur/button": "npm:^5.2.4"
+    "@entur/expand": "npm:^4.1.4"
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.3"
-    "@entur/typography": "npm:^3.2.2"
+    "@entur/tooltip": "npm:^6.1.6"
+    "@entur/typography": "npm:^3.3.0"
     "@entur/utils": "npm:^0.17.0"
     "@floating-ui/react": "npm:^0.26.28"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/4ab0cef73f587871c5b60fb49bd294e5fe3543f850111a77887236f2e4282dfcd3731270a7dab807daaf94114110df04e388af8088352d1b20fe85301fb7aa65
+  checksum: 10/c067bc469e9526513e3dea4ac956d5cb68630be0cc1a08d5f184d8ef13b910e34b2df6cde60761c008b5abd14815d47322d26ee4142706aaf86dafe0e36f2862
   languageName: node
   linkType: hard
 
-"@entur/modal@npm:2.1.3":
-  version: 2.1.3
-  resolution: "@entur/modal@npm:2.1.3"
+"@entur/modal@npm:2.1.6":
+  version: 2.1.6
+  resolution: "@entur/modal@npm:2.1.6"
   dependencies:
     "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.3"
+    "@entur/button": "npm:^5.2.4"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/layout": "npm:^5.1.3"
+    "@entur/layout": "npm:^5.3.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/typography": "npm:^3.2.2"
+    "@entur/typography": "npm:^3.3.0"
     "@entur/utils": "npm:^0.17.0"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/7a24f48f6a01e88b277fb74807bddfbcb6ed7fd06a801a6c7904be8edd8a828104b7e59d0300f3d9a10ddc462054ad488b5dcd523b57c3d215c569baec782cbe
+  checksum: 10/bada28285c97d8668f76039a9a47436fc85015d006ab3debb8c0944d953488885f636d96a02db970f1183dabf622eea4422fe86ccbeb76a2fc1218908b522078
   languageName: node
   linkType: hard
 
-"@entur/table@npm:5.2.3":
-  version: 5.2.3
-  resolution: "@entur/table@npm:5.2.3"
+"@entur/table@npm:5.2.6":
+  version: 5.2.6
+  resolution: "@entur/table@npm:5.2.6"
   dependencies:
     "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.3"
-    "@entur/expand": "npm:^4.1.3"
-    "@entur/form": "npm:^10.3.3"
+    "@entur/button": "npm:^5.2.4"
+    "@entur/expand": "npm:^4.1.4"
+    "@entur/form": "npm:^10.3.6"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/layout": "npm:^5.1.3"
+    "@entur/layout": "npm:^5.3.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.3"
+    "@entur/tooltip": "npm:^6.1.6"
     "@entur/utils": "npm:^0.17.0"
     classnames: "npm:^2.5.1"
     lodash.get: "npm:^4.4.2"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/1051850cf762ba6808963d94a9f721b88bee21e689e69cc41f562a3a1408db4dfa45ed2525342b9d82ecff043171a78f9f55434af8db8b37c5681d6abe07c89c
+  checksum: 10/0bd708c7990f1b4d68e60887198697f48ffdb9efb43431ac3e752df7e1992d2a808bc4f4ac36de1f03a36d8141b18f9befa39fa90f24f3145030d32af9928172
   languageName: node
   linkType: hard
 
@@ -728,13 +728,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@entur/tooltip@npm:6.1.3, @entur/tooltip@npm:^6.1.3":
-  version: 6.1.3
-  resolution: "@entur/tooltip@npm:6.1.3"
+"@entur/tooltip@npm:6.1.6, @entur/tooltip@npm:^6.1.6":
+  version: 6.1.6
+  resolution: "@entur/tooltip@npm:6.1.6"
   dependencies:
-    "@entur/button": "npm:^5.2.3"
+    "@entur/button": "npm:^5.2.4"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/layout": "npm:^5.1.3"
+    "@entur/layout": "npm:^5.3.0"
     "@entur/tokens": "npm:^4.4.0"
     "@entur/utils": "npm:^0.17.0"
     "@floating-ui/react": "npm:^0.26.28"
@@ -743,13 +743,13 @@ __metadata:
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/ade5a90cfe106bd12dc4c67724564e8ad05f837c0c9a29ea8f4baaccbb11b8c33fea66755aac8722000d45456baef6e488c47deb6b7511ee342413f1df24ffb3
+  checksum: 10/f373be2a9b0a34f87f11fef241f1adf831f57abc31427efedeea6010426224e282014cba57b12266e5998353660bab19abde3bd502ea665c8db4ba7094dbf89d
   languageName: node
   linkType: hard
 
-"@entur/typography@npm:3.2.2, @entur/typography@npm:^3.2.2":
-  version: 3.2.2
-  resolution: "@entur/typography@npm:3.2.2"
+"@entur/typography@npm:3.3.0, @entur/typography@npm:^3.3.0":
+  version: 3.3.0
+  resolution: "@entur/typography@npm:3.3.0"
   dependencies:
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
@@ -759,7 +759,7 @@ __metadata:
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/2d0c3c6103c3882ca1601bbb9e32e60eee7b9a8242ccd4f7600eb35b29045a2622ee60c9b2ecd7b3904ca594ef948027ef9ea593344a8f05cc86273a937e5c2a
+  checksum: 10/bc8e9d28b118ee47608e1b71e70cf894d9df72035d5a7ba2370510e226d81066ff24a6296f06ed1ebe06ac37089f9d6b9dd6627766a80778d9a3dc0554238e46
   languageName: node
   linkType: hard
 
@@ -988,11 +988,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@firebase/auth-compat@npm:0.6.17":
-  version: 0.6.17
-  resolution: "@firebase/auth-compat@npm:0.6.17"
+"@firebase/auth-compat@npm:0.6.18":
+  version: 0.6.18
+  resolution: "@firebase/auth-compat@npm:0.6.18"
   dependencies:
-    "@firebase/auth": "npm:1.13.12"
+    "@firebase/auth": "npm:1.13.13"
     "@firebase/auth-types": "npm:0.13.2"
     "@firebase/component": "npm:0.7.6"
     "@firebase/util": "npm:1.15.4"
@@ -1000,7 +1000,7 @@ __metadata:
   peerDependencies:
     "@firebase/app": 0.x
     "@firebase/app-compat": 0.x
-  checksum: 10/b8f5c98c01592ddba3ec3e88405bddf4cae74a4b0614de3fbb40b782d0f21577c9bbaef7352d2bc79dbc9b4a65af6c121b077a3317556df1b7644d13ced98fb4
+  checksum: 10/5f9062ae30d8403584678ea86c9db2c0bb74de705ac8be868ac8331a5a6315559889f573bcc0ba46de1dbd9b3cb714665fb50a600c07f93f656e731eda95dd21
   languageName: node
   linkType: hard
 
@@ -1028,9 +1028,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@firebase/auth@npm:1.13.12":
-  version: 1.13.12
-  resolution: "@firebase/auth@npm:1.13.12"
+"@firebase/auth@npm:1.13.13":
+  version: 1.13.13
+  resolution: "@firebase/auth@npm:1.13.13"
   dependencies:
     "@firebase/component": "npm:0.7.6"
     "@firebase/logger": "npm:0.5.2"
@@ -1042,7 +1042,7 @@ __metadata:
   peerDependenciesMeta:
     "@react-native-async-storage/async-storage":
       optional: true
-  checksum: 10/375fe5bad2705335c562cd3100b6d439a25aefee4c097d4524e76e1eee3aef145a2f536056459704d63cb7bcbe74da51f8dca1cc905c1232396dc3ea94ba9fb6
+  checksum: 10/4a1eaf8d6ec794a72c34a096db22c9347185399d8a84d49d388bb42eb8e2916bdff2f9b3a6550a542cd179c3d3a8bca46c49bcb8cd12fd0be9ddee64a3282125
   languageName: node
   linkType: hard
 
@@ -1131,12 +1131,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@firebase/database-compat@npm:2.1.9":
-  version: 2.1.9
-  resolution: "@firebase/database-compat@npm:2.1.9"
+"@firebase/database-compat@npm:2.1.10":
+  version: 2.1.10
+  resolution: "@firebase/database-compat@npm:2.1.10"
   dependencies:
     "@firebase/component": "npm:0.7.6"
-    "@firebase/database": "npm:1.1.7"
+    "@firebase/database": "npm:1.1.8"
     "@firebase/database-types": "npm:1.0.23"
     "@firebase/logger": "npm:0.5.2"
     "@firebase/util": "npm:1.15.4"
@@ -1149,7 +1149,7 @@ __metadata:
       optional: true
     "@firebase/app-compat":
       optional: true
-  checksum: 10/1f1d1cf8e3184320f669291bb23ae950dec0b9baa0f48a2eca75e363330e62a69af53188ee7f14067e2aab5667493865efb5bbdb6602ca86ef34400111f06339
+  checksum: 10/c98205a209a68e28cad6eddf6052484069ec401bc3fac93fd77e77eab9553f176e71c2f5fac02735a3595d94f22e4f4d95c888ab19e0438149d069c9b1b89ab7
   languageName: node
   linkType: hard
 
@@ -1210,9 +1210,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@firebase/database@npm:1.1.7":
-  version: 1.1.7
-  resolution: "@firebase/database@npm:1.1.7"
+"@firebase/database@npm:1.1.8":
+  version: 1.1.8
+  resolution: "@firebase/database@npm:1.1.8"
   dependencies:
     "@firebase/app-check-interop-types": "npm:0.3.6"
     "@firebase/auth-interop-types": "npm:0.2.6"
@@ -1221,7 +1221,7 @@ __metadata:
     "@firebase/util": "npm:1.15.4"
     faye-websocket: "npm:0.11.4"
     tslib: "npm:^2.1.0"
-  checksum: 10/87a3a4747c1426b83e2dfa8f51fb3493be8814e99bae13716105d045e61d198f115ec0c75fb7d64160f54fe8d3e159f6ad853742cb635d8dc3fa58975092889d
+  checksum: 10/f92ac113d920f877a6c36eea11e0aef4430e5da189735bdc9ac77a3ae3567da5d1298e66b96b27ae94e337b058bd9aa27eecda75ca406366f1bcd85ec54584ac
   languageName: node
   linkType: hard
 
@@ -3415,10 +3415,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/env@npm:16.5.1":
-  version: 16.5.1
-  resolution: "@next/env@npm:16.5.1"
-  checksum: 10/7ab0571b2e92d6206f09f449ef4dd6ed0996e8b4e6e4e5eaddd135861e1e9dbcc683d8dc9bcdfbca293fc75274b74d2845918566f19eed05642990d101e81494
+"@next/env@npm:16.5.2":
+  version: 16.5.2
+  resolution: "@next/env@npm:16.5.2"
+  checksum: 10/2057933dbbbec4cf1a319a74a661263bf245fe49c01d3ef0be2764846fe84fe43c2f4a177d63083c2311c9f3c47828f5f076c715b636c44b94a33e6777b0dd2f
   languageName: node
   linkType: hard
 
@@ -3546,58 +3546,58 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/swc-darwin-arm64@npm:16.5.1":
-  version: 16.5.1
-  resolution: "@next/swc-darwin-arm64@npm:16.5.1"
+"@next/swc-darwin-arm64@npm:16.5.2":
+  version: 16.5.2
+  resolution: "@next/swc-darwin-arm64@npm:16.5.2"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@next/swc-darwin-x64@npm:16.5.1":
-  version: 16.5.1
-  resolution: "@next/swc-darwin-x64@npm:16.5.1"
+"@next/swc-darwin-x64@npm:16.5.2":
+  version: 16.5.2
+  resolution: "@next/swc-darwin-x64@npm:16.5.2"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@next/swc-linux-arm64-gnu@npm:16.5.1":
-  version: 16.5.1
-  resolution: "@next/swc-linux-arm64-gnu@npm:16.5.1"
+"@next/swc-linux-arm64-gnu@npm:16.5.2":
+  version: 16.5.2
+  resolution: "@next/swc-linux-arm64-gnu@npm:16.5.2"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@next/swc-linux-arm64-musl@npm:16.5.1":
-  version: 16.5.1
-  resolution: "@next/swc-linux-arm64-musl@npm:16.5.1"
+"@next/swc-linux-arm64-musl@npm:16.5.2":
+  version: 16.5.2
+  resolution: "@next/swc-linux-arm64-musl@npm:16.5.2"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@next/swc-linux-x64-gnu@npm:16.5.1":
-  version: 16.5.1
-  resolution: "@next/swc-linux-x64-gnu@npm:16.5.1"
+"@next/swc-linux-x64-gnu@npm:16.5.2":
+  version: 16.5.2
+  resolution: "@next/swc-linux-x64-gnu@npm:16.5.2"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@next/swc-linux-x64-musl@npm:16.5.1":
-  version: 16.5.1
-  resolution: "@next/swc-linux-x64-musl@npm:16.5.1"
+"@next/swc-linux-x64-musl@npm:16.5.2":
+  version: 16.5.2
+  resolution: "@next/swc-linux-x64-musl@npm:16.5.2"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@next/swc-win32-arm64-msvc@npm:16.5.1":
-  version: 16.5.1
-  resolution: "@next/swc-win32-arm64-msvc@npm:16.5.1"
+"@next/swc-win32-arm64-msvc@npm:16.5.2":
+  version: 16.5.2
+  resolution: "@next/swc-win32-arm64-msvc@npm:16.5.2"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@next/swc-win32-x64-msvc@npm:16.5.1":
-  version: 16.5.1
-  resolution: "@next/swc-win32-x64-msvc@npm:16.5.1"
+"@next/swc-win32-x64-msvc@npm:16.5.2":
+  version: 16.5.2
+  resolution: "@next/swc-win32-x64-msvc@npm:16.5.2"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -4978,12 +4978,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:19.3.3":
-  version: 19.3.3
-  resolution: "@types/react@npm:19.3.3"
+"@types/react@npm:19.3.4":
+  version: 19.3.4
+  resolution: "@types/react@npm:19.3.4"
   dependencies:
     csstype: "npm:^3.2.2"
-  checksum: 10/d892d32fa78dcc07f937640e32815e8f792d664b661f2cf960d4f84f4799a0b774fbd45ee0ed6490040635038f3cee3a6bea641743be39c6965e8f4575accbcb
+  checksum: 10/ca995f733ed8919b0f40f57342ebe324c3aeaf44b0fbe61b988ac8a2c0da61781bc9b69c73fdd16de814bba64734112656bc089738ce5066ccf2ddcdeee22c0e
   languageName: node
   linkType: hard
 
@@ -5047,8 +5047,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@utils/firebase-functions@workspace:firebaseFunctions"
   dependencies:
-    firebase-admin: "npm:14.6.0"
-    firebase-functions: "npm:7.4.0"
+    firebase-admin: "npm:14.7.0"
+    firebase-functions: "npm:7.4.1"
     typescript: "npm:^6.0.3"
   languageName: unknown
   linkType: soft
@@ -7362,9 +7362,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"firebase-admin@npm:14.6.0":
-  version: 14.6.0
-  resolution: "firebase-admin@npm:14.6.0"
+"firebase-admin@npm:14.7.0":
+  version: 14.7.0
+  resolution: "firebase-admin@npm:14.7.0"
   dependencies:
     "@fastify/busboy": "npm:^3.0.0"
     "@firebase/database-compat": "npm:^2.1.4"
@@ -7380,13 +7380,13 @@ __metadata:
       optional: true
     "@google-cloud/storage":
       optional: true
-  checksum: 10/002e808a9e7177b9833b5b7291ac55e8dc62a6d4c9467b5d4ae4baeec6c2393038ae185288ec707304adb4da7d6d095284d4826c179b2dc64146a7e8fd8cfb31
+  checksum: 10/06bcd69a939432758ff47470d480869692c7a5f371b4962d7dfbf58e34098501704b14bb0d7c1e0de80269af1dc361b019d8da9508f67fbcd869a801ca156189
   languageName: node
   linkType: hard
 
-"firebase-functions@npm:7.4.0":
-  version: 7.4.0
-  resolution: "firebase-functions@npm:7.4.0"
+"firebase-functions@npm:7.4.1":
+  version: 7.4.1
+  resolution: "firebase-functions@npm:7.4.1"
   dependencies:
     "@types/cors": "npm:^2.8.5"
     "@types/express": "npm:^5.0.0"
@@ -7407,13 +7407,13 @@ __metadata:
       optional: true
   bin:
     firebase-functions: lib/bin/firebase-functions.js
-  checksum: 10/9feb9718dd4ca4cabf768f0d462968aa7b22b1dafb467804f27f6a4b643e3a6de89fc7bdd5002d409e46d5b3b92c3a9afef969d5111b93e4208fffe5e7637b3c
+  checksum: 10/d38bd0ff7933d3f220b216374b8e95e7ebea2473e7786dd82a1c948a5c5a317c4a396aa47756291864cc09f80424f65e6998a9b6a437e5c9f589ae733842b530
   languageName: node
   linkType: hard
 
-"firebase-tools@npm:15.39.0":
-  version: 15.39.0
-  resolution: "firebase-tools@npm:15.39.0"
+"firebase-tools@npm:15.40.0":
+  version: 15.40.0
+  resolution: "firebase-tools@npm:15.40.0"
   dependencies:
     "@electric-sql/pglite": "npm:^0.3.3"
     "@electric-sql/pglite-tools": "npm:^0.2.8"
@@ -7483,13 +7483,13 @@ __metadata:
     zod: "npm:^4.0.0"
   bin:
     firebase: lib/bin/firebase.js
-  checksum: 10/59208d6ee45942e090074315871086aee91b6ff09d3a0833376eeba85bed0d3c8e0762ae9b746421501d1be507f01bef81fd36dca44cfaf6c56586e9cf79d11a
+  checksum: 10/6afdc67511c2c083dc61fac27ea507a9b579cf7362e4d0e3fb9e7a5c550b5d00e974b4db17b757b781d7a9de2fbba52c82385bebebee8d3334b28cb328bbcbb6
   languageName: node
   linkType: hard
 
-"firebase@npm:13.5.0":
-  version: 13.5.0
-  resolution: "firebase@npm:13.5.0"
+"firebase@npm:13.5.1":
+  version: 13.5.1
+  resolution: "firebase@npm:13.5.1"
   dependencies:
     "@firebase/ai": "npm:3.2.0"
     "@firebase/analytics": "npm:0.10.27"
@@ -7499,12 +7499,12 @@ __metadata:
     "@firebase/app-check-compat": "npm:0.5.0"
     "@firebase/app-compat": "npm:0.5.24"
     "@firebase/app-types": "npm:0.9.6"
-    "@firebase/auth": "npm:1.13.12"
-    "@firebase/auth-compat": "npm:0.6.17"
+    "@firebase/auth": "npm:1.13.13"
+    "@firebase/auth-compat": "npm:0.6.18"
     "@firebase/crashlytics": "npm:0.2.1"
     "@firebase/data-connect": "npm:0.7.5"
-    "@firebase/database": "npm:1.1.7"
-    "@firebase/database-compat": "npm:2.1.9"
+    "@firebase/database": "npm:1.1.8"
+    "@firebase/database-compat": "npm:2.1.10"
     "@firebase/firestore": "npm:4.21.0"
     "@firebase/firestore-compat": "npm:0.4.19"
     "@firebase/functions": "npm:0.15.0"
@@ -7520,7 +7520,7 @@ __metadata:
     "@firebase/storage": "npm:0.14.7"
     "@firebase/storage-compat": "npm:0.4.7"
     "@firebase/util": "npm:1.15.4"
-  checksum: 10/32f619e71aae396e4e102cffeb1cd5fcfd62cfca45bd25c8091aca8186aa2964e0430879d6235e65be3310deb4d117709d4d3ada9baf0d21f73583c02b761095
+  checksum: 10/29abd75b3fe1eb5a58be12591e41899c8f94acc8b5fa7e1da559a625ed71fbb50865c0b56dea5f1bd03e47bd1be36f8fac80cb167bb34fbbb6644d402dc4f031
   languageName: node
   linkType: hard
 
@@ -10036,20 +10036,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"next@npm:16.5.1":
-  version: 16.5.1
-  resolution: "next@npm:16.5.1"
+"next@npm:16.5.2":
+  version: 16.5.2
+  resolution: "next@npm:16.5.2"
   dependencies:
-    "@next/env": "npm:16.5.1"
+    "@next/env": "npm:16.5.2"
     "@next/safe-image-optimization": "npm:0.0.5"
-    "@next/swc-darwin-arm64": "npm:16.5.1"
-    "@next/swc-darwin-x64": "npm:16.5.1"
-    "@next/swc-linux-arm64-gnu": "npm:16.5.1"
-    "@next/swc-linux-arm64-musl": "npm:16.5.1"
-    "@next/swc-linux-x64-gnu": "npm:16.5.1"
-    "@next/swc-linux-x64-musl": "npm:16.5.1"
-    "@next/swc-win32-arm64-msvc": "npm:16.5.1"
-    "@next/swc-win32-x64-msvc": "npm:16.5.1"
+    "@next/swc-darwin-arm64": "npm:16.5.2"
+    "@next/swc-darwin-x64": "npm:16.5.2"
+    "@next/swc-linux-arm64-gnu": "npm:16.5.2"
+    "@next/swc-linux-arm64-musl": "npm:16.5.2"
+    "@next/swc-linux-x64-gnu": "npm:16.5.2"
+    "@next/swc-linux-x64-musl": "npm:16.5.2"
+    "@next/swc-win32-arm64-msvc": "npm:16.5.2"
+    "@next/swc-win32-x64-msvc": "npm:16.5.2"
     "@swc/helpers": "npm:0.5.24"
     baseline-browser-mapping: "npm:^2.9.19"
     caniuse-lite: "npm:^1.0.30001579"
@@ -10093,7 +10093,7 @@ __metadata:
       optional: true
   bin:
     next: ./dist/bin/next
-  checksum: 10/c88c1a8b1f7e33f07b1cb7f3e3db0d50420af97149826b2d86f18e62ae25b6784bda49fd6ac58a67d42d72f168849b01e59b0d666bdea3f2d34dc654c2cd4546
+  checksum: 10/77f792ec3755fa6c645da47e9fc4bca3881d1dff6baefe483e85e14fd047c7be9c8eff0b10d23c53013a91be9415e7478ca03e759334d1fe52c5b2cc54d4dc39
   languageName: node
   linkType: hard
 
@@ -12595,25 +12595,25 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "tavla@workspace:."
   dependencies:
-    "@biomejs/biome": "npm:2.6.10"
+    "@biomejs/biome": "npm:2.6.11"
     "@dnd-kit/core": "npm:6.3.1"
     "@dnd-kit/sortable": "npm:10.0.0"
     "@dnd-kit/utilities": "npm:3.2.2"
-    "@entur/alert": "npm:0.22.3"
-    "@entur/button": "npm:5.2.3"
-    "@entur/chip": "npm:0.14.1"
-    "@entur/dropdown": "npm:9.4.1"
-    "@entur/expand": "npm:4.1.3"
-    "@entur/form": "npm:10.3.3"
+    "@entur/alert": "npm:0.22.6"
+    "@entur/button": "npm:5.2.4"
+    "@entur/chip": "npm:0.14.4"
+    "@entur/dropdown": "npm:9.4.4"
+    "@entur/expand": "npm:4.1.4"
+    "@entur/form": "npm:10.3.6"
     "@entur/icons": "npm:10.2.0"
-    "@entur/layout": "npm:5.1.3"
-    "@entur/loader": "npm:0.9.3"
-    "@entur/menu": "npm:7.5.2"
-    "@entur/modal": "npm:2.1.3"
-    "@entur/table": "npm:5.2.3"
+    "@entur/layout": "npm:5.3.0"
+    "@entur/loader": "npm:0.9.4"
+    "@entur/menu": "npm:7.5.5"
+    "@entur/modal": "npm:2.1.6"
+    "@entur/table": "npm:5.2.6"
     "@entur/tokens": "npm:4.4.0"
-    "@entur/tooltip": "npm:6.1.3"
-    "@entur/typography": "npm:3.2.2"
+    "@entur/tooltip": "npm:6.1.6"
+    "@entur/typography": "npm:3.3.0"
     "@google-cloud/logging": "npm:12.4.0"
     "@graphql-codegen/cli": "npm:8.0.0"
     "@graphql-codegen/import-types-preset": "npm:5.0.0"
@@ -12625,22 +12625,22 @@ __metadata:
     "@types/jsdom": "npm:30.0.0"
     "@types/lodash": "npm:4.17.28"
     "@types/node": "npm:26.6.11"
-    "@types/react": "npm:19.3.3"
+    "@types/react": "npm:19.3.4"
     "@types/react-dom": "npm:19.3.0"
     "@types/semver": "npm:7.8.0"
     autoprefixer: "npm:10.7.1"
     dompurify: "npm:3.5.1"
-    firebase: "npm:13.5.0"
-    firebase-admin: "npm:14.6.0"
-    firebase-functions: "npm:7.4.0"
-    firebase-tools: "npm:15.39.0"
+    firebase: "npm:13.5.1"
+    firebase-admin: "npm:14.7.0"
+    firebase-functions: "npm:7.4.1"
+    firebase-tools: "npm:15.40.0"
     graphql: "npm:17.1.0"
     husky: "npm:9.1.7"
     jsdom: "npm:31.1.0"
     lint-staged: "npm:17.7.0"
     lodash: "npm:4.18.1"
     nanoid: "npm:6.0.2"
-    next: "npm:16.5.1"
+    next: "npm:16.5.2"
     postcss: "npm:8.5.34"
     posthog-js: "npm:1.458.5"
     posthog-node: "npm:6.8.4"
