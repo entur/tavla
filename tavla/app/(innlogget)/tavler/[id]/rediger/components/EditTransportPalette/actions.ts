@@ -11,9 +11,7 @@ import {
 } from './validation'
 
 export type TransportPaletteState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveTransportPalette(
     bid: string,

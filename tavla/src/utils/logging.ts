@@ -14,11 +14,7 @@ function getLog() {
 }
 
 export type LogType =
-    | 'server-action'
-    | 'http'
-    | 'graphql'
-    | 'firestore'
-    | 'tavla-visning'
+    'server-action' | 'http' | 'graphql' | 'firestore' | 'tavla-visning'
 
 export type LogFields = {
     type?: LogType

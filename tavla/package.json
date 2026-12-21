@@ -74,7 +74,7 @@
         "zod": "4.6.7"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.10",
+        "@biomejs/biome": "2.6.11",
         "@graphql-codegen/cli": "8.0.0",
         "@graphql-codegen/import-types-preset": "5.0.0",
         "@graphql-codegen/typed-document-node": "8.0.0",

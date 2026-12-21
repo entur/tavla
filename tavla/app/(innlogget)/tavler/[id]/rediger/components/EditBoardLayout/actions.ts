@@ -9,9 +9,7 @@ import { isValidLayoutConfiguration } from './utils'
 import { type LayoutValue, layoutSchema } from './validation'
 
 export type LayoutState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveLayout(
     bid: string,

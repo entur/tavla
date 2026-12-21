@@ -42,10 +42,7 @@ function toGeoCoordinate(coordinates: [number, number]): GeoCoordinate {
 }
 
 export type TypeOfPlace =
-    | 'stop_place'
-    | 'address'
-    | 'other'
-    | 'current_position'
+    'stop_place' | 'address' | 'other' | 'current_position'
 
 export type Place = {
     id: string

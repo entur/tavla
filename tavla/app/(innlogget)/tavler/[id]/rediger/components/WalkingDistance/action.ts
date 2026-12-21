@@ -11,9 +11,7 @@ import { getTileWithWalkingDistance } from '../AddStopPlace/utils'
 import { locationSchema } from './validation'
 
 export type FormState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 function isSameLocation(a: LocationDB | undefined, b: LocationDB | undefined) {
     if (!a && !b) return true

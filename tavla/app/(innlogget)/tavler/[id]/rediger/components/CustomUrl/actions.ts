@@ -10,9 +10,7 @@ import { logToGcp } from 'src/utils/logging'
 import { customUrlSchema } from './validation'
 
 export type FormState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveCustomUrl(
     bid: BoardDB['id'],
