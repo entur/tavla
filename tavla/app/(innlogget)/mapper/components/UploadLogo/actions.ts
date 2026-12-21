@@ -5,11 +5,10 @@ import { updateBoardsInFolder } from 'app/_utils/updateBoardsInFolder'
 import { getConfig, userCanEditFolder } from 'app/(innlogget)/utils/firebase'
 import { getFormFeedbackForError } from 'app/(innlogget)/utils/forms'
 import { handleError } from 'app/(innlogget)/utils/handleError'
-import { FieldValue } from 'firebase-admin/firestore'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { adminStorage } from 'src/firebaseAdmin'
-import { updateFolder } from 'src/firestore'
+import { clearFolderLogo, updateFolder } from 'src/firestore/folders'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { logToGcp } from 'src/utils/logging'
 import { getFilename } from './utils'
@@ -39,7 +38,7 @@ export async function remove(
 
         await Promise.all([
             logoFile.delete(),
-            updateFolder(folderid, { logo: FieldValue.delete() }),
+            updateFolder(folderid, { logo: clearFolderLogo() }),
         ])
         await updateBoardsInFolder(folderid)
         revalidatePath('/')

@@ -3,11 +3,10 @@ import * as Sentry from '@sentry/nextjs'
 import type { Folder } from 'app/(innlogget)/utils/types'
 import { isEmpty } from 'lodash'
 import { redirect } from 'next/navigation'
-import { adminDb } from 'src/firebaseAdmin'
-import { getFolder } from 'src/firestore'
 import { getBoards } from 'src/firestore/boards'
+import { getFolder, getFoldersByOwner } from 'src/firestore/folders'
 import type { BoardDB } from 'src/types/db-types/boards'
-import { type FolderDB, FolderDBSchema } from 'src/types/db-types/folders'
+import type { FolderDB } from 'src/types/db-types/folders'
 import type { UserDB } from 'src/types/db-types/users'
 import { logToGcp } from 'src/utils/logging'
 import { FIREBASE_DEV_CONFIG, FIREBASE_PRD_CONFIG } from './utils/constants'
@@ -57,37 +56,7 @@ export async function getFoldersForUser(): Promise<Folder[]> {
     if (!user) return redirect('/')
 
     try {
-        const owner = adminDb()
-            .collection('folders')
-            .where('owners', 'array-contains', user.uid)
-            .get()
-
-        const queries = await Promise.all([owner])
-        const folders = queries
-            .flatMap((query) => query.docs)
-            .map((folderDocument) => {
-                const folderData = {
-                    ...folderDocument.data(),
-                    id: folderDocument.id,
-                }
-                const parsedFolder = FolderDBSchema.safeParse(folderData)
-
-                if (!parsedFolder.success) {
-                    Sentry.captureMessage(
-                        'Folder data validation failed in getFoldersForUser',
-                        {
-                            level: 'warning',
-                            extra: {
-                                error: parsedFolder.error.flatten(),
-                                folderId: folderDocument.id,
-                            },
-                        },
-                    )
-                    return folderData as FolderDB
-                }
-
-                return parsedFolder.data
-            })
+        const folders = await getFoldersByOwner(user.uid)
 
         // Get all boards-IDS for all folders
         const allBoardIds = folders

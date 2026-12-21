@@ -1,13 +1,14 @@
 import 'server-only'
 import * as Sentry from '@sentry/nextjs'
 import { adminAuth, adminDb } from 'src/firebaseAdmin'
+import { removeBoardIdFromUser } from 'src/firestore'
+import { deleteBoardDoc, getBoard } from 'src/firestore/boards'
 import {
+    deleteFolderDoc,
     getFolderForBoard,
     removeBoardIdFromFolder,
-    removeBoardIdFromUser,
     removeOwnerFromFolder,
-} from 'src/firestore'
-import { deleteBoardDoc, getBoard } from 'src/firestore/boards'
+} from 'src/firestore/folders'
 import type { BoardDB } from 'src/types/db-types/boards'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { type UserDB, UserDBSchema } from 'src/types/db-types/users'
@@ -117,7 +118,7 @@ export async function deleteFolder(folderid: FolderDB['id']) {
     const access = await userCanEditFolder(folderid)
     if (!access) throw 'auth/operation-not-allowed'
     await deleteFolderBoards(folderid)
-    await adminDb().collection('folders').doc(folderid).delete()
+    await deleteFolderDoc(folderid)
 }
 
 export async function userCanEditFolder(folderid: FolderDB['id']) {
