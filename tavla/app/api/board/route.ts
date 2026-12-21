@@ -1,7 +1,7 @@
 import * as Sentry from '@sentry/nextjs'
 import { type NextRequest, NextResponse } from 'next/server'
-import { getFolderForBoard } from 'src/firestore'
 import { getBoard, getBoardByCustomUrl } from 'src/firestore/boards'
+import { getFolderForBoard } from 'src/firestore/folders'
 import type { BoardDB } from 'src/types/db-types/boards'
 import { logToGcp } from 'src/utils/logging'
 
