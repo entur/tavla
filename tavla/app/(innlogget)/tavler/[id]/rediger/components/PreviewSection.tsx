@@ -9,8 +9,8 @@ import { useId, useState } from 'react'
 import { Preview, type ScreenSize } from './Preview'
 
 const SCREEN_SIZES = {
-    hd: { label: 'HD', size: { width: 1280, height: 720 } },
     fullHd: { label: 'Full HD', size: { width: 1920, height: 1080 } },
+    hd: { label: 'HD', size: { width: 1280, height: 720 } },
     '4k': { label: '4K', size: { width: 3840, height: 2160 } },
     '4:3': { label: '4:3', size: { width: 1024, height: 768 } },
     ultrawide: { label: 'Ultrabred', size: { width: 2560, height: 1080 } },
