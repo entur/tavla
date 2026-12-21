@@ -8,9 +8,7 @@ import { logToGcp } from 'utils/logging'
 import { type ElementsValue, elementsSchema } from './validation'
 
 export type ElementsState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveElements(
     bid: string,

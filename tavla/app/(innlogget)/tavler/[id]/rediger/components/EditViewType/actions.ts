@@ -8,9 +8,7 @@ import { logToGcp } from 'utils/logging'
 import { type ViewTypeValue, viewTypeSchema } from './validation'
 
 export type ViewTypeState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveViewType(
     bid: string,
