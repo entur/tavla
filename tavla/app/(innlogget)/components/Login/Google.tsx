@@ -16,7 +16,7 @@ import {
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
-import { getClientApp } from 'src/utils/firebase'
+import { getClientApp } from 'src/utils/firebaseClient'
 import { logToGcp } from 'utils/logging'
 import { claimBoardForUser, create, login } from './actions'
 

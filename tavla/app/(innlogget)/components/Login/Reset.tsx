@@ -13,7 +13,7 @@ import { FirebaseError } from 'firebase/app'
 import { getAuth, sendPasswordResetEmail } from 'firebase/auth'
 import Image from 'next/image'
 import { useActionState } from 'react'
-import { getClientApp } from 'src/utils/firebase'
+import { getClientApp } from 'src/utils/firebaseClient'
 
 function Reset() {
     const submit = async (

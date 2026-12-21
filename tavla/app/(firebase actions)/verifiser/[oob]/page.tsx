@@ -4,7 +4,7 @@ import { FirebaseError } from 'firebase/app'
 import { applyActionCode, getAuth } from 'firebase/auth'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getClientApp } from 'src/utils/firebase'
+import { getClientApp } from 'src/utils/firebaseClient'
 
 export const metadata: Metadata = {
     title: 'Verifiser e-post | Entur Tavla - Sanntidsskjerm og avgangstavle for offentlig transport',
