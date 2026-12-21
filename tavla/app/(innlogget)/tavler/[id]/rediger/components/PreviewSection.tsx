@@ -1,28 +1,26 @@
 'use client'
-import { IconButton } from '@entur/button'
-import { Dropdown, type NormalizedDropdownItemType } from '@entur/dropdown'
-import { SegmentedControl } from '@entur/form'
-import { ValidationInfoIcon } from '@entur/icons'
-import { Tooltip } from '@entur/tooltip'
+import { ChoiceChip, ChoiceChipGroup } from '@entur/chip'
+import { BaseExpand, ExpandArrow } from '@entur/expand'
+import { DesktopIcon } from '@entur/icons'
+import { Heading5 } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Preview, type ScreenSize } from './Preview'
 
-const SCREEN_SIZES: NormalizedDropdownItemType<ScreenSize>[] = [
-    { label: 'HD (1280 × 720)', value: { width: 1280, height: 720 } },
-    { label: 'Full HD (1920 × 1080)', value: { width: 1920, height: 1080 } },
-    { label: '4K (3840 × 2160)', value: { width: 3840, height: 2160 } },
-    { label: '4:3 (1024 × 768)', value: { width: 1024, height: 768 } },
-    { label: 'Ultrabred (2560 × 1080)', value: { width: 2560, height: 1080 } },
-]
+const SCREEN_SIZES = {
+    hd: { label: 'HD', size: { width: 1280, height: 720 } },
+    fullHd: { label: 'Full HD', size: { width: 1920, height: 1080 } },
+    '4k': { label: '4K', size: { width: 3840, height: 2160 } },
+    '4:3': { label: '4:3', size: { width: 1024, height: 768 } },
+    ultrawide: { label: 'Ultrabred', size: { width: 2560, height: 1080 } },
+} satisfies Record<string, { label: string; size: ScreenSize }>
 
-const DEFAULT_SCREEN_SIZE =
-    SCREEN_SIZES[1] as NormalizedDropdownItemType<ScreenSize>
+type ScreenSizeKey = keyof typeof SCREEN_SIZES
 
-const HELP_TEXT = 'Skjermstørrelse og retning gjelder kun forhåndsvisningen.'
+const VIEW_MODES = ['Liggende', 'Stående'] as const
 
-type ViewMode = 'Liggende' | 'Stående'
+type ViewMode = (typeof VIEW_MODES)[number]
 
 export function PreviewSection({
     boardLink,
@@ -34,64 +32,98 @@ export function PreviewSection({
     trackingLocation: EventProps<'view_mode_changed'>['location']
 }) {
     const [viewMode, setViewMode] = useState<ViewMode>('Liggende')
-    const [screenSize, setScreenSize] =
-        useState<NormalizedDropdownItemType<ScreenSize>>(DEFAULT_SCREEN_SIZE)
+    const [screenSize, setScreenSize] = useState<ScreenSizeKey>('fullHd')
     const { capture } = usePosthogTracking()
-
-    const { width, height } = screenSize.value
-    const screen =
-        viewMode === 'Stående'
-            ? {
-                  width: Math.min(width, height),
-                  height: Math.max(width, height),
-              }
-            : {
-                  width: Math.max(width, height),
-                  height: Math.min(width, height),
-              }
+    const headingId = useId()
+    const settingsId = useId()
+    const [settingsOpen, setSettingsOpen] = useState(false)
+    const screen = orient(SCREEN_SIZES[screenSize].size, viewMode)
 
     return (
         <div className="flex flex-col gap-4">
             {breadcrumbs}
-            <div className="flex flex-wrap items-end justify-between gap-4">
-                <div className="flex items-center gap-2">
-                    <Dropdown
-                        items={SCREEN_SIZES}
-                        label="Skjermstørrelse"
-                        selectedItem={screenSize}
-                        onChange={(item) => {
-                            if (item) setScreenSize(item)
-                        }}
-                        className="w-64"
-                    />
-                    <Tooltip content={HELP_TEXT} placement="top">
-                        <IconButton aria-label={HELP_TEXT}>
-                            <ValidationInfoIcon aria-hidden />
-                        </IconButton>
-                    </Tooltip>
+            <section
+                aria-labelledby={headingId}
+                className="flex flex-col gap-4 p-4 bg-secondary rounded h-[70vh] min-w-0"
+            >
+                <Heading5 margin="none" as="h2" id={headingId}>
+                    <button
+                        type="button"
+                        className="flex items-center gap-2"
+                        aria-expanded={settingsOpen}
+                        aria-controls={settingsId}
+                        onClick={() => setSettingsOpen((prev) => !prev)}
+                    >
+                        <DesktopIcon aria-hidden />
+                        Se hvordan tavla kan se ut på ulike skjermer
+                        <ExpandArrow open={settingsOpen} />
+                    </button>
+                </Heading5>
+                <BaseExpand open={settingsOpen} id={settingsId}>
+                    <div className="flex items-start gap-8">
+                        <div className="min-w-0 flex-1">
+                            <ChoiceChipGroup
+                                name="preview-screen-size"
+                                label="Skjermstørrelse"
+                                value={screenSize}
+                                onChange={(e) =>
+                                    setScreenSize(
+                                        e.target.value as ScreenSizeKey,
+                                    )
+                                }
+                            >
+                                {Object.entries(SCREEN_SIZES).map(
+                                    ([key, { label, size }]) => (
+                                        <ChoiceChip
+                                            size="small"
+                                            key={key}
+                                            value={key}
+                                        >
+                                            {`${label} (${size.width} × ${size.height})`}
+                                        </ChoiceChip>
+                                    ),
+                                )}
+                            </ChoiceChipGroup>
+                        </div>
+                        <div className="shrink-0">
+                            <ChoiceChipGroup
+                                name="preview-view-mode"
+                                label="Retning"
+                                value={viewMode}
+                                onChange={(e) => {
+                                    const mode = e.target.value as ViewMode
+                                    capture('view_mode_changed', {
+                                        location: trackingLocation,
+                                        value: mode,
+                                    })
+                                    setViewMode(mode)
+                                }}
+                            >
+                                {VIEW_MODES.map((mode) => (
+                                    <ChoiceChip
+                                        size="small"
+                                        key={mode}
+                                        value={mode}
+                                    >
+                                        {mode}
+                                    </ChoiceChip>
+                                ))}
+                            </ChoiceChipGroup>
+                        </div>
+                    </div>
+                </BaseExpand>
+                <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center">
+                    <Preview boardLink={boardLink} screen={screen} />
                 </div>
-                <SegmentedControl
-                    value={viewMode}
-                    onChange={(value) => {
-                        const mode = value as ViewMode
-                        capture('view_mode_changed', {
-                            location: trackingLocation,
-                            value: mode,
-                        })
-                        setViewMode(mode)
-                    }}
-                >
-                    <SegmentedControl.Item value="Liggende">
-                        Liggende
-                    </SegmentedControl.Item>
-                    <SegmentedControl.Item value="Stående">
-                        Stående
-                    </SegmentedControl.Item>
-                </SegmentedControl>
-            </div>
-            <section className="flex flex-col items-center justify-center p-2 bg-secondary rounded h-[70vh] min-w-0">
-                <Preview boardLink={boardLink} screen={screen} />
             </section>
         </div>
     )
+}
+
+function orient({ width, height }: ScreenSize, viewMode: ViewMode) {
+    const long = Math.max(width, height)
+    const short = Math.min(width, height)
+    return viewMode === 'Stående'
+        ? { width: short, height: long }
+        : { width: long, height: short }
 }
