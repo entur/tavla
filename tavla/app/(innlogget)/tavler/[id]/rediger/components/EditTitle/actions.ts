@@ -8,9 +8,7 @@ import { logToGcp } from 'src/utils/logging'
 import { boardTitleSchema } from './validation'
 
 export type FormState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveBoardTitle(
     bid: string,

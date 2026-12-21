@@ -11,9 +11,7 @@ import { logToGcp } from 'src/utils/logging'
 import { resolveLayout } from '../EditBoardLayout/utils'
 
 export type DeleteTileState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function deleteTile(
     boardId: string,
@@ -96,9 +94,7 @@ export async function deleteTile(
 }
 
 export type SaveTileOrderState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveUpdatedTileOrder(
     boardId: string,
