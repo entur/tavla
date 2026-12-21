@@ -7,9 +7,9 @@ import {
 import { handleError } from 'app/(innlogget)/utils/handleError'
 import { getUserFromSessionCookie } from 'app/(innlogget)/utils/server'
 import { redirect } from 'next/navigation'
-import { addBoardIdToUser } from 'src/firestore'
 import { createBoard } from 'src/firestore/boards'
 import { addBoardIdToFolder } from 'src/firestore/folders'
+import { addBoardIdToUser } from 'src/firestore/users'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { logToGcp } from 'src/utils/logging'
 

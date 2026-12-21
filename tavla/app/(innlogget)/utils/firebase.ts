@@ -1,7 +1,6 @@
 import 'server-only'
 import * as Sentry from '@sentry/nextjs'
 import { adminAuth, adminDb } from 'src/firebaseAdmin'
-import { removeBoardIdFromUser } from 'src/firestore'
 import { deleteBoardDoc, getBoard } from 'src/firestore/boards'
 import {
     deleteFolderDoc,
@@ -9,9 +8,14 @@ import {
     removeBoardIdFromFolder,
     removeOwnerFromFolder,
 } from 'src/firestore/folders'
+import {
+    deleteUserDoc,
+    getUser,
+    removeBoardIdFromUser,
+} from 'src/firestore/users'
 import type { BoardDB } from 'src/types/db-types/boards'
 import type { FolderDB } from 'src/types/db-types/folders'
-import { type UserDB, UserDBSchema } from 'src/types/db-types/users'
+import type { UserDB } from 'src/types/db-types/users'
 import { logToGcp } from 'src/utils/logging'
 import { getBoardsForFolder, getFolderIfUserHasAccess } from '../actions'
 import { getUserFromSessionCookie } from './server'
@@ -45,27 +49,7 @@ export async function revokeUserTokenOnLogout() {
 export async function getUserWithBoardIds(): Promise<UserDB | null> {
     const user = await getUserFromSessionCookie()
     if (!user) return null
-    const userDoc = await adminDb().collection('users').doc(user.uid).get()
-    const userData = {
-        uid: userDoc.id,
-        ...userDoc.data(),
-    }
-    const parsedUser = UserDBSchema.safeParse(userData)
-    if (!parsedUser.success) {
-        logToGcp('warning', 'user data validation failed', {
-            type: 'server-action',
-            action: 'getUserWithBoardIds',
-            errorMessage: parsedUser.error.message,
-        })
-        Sentry.captureMessage('User data validation failed', {
-            level: 'warning',
-            extra: {
-                error: parsedUser.error,
-            },
-        })
-        return null
-    }
-    return parsedUser.data
+    return getUser(user.uid)
 }
 
 export async function userCanEditBoard(bid?: BoardDB['id']) {
@@ -210,7 +194,7 @@ export async function deleteUserFromFirestore() {
         return
     }
     try {
-        await adminDb().collection('users').doc(user.uid).delete()
+        await deleteUserDoc(user.uid)
     } catch (error) {
         logToGcp('error', 'deleting user from firestore failed', {
             type: 'server-action',
