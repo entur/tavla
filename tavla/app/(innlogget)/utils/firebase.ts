@@ -1,6 +1,6 @@
 import 'server-only'
 import * as Sentry from '@sentry/nextjs'
-import { adminAuth, adminDb } from 'src/firebaseAdmin'
+import { adminAuth } from 'src/firebaseAdmin'
 import { deleteBoardDoc, getBoard } from 'src/firestore/boards'
 import {
     deleteFolderDoc,
@@ -19,11 +19,6 @@ import type { UserDB } from 'src/types/db-types/users'
 import { logToGcp } from 'src/utils/logging'
 import { getBoardsForFolder, getFolderIfUserHasAccess } from '../actions'
 import { getUserFromSessionCookie } from './server'
-
-export async function getConfig() {
-    const doc = await adminDb().collection('config').doc('env').get()
-    return doc.data() as { bucket: string }
-}
 
 export async function verifySession(session?: string) {
     if (!session) return null
