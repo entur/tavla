@@ -9,9 +9,7 @@ import { logToGcp } from 'src/utils/logging'
 import { infoMessageSchema } from './validation'
 
 export type InfoMessageState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveInfoMessage(
     bid: string,

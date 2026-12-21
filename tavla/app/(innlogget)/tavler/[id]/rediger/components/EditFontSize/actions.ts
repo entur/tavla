@@ -8,9 +8,7 @@ import { logToGcp } from 'utils/logging'
 import { type FontSizeValue, fontSizeSchema } from './validation'
 
 export type FontSizeState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveFontSize(
     bid: string,

@@ -8,9 +8,7 @@ import { logToGcp } from 'utils/logging'
 import { type ThemeValue, themeSchema } from './validation'
 
 export type ThemeState =
-    | { status: 'success' }
-    | { status: 'error'; message: string }
-    | null
+    { status: 'success' } | { status: 'error'; message: string } | null
 
 export async function saveTheme(
     bid: string,
