@@ -1,4 +1,5 @@
 import type { LoginPage } from 'app/(innlogget)/components/Login/types'
+import type { ScreenSizeKey } from 'app/(innlogget)/tavler/[id]/rediger/components/PreviewSection'
 import type { TypeOfPlace } from 'app/(innlogget)/utils/fetch'
 
 export const LOCATIONS = {
@@ -392,6 +393,18 @@ export type EventMap = {
         typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
     > & {
         value: 'Liggende' | 'Stående'
+    }
+
+    preview_settings_toggled: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    > & {
+        action: 'opened' | 'closed'
+    }
+
+    preview_screen_size_changed: WithLocation<
+        typeof LOCATIONS.EditBoardPage | typeof LOCATIONS.EditBoardWithoutUser
+    > & {
+        value: ScreenSizeKey
     }
 
     /* Ny feature-varsel */

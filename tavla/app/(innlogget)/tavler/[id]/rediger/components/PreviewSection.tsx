@@ -16,7 +16,7 @@ const SCREEN_SIZES = {
     ultrawide: { label: 'Ultrabred', size: { width: 2560, height: 1080 } },
 } satisfies Record<string, { label: string; size: ScreenSize }>
 
-type ScreenSizeKey = keyof typeof SCREEN_SIZES
+export type ScreenSizeKey = keyof typeof SCREEN_SIZES
 
 const VIEW_MODES = ['Liggende', 'Stående'] as const
 
@@ -52,7 +52,13 @@ export function PreviewSection({
                         className="flex items-center gap-2"
                         aria-expanded={settingsOpen}
                         aria-controls={settingsId}
-                        onClick={() => setSettingsOpen((prev) => !prev)}
+                        onClick={() => {
+                            capture('preview_settings_toggled', {
+                                location: trackingLocation,
+                                action: settingsOpen ? 'closed' : 'opened',
+                            })
+                            setSettingsOpen(!settingsOpen)
+                        }}
                     >
                         <DesktopIcon aria-hidden />
                         Se hvordan tavla kan se ut på ulike skjermer
@@ -66,11 +72,14 @@ export function PreviewSection({
                                 name="preview-screen-size"
                                 label="Skjermstørrelse"
                                 value={screenSize}
-                                onChange={(e) =>
-                                    setScreenSize(
-                                        e.target.value as ScreenSizeKey,
-                                    )
-                                }
+                                onChange={(e) => {
+                                    const size = e.target.value as ScreenSizeKey
+                                    capture('preview_screen_size_changed', {
+                                        location: trackingLocation,
+                                        value: size,
+                                    })
+                                    setScreenSize(size)
+                                }}
                             >
                                 {Object.entries(SCREEN_SIZES).map(
                                     ([key, { label, size }]) => (
