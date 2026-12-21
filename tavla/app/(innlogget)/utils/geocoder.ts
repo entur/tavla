@@ -1,10 +1,5 @@
 export type GeoLayer =
-    | 'address'
-    | 'street'
-    | 'stopPlace'
-    | 'groupOfStopPlaces'
-    | 'poi'
-    | 'place'
+    'address' | 'street' | 'stopPlace' | 'groupOfStopPlaces' | 'poi' | 'place'
 
 export type GeoProperties = {
     id?: string
