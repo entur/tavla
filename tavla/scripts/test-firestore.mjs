@@ -1,3 +1,6 @@
+// Runs the Firestore integration tests against their own emulator on a free port,
+// so they never collide with dev:persist (8080). The Firebase CLI has no --port
+// flag, so we write a copy of firebase.json with the port and start it via emulators:exec.
 import { execFileSync, spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'

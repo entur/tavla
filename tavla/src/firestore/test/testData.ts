@@ -8,7 +8,7 @@ import type { UserDB } from 'src/types/db-types/users'
  * @param overrides - Fields to override on the default board. Pass `id` to choose the document id.
  * @returns The board as stored, including its id.
  */
-export async function seedBoard(
+export async function createTestBoard(
     overrides: Partial<BoardDB> = {},
 ): Promise<BoardDB> {
     const { id, ...rest } = overrides
@@ -30,7 +30,7 @@ export async function seedBoard(
  * @param overrides - Fields to override on the default folder. Pass `id` to choose the document id.
  * @returns The folder as stored, including its id.
  */
-export async function seedFolder(
+export async function createTestFolder(
     overrides: Partial<FolderDB> = {},
 ): Promise<FolderDB> {
     const { id, ...rest } = overrides
@@ -53,7 +53,7 @@ export async function seedFolder(
  * @param overrides - Fields to store on the user document.
  * @returns The user as stored, including its uid.
  */
-export async function seedUser(
+export async function createTestUser(
     uid: string,
     overrides: Omit<Partial<UserDB>, 'uid'> = {},
 ): Promise<UserDB> {
@@ -67,7 +67,7 @@ export async function seedUser(
  * @param data - The config to store.
  * @returns The stored config.
  */
-export async function seedConfig(data: { bucket: string }) {
+export async function createTestConfig(data: { bucket: string }) {
     await adminDb().collection('config').doc('env').set(data)
     return data
 }
@@ -79,7 +79,7 @@ export async function seedConfig(data: { bucket: string }) {
  * @param data - The raw document data.
  * @returns Nothing.
  */
-export async function seedRaw(
+export async function createRawTestDoc(
     collection: string,
     id: string,
     data: Record<string, unknown>,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readRaw, seedRaw, seedUser } from './test/seed'
+import { createRawTestDoc, createTestUser, readRaw } from './test/testData'
 import {
     addBoardIdToUser,
     createUser,
@@ -10,7 +10,7 @@ import {
 
 describe('getUser', () => {
     it('returns a valid user', async () => {
-        await seedUser('user-1', { owner: ['board-1'] })
+        await createTestUser('user-1', { owner: ['board-1'] })
 
         expect(await getUser('user-1')).toEqual({
             uid: 'user-1',
@@ -23,7 +23,7 @@ describe('getUser', () => {
     })
 
     it('returns null when the user data is invalid', async () => {
-        await seedRaw('users', 'user-1', { owner: 'not-an-array' })
+        await createRawTestDoc('users', 'user-1', { owner: 'not-an-array' })
 
         expect(await getUser('user-1')).toBeNull()
     })
@@ -37,7 +37,7 @@ describe('createUser', () => {
     })
 
     it('rejects when the user already exists', async () => {
-        await seedUser('user-1')
+        await createTestUser('user-1')
 
         await expect(createUser('user-1')).rejects.toThrow()
     })
@@ -45,7 +45,7 @@ describe('createUser', () => {
 
 describe('addBoardIdToUser', () => {
     it('adds the board id without duplicates', async () => {
-        await seedUser('user-1', { owner: ['board-1'] })
+        await createTestUser('user-1', { owner: ['board-1'] })
 
         await addBoardIdToUser('user-1', 'board-2')
         await addBoardIdToUser('user-1', 'board-2')
@@ -58,7 +58,7 @@ describe('addBoardIdToUser', () => {
 
 describe('removeBoardIdFromUser', () => {
     it('removes the board id', async () => {
-        await seedUser('user-1', { owner: ['board-1', 'board-2'] })
+        await createTestUser('user-1', { owner: ['board-1', 'board-2'] })
 
         await removeBoardIdFromUser('user-1', 'board-1')
 
@@ -70,7 +70,7 @@ describe('removeBoardIdFromUser', () => {
 
 describe('deleteUserDoc', () => {
     it('deletes the user document', async () => {
-        await seedUser('user-1')
+        await createTestUser('user-1')
 
         await deleteUserDoc('user-1')
 
