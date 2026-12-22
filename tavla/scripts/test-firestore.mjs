@@ -5,7 +5,7 @@ import { execFileSync, spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const PROJECT_ID = 'ent-tavla-dev'
+const PROJECT_ID = 'demo-tavla-test'
 const root = path.join(import.meta.dirname, '..')
 
 const ports = JSON.parse(
