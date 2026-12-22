@@ -1,10 +1,10 @@
 'use server'
 import * as Sentry from '@sentry/nextjs'
 import { userCanEditBoard } from 'app/(innlogget)/utils/firebase'
-import { FieldValue } from 'firebase-admin/firestore'
+import type { FieldValue } from 'firebase-admin/firestore'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { getBoard, updateBoard } from 'src/firestore'
+import { addTilesToBoard, getBoard, updateBoard } from 'src/firestore/boards'
 import type {
     BoardDB,
     BoardLayout,
@@ -47,7 +47,7 @@ async function addTiles(bid: BoardDB['id'], tiles: BoardTileDB[]) {
             transportPalette?: TransportPalette
             layout?: BoardLayout
         } = {
-            tiles: FieldValue.arrayUnion(...tiles.map(omitUndefinedValues)),
+            tiles: addTilesToBoard(tiles.map(omitUndefinedValues)),
             isCombinedTiles: currentBoard?.isCombinedTiles || false,
         }
 

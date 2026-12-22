@@ -1,5 +1,5 @@
 'use server'
-import { createBoard } from 'src/firestore'
+import { createBoard } from 'src/firestore/boards'
 import { logToGcp } from 'src/utils/logging'
 
 export async function createDraftBoard(): Promise<string> {

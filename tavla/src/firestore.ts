@@ -1,60 +1,9 @@
 import * as Sentry from '@sentry/nextjs'
 import { FieldValue } from 'firebase-admin/firestore'
-import { type BoardDB, BoardDBSchema } from 'src/types/db-types/boards'
+import type { BoardDB } from 'src/types/db-types/boards'
 import { type FolderDB, FolderDBSchema } from 'src/types/db-types/folders'
 import { logToGcp } from 'utils/logging'
 import { adminDb } from './firebaseAdmin'
-
-export async function getBoard(bid: BoardDB['id']) {
-    try {
-        const board = await adminDb().collection('boards').doc(bid).get()
-        if (!board.exists) {
-            return undefined
-        }
-        const boardData = {
-            id: board.id,
-            ...board.data(),
-        }
-        const parsedBoard = BoardDBSchema.safeParse(boardData)
-        if (!parsedBoard.success) {
-            logToGcp('warning', 'board data validation failed', {
-                type: 'firestore',
-                bid,
-                errorMessage: parsedBoard.error.message,
-            })
-            Sentry.captureMessage(
-                'Board data validation failed for board ' + bid,
-                {
-                    level: 'warning',
-                    extra: {
-                        error: parsedBoard.error,
-                    },
-                },
-            )
-            return boardData as BoardDB
-        }
-        return parsedBoard.data
-    } catch (error) {
-        logToGcp('error', 'fetching board from firebase failed', {
-            type: 'firestore',
-            bid,
-            errorName: error instanceof Error ? error.name : undefined,
-            errorMessage:
-                error instanceof Error ? error.message : String(error),
-        })
-        Sentry.captureException(error, {
-            level: 'error',
-            extra: {
-                boardId: bid,
-                operation: 'getBoard',
-            },
-        })
-        throw new Error(
-            `Failed to fetch board ${bid}: ${error instanceof Error ? error.message : 'Unknown error'}`,
-            { cause: error },
-        )
-    }
-}
 
 export async function getFolder(folderid: FolderDB['id']) {
     try {
@@ -102,83 +51,6 @@ export async function getFolder(folderid: FolderDB['id']) {
         })
         throw new Error(
             `Failed to fetch folder ${folderid}: ${error instanceof Error ? error.message : 'Unknown error'}`,
-            { cause: error },
-        )
-    }
-}
-
-export async function updateBoard(
-    bid: BoardDB['id'],
-    data: Record<string, unknown>,
-) {
-    await adminDb()
-        .collection('boards')
-        .doc(bid)
-        .update({ ...data, 'meta.dateModified': Date.now() })
-}
-
-export async function createBoard(boardData: Omit<BoardDB, 'id'>) {
-    const now = Date.now()
-    return adminDb()
-        .collection('boards')
-        .add({
-            ...boardData,
-            meta: {
-                ...boardData.meta,
-                created: now,
-                dateModified: now,
-            },
-        })
-}
-
-export async function getBoardByCustomUrl(customUrl: string) {
-    try {
-        const query = await adminDb()
-            .collection('boards')
-            .where('customUrl', '==', customUrl)
-            .get()
-        if (query.empty || !query.docs[0]) return null
-
-        const boardData = {
-            id: query.docs[0].id,
-            ...query.docs[0].data(),
-        }
-        const parsedBoard = BoardDBSchema.safeParse(boardData)
-        if (!parsedBoard.success) {
-            logToGcp('warning', 'board data validation failed', {
-                type: 'firestore',
-                bid: boardData.id,
-                errorMessage: parsedBoard.error.message,
-            })
-            Sentry.captureMessage(
-                'Board data validation failed for board ' + boardData.id,
-                {
-                    level: 'warning',
-                    extra: {
-                        error: parsedBoard.error,
-                    },
-                },
-            )
-            return boardData as BoardDB
-        }
-        return parsedBoard.data
-    } catch (error) {
-        logToGcp('error', 'fetching board by custom url from firebase failed', {
-            type: 'firestore',
-            errorName: error instanceof Error ? error.name : undefined,
-            errorMessage:
-                error instanceof Error ? error.message : String(error),
-            context: { customUrl },
-        })
-        Sentry.captureException(error, {
-            level: 'error',
-            extra: {
-                customUrl,
-                operation: 'getBoardByCustomUrl',
-            },
-        })
-        throw new Error(
-            `Failed to fetch board by custom URL ${customUrl}: ${error instanceof Error ? error.message : 'Unknown error'}`,
             { cause: error },
         )
     }

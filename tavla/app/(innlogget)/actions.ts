@@ -1,12 +1,12 @@
 'use server'
 import * as Sentry from '@sentry/nextjs'
 import type { Folder } from 'app/(innlogget)/utils/types'
-import { FieldPath } from 'firebase-admin/firestore'
-import { chunk, isEmpty } from 'lodash'
+import { isEmpty } from 'lodash'
 import { redirect } from 'next/navigation'
 import { adminDb } from 'src/firebaseAdmin'
 import { getFolder } from 'src/firestore'
-import { type BoardDB, BoardDBSchema } from 'src/types/db-types/boards'
+import { getBoards } from 'src/firestore/boards'
+import type { BoardDB } from 'src/types/db-types/boards'
 import { type FolderDB, FolderDBSchema } from 'src/types/db-types/folders'
 import type { UserDB } from 'src/types/db-types/users'
 import { logToGcp } from 'src/utils/logging'
@@ -152,115 +152,7 @@ export async function getBoardsForFolder(folderid: FolderDB['id']) {
     const boards = folder.boards
     if (isEmpty(boards)) return []
 
-    const batchedBoardIDs = chunk(boards, 20)
-
-    try {
-        const boardQueries = batchedBoardIDs.map((batch) =>
-            adminDb()
-                .collection('boards')
-                .where(FieldPath.documentId(), 'in', batch)
-                .get(),
-        )
-
-        const boardRefs = await Promise.all(boardQueries)
-
-        return boardRefs.flatMap((ref) =>
-            ref.docs.map((doc) => {
-                const boardData = { id: doc.id, ...doc.data() }
-                const parsedBoard = BoardDBSchema.safeParse(boardData)
-
-                if (!parsedBoard.success) {
-                    Sentry.captureMessage(
-                        'Board data validation failed in getBoardsForFolder',
-                        {
-                            level: 'warning',
-                            extra: {
-                                error: parsedBoard.error.flatten(),
-                                boardId: doc.id,
-                                folderID: folderid,
-                            },
-                        },
-                    )
-                    return boardData as BoardDB
-                }
-
-                return parsedBoard.data
-            }),
-        )
-    } catch (error) {
-        logToGcp('error', 'action failed: getBoardsForFolder', {
-            type: 'server-action',
-            action: 'getBoardsForFolder',
-            folderId: folderid,
-            errorName: error instanceof Error ? error.name : undefined,
-            errorMessage:
-                error instanceof Error ? error.message : String(error),
-        })
-        Sentry.captureMessage(
-            'Error while fetching boards for folder with folderID ' + folderid,
-        )
-        throw error
-    }
-}
-
-export async function getBoards(ids?: BoardDB['id'][]) {
-    logToGcp('info', 'action invoked: getBoards', {
-        type: 'server-action',
-        action: 'getBoards',
-    })
-    if (!ids) return []
-
-    const batches = chunk(ids, 20)
-    try {
-        const queries = batches.map((batch) =>
-            adminDb()
-                .collection('boards')
-                .where(FieldPath.documentId(), 'in', batch)
-                .get(),
-        )
-
-        const refs = await Promise.all(queries)
-        return refs.flatMap((ref) =>
-            ref.docs.map((doc) => {
-                const boardData = { id: doc.id, ...doc.data() }
-                const parsedBoard = BoardDBSchema.safeParse(boardData)
-
-                if (!parsedBoard.success) {
-                    logToGcp('warning', 'board data validation failed', {
-                        type: 'server-action',
-                        action: 'getBoards',
-                        bid: doc.id,
-                        errorMessage: parsedBoard.error.message,
-                    })
-
-                    Sentry.captureMessage(
-                        'Board data validation failed in getBoards',
-                        {
-                            level: 'warning',
-                            extra: {
-                                error: parsedBoard.error.message,
-                                boardId: doc.id,
-                            },
-                        },
-                    )
-                    return boardData as BoardDB
-                }
-
-                return parsedBoard.data
-            }),
-        )
-    } catch (error) {
-        logToGcp('error', 'action failed: getBoards', {
-            type: 'server-action',
-            action: 'getBoards',
-            errorName: error instanceof Error ? error.name : undefined,
-            errorMessage:
-                error instanceof Error ? error.message : String(error),
-            context: { ids: (ids ?? []).join(',') },
-        })
-        Sentry.captureMessage('Error while fetching list of boards: ' + ids)
-        throw error
-    }
+    return getBoards(boards)
 }
 
 export async function getPrivateBoardsForUser(folders: FolderDB[]) {

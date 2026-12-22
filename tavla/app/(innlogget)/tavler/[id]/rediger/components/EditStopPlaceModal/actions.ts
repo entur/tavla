@@ -1,10 +1,9 @@
 'use server'
 import * as Sentry from '@sentry/nextjs'
 import { userCanEditBoard } from 'app/(innlogget)/utils/firebase'
-import { FieldValue } from 'firebase-admin/firestore'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { getBoard, updateBoard } from 'src/firestore'
+import { addTilesToBoard, getBoard, updateBoard } from 'src/firestore/boards'
 import {
     type BoardDB,
     type BoardTileDB,
@@ -53,7 +52,7 @@ export async function saveTile(
         const board = await getBoard(bid)
         const existingTile = board?.tiles.find((t) => t.uuid === tile.uuid)
         if (!existingTile) {
-            await updateBoard(bid, { tiles: FieldValue.arrayUnion(tile) })
+            await updateBoard(bid, { tiles: addTilesToBoard([tile]) })
             revalidatePath(`/tavler/${bid}/rediger`)
             revalidatePath(`/lag-tavle/${bid}`)
             return { status: 'success' }

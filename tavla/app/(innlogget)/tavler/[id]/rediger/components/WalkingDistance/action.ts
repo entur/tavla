@@ -1,10 +1,9 @@
 'use server'
 import * as Sentry from '@sentry/nextjs'
 import { userCanEditBoard } from 'app/(innlogget)/utils/firebase'
-import { FieldValue } from 'firebase-admin/firestore'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { getBoard, updateBoard } from 'src/firestore'
+import { clearBoardLocation, getBoard, updateBoard } from 'src/firestore/boards'
 import type { LocationDB } from 'src/types/db-types/boards'
 import { logToGcp } from 'src/utils/logging'
 import { getTileWithWalkingDistance } from '../AddStopPlace/utils'
@@ -59,7 +58,7 @@ export async function saveWalkingDistance(
             )
 
             await updateBoard(bid, {
-                'meta.location': location ?? FieldValue.delete(),
+                'meta.location': location ?? clearBoardLocation(),
                 tiles,
             })
         }

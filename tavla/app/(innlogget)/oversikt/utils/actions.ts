@@ -9,11 +9,11 @@ import { redirect } from 'next/navigation'
 import {
     addBoardIdToFolder,
     addBoardIdToUser,
-    createBoard,
     getFolderForBoard,
     removeBoardIdFromFolder,
     removeBoardIdFromUser,
 } from 'src/firestore'
+import { createBoard } from 'src/firestore/boards'
 import type { BoardDB } from 'src/types/db-types/boards'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { logToGcp } from 'src/utils/logging'
