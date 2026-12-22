@@ -40,14 +40,17 @@ yarn dev:readonly                # Start dev loading .db, but never write back (
 yarn fix                         # Fix lint + format (Biome)
 yarn lint                        # Check only
 yarn typecheck                   # TypeScript check
-yarn test                        # Run unit tests (Vitest, run mode)
+yarn test                        # Run unit tests (Vitest `unit` project, run mode)
 yarn test:watch                  # Run unit tests in watch mode
+yarn test:firestore              # Run data-layer integration tests against a Firestore emulator
 yarn generate                    # Regenerate GraphQL types (run after schema changes)
 yarn build                       # Build (dev)
 yarn build:prod                  # Build for production
 ```
 
 Unit tests use Vitest (`*.test.ts`, co-located). CI runs `yarn lint`, `yarn typecheck` and `yarn test`.
+
+Data-layer integration tests (`src/firestore/*.test.ts`) are a separate Vitest project (`firestore`), excluded from `yarn test`. `yarn test:firestore` (`scripts/test-firestore.mjs`) picks a free port with `e2e/pick-ports.mjs`, writes `firebase.firestore-test.json` and runs Vitest inside `firebase emulators:exec --only firestore`, so it never touches `dev:persist`'s emulator or `.db`. `src/firestore/test/setup.ts` refuses to run without `FIRESTORE_EMULATOR_HOST` and clears the emulator before every test; seed test data with the helpers in `src/firestore/test/seed.ts`. `server-only` is aliased to an empty module in this project, and `logToGcp` is a no-op when `NODE_ENV=test`. CI runs these in the `e2e` job.
 
 ```bash
 yarn test:e2e             # Playwright E2E against Firebase emulators
