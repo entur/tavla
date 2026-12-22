@@ -49,14 +49,35 @@ describe('createUser', () => {
 })
 
 describe('addBoardIdToUser', () => {
-    it('adds the board id without duplicates', async () => {
+    it('adds the board id', async () => {
         await createTestUser('user-1', { owner: ['board-1'] })
 
-        await addBoardIdToUser('user-1', 'board-2')
         await addBoardIdToUser('user-1', 'board-2')
 
         const storedUser = await readStoredUser('user-1')
         expect(storedUser).toEqual({ owner: ['board-1', 'board-2'] })
+    })
+
+    it('does not add duplicate board ids', async () => {
+        await createTestUser('user-1', { owner: ['board-1'] })
+
+        await addBoardIdToUser('user-1', 'board-1')
+
+        const storedUser = await readStoredUser('user-1')
+        expect(storedUser).toEqual({ owner: ['board-1'] })
+    })
+
+    it('creates the owner list for a new user', async () => {
+        await createUser('user-1')
+
+        await addBoardIdToUser('user-1', 'board-1')
+
+        const storedUser = await readStoredUser('user-1')
+        expect(storedUser).toEqual({ owner: ['board-1'] })
+    })
+
+    it('rejects when the user does not exist', async () => {
+        await expect(addBoardIdToUser('missing', 'board-1')).rejects.toThrow()
     })
 })
 
@@ -68,6 +89,15 @@ describe('removeBoardIdFromUser', () => {
 
         const storedUser = await readStoredUser('user-1')
         expect(storedUser).toEqual({ owner: ['board-2'] })
+    })
+
+    it('does nothing if the board id is not present', async () => {
+        await createTestUser('user-1', { owner: ['board-1'] })
+
+        await removeBoardIdFromUser('user-1', 'board-2')
+
+        const storedUser = await readStoredUser('user-1')
+        expect(storedUser).toEqual({ owner: ['board-1'] })
     })
 })
 
