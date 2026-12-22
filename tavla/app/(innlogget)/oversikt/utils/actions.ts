@@ -6,14 +6,13 @@ import type { FormFeedback } from 'app/(innlogget)/utils/forms'
 import { handleError } from 'app/(innlogget)/utils/handleError'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { addBoardIdToUser, removeBoardIdFromUser } from 'src/firestore'
+import { createBoard } from 'src/firestore/boards'
 import {
     addBoardIdToFolder,
-    addBoardIdToUser,
     getFolderForBoard,
     removeBoardIdFromFolder,
-    removeBoardIdFromUser,
-} from 'src/firestore'
-import { createBoard } from 'src/firestore/boards'
+} from 'src/firestore/folders'
 import type { BoardDB } from 'src/types/db-types/boards'
 import type { FolderDB } from 'src/types/db-types/folders'
 import { logToGcp } from 'src/utils/logging'

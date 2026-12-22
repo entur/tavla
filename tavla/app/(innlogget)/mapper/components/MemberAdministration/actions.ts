@@ -13,7 +13,7 @@ import { handleError } from 'app/(innlogget)/utils/handleError'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { adminAuth } from 'src/firebaseAdmin'
-import { addOwnerToFolder } from 'src/firestore'
+import { addOwnerToFolder } from 'src/firestore/folders'
 import { logToGcp } from 'src/utils/logging'
 
 export async function removeUserAction(
