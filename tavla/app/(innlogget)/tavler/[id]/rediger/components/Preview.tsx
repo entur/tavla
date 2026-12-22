@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { type RefObject, useEffect, useRef, useState } from 'react'
 
 export type ScreenSize = { width: number; height: number }
 
@@ -11,27 +11,12 @@ export function Preview({
     screen: ScreenSize
 }) {
     const containerRef = useRef<HTMLElement>(null)
-    const [available, setAvailable] = useState<ScreenSize | null>(null)
+    const containerSize = useElementSize(containerRef)
 
-    useEffect(() => {
-        const container = containerRef.current
-        if (!container) return
-
-        const observer = new ResizeObserver(([entry]) => {
-            if (!entry) return
-            setAvailable({
-                width: entry.contentRect.width,
-                height: entry.contentRect.height,
-            })
-        })
-        observer.observe(container)
-        return () => observer.disconnect()
-    }, [])
-
-    const scale = available
+    const scale = containerSize
         ? Math.min(
-              available.width / screen.width,
-              available.height / screen.height,
+              containerSize.width / screen.width,
+              containerSize.height / screen.height,
           )
         : 0
 
@@ -67,4 +52,30 @@ export function Preview({
             </p>
         </section>
     )
+}
+
+/**
+ * Tracks the content size of an element and updates when it changes.
+ * @param ref - ref to the element to measure
+ * @returns width and height in px, or null before the first measurement
+ */
+function useElementSize(ref: RefObject<HTMLElement | null>) {
+    const [size, setSize] = useState<ScreenSize | null>(null)
+
+    useEffect(() => {
+        const element = ref.current
+        if (!element) return
+
+        const observer = new ResizeObserver(([entry]) => {
+            if (!entry) return
+            setSize({
+                width: entry.contentRect.width,
+                height: entry.contentRect.height,
+            })
+        })
+        observer.observe(element)
+        return () => observer.disconnect()
+    }, [ref])
+
+    return size
 }
