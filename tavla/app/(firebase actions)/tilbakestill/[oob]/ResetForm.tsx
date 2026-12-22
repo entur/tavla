@@ -11,7 +11,7 @@ import { FirebaseError } from 'firebase/app'
 import { confirmPasswordReset, getAuth } from 'firebase/auth'
 import { redirect } from 'next/navigation'
 import { useActionState } from 'react'
-import { getClientApp } from 'src/utils/firebase'
+import { getClientApp } from 'src/utils/firebaseClient'
 
 function ResetForm({ oob }: { oob: string }) {
     const submit = async (
