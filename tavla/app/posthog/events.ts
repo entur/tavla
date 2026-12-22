@@ -1,5 +1,5 @@
 import type { LoginPage } from 'app/(innlogget)/components/Login/types'
-import type { ScreenSizeKey } from 'app/(innlogget)/tavler/[id]/rediger/components/PreviewSection'
+import type { ScreenSizeKey } from 'app/(innlogget)/tavler/[id]/rediger/components/PreviewSection/utils'
 import type { TypeOfPlace } from 'app/(innlogget)/utils/fetch'
 
 export const LOCATIONS = {

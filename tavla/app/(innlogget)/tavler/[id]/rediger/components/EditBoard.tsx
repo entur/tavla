@@ -4,7 +4,7 @@ import { BoardLinkActions } from './BoardLinkActions'
 import { BoardTitle } from './BoardTitle'
 import { isEditBoardLayoutVisible } from './EditBoardLayout/utils'
 import { EditBoardSidebar } from './EditBoardSidebar'
-import { PreviewSection } from './PreviewSection'
+import { PreviewSection } from './PreviewSection/PreviewSection'
 import { NewFeatureAlert } from './PromoteNewFeature/NewFeatureAlert'
 import { PublishDraftBoard } from './PublishDraftBoard/PublishDraftBoard'
 

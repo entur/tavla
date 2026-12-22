@@ -1,7 +1,6 @@
 'use client'
 import { type RefObject, useEffect, useRef, useState } from 'react'
-
-export type ScreenSize = { width: number; height: number }
+import type { ScreenSize } from './utils'
 
 export function Preview({
     boardLink,
