@@ -42,4 +42,5 @@ ui-debug.log
 .db
 
 firebase.e2e.json
+firebase.firestore-test.json
 e2e/.ports.json

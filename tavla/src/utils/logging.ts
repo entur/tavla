@@ -105,6 +105,8 @@ export async function logToGcp(
 
     const timestamp = getSafeTimestamp(fields?.timestamp)
 
+    if (process.env.NODE_ENV === 'test') return
+
     if (process.env.NODE_ENV === 'development') {
         // biome-ignore lint/suspicious/noConsole: local dev output
         console.log({
