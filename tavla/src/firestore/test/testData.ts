@@ -88,12 +88,39 @@ export async function createRawTestDoc(
 }
 
 /**
- * Reads a document's raw data straight from the emulator, bypassing the data layer.
+ * Reads a user document straight from the emulator, bypassing the data layer.
+ * @param uid - The user id.
+ * @returns The stored document data, or `undefined` if it does not exist.
+ */
+export function readStoredUser(uid: string) {
+    return readStoredDoc('users', uid)
+}
+
+/**
+ * Reads a board document straight from the emulator, bypassing the data layer.
+ * @param bid - The board id.
+ * @returns The stored document data, or `undefined` if it does not exist.
+ */
+export function readStoredBoard(bid: string) {
+    return readStoredDoc('boards', bid)
+}
+
+/**
+ * Reads a folder document straight from the emulator, bypassing the data layer.
+ * @param folderid - The folder id.
+ * @returns The stored document data, or `undefined` if it does not exist.
+ */
+export function readStoredFolder(folderid: string) {
+    return readStoredDoc('folders', folderid)
+}
+
+/**
+ * Reads a document's raw data straight from the emulator.
  * @param collection - The collection to read from.
  * @param id - The document id.
  * @returns The document data, or `undefined` if it does not exist.
  */
-export async function readRaw(collection: string, id: string) {
+async function readStoredDoc(collection: string, id: string) {
     const doc = await adminDb().collection(collection).doc(id).get()
     return doc.data()
 }

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { createRawTestDoc, createTestUser, readRaw } from './test/testData'
+import {
+    createRawTestDoc,
+    createTestUser,
+    readStoredUser,
+} from './test/testData'
 import {
     addBoardIdToUser,
     createUser,
@@ -33,7 +37,8 @@ describe('createUser', () => {
     it('creates an empty user document', async () => {
         await createUser('user-1')
 
-        expect(await readRaw('users', 'user-1')).toEqual({})
+        const storedUser = await readStoredUser('user-1')
+        expect(storedUser).toEqual({})
     })
 
     it('rejects when the user already exists', async () => {
@@ -50,9 +55,8 @@ describe('addBoardIdToUser', () => {
         await addBoardIdToUser('user-1', 'board-2')
         await addBoardIdToUser('user-1', 'board-2')
 
-        expect(await readRaw('users', 'user-1')).toEqual({
-            owner: ['board-1', 'board-2'],
-        })
+        const storedUser = await readStoredUser('user-1')
+        expect(storedUser).toEqual({ owner: ['board-1', 'board-2'] })
     })
 })
 
@@ -62,9 +66,8 @@ describe('removeBoardIdFromUser', () => {
 
         await removeBoardIdFromUser('user-1', 'board-1')
 
-        expect(await readRaw('users', 'user-1')).toEqual({
-            owner: ['board-2'],
-        })
+        const storedUser = await readStoredUser('user-1')
+        expect(storedUser).toEqual({ owner: ['board-2'] })
     })
 })
 
@@ -74,6 +77,7 @@ describe('deleteUserDoc', () => {
 
         await deleteUserDoc('user-1')
 
-        expect(await readRaw('users', 'user-1')).toBeUndefined()
+        const storedUser = await readStoredUser('user-1')
+        expect(storedUser).toBeUndefined()
     })
 })
