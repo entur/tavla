@@ -87,7 +87,7 @@
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
         "autoprefixer": "10.7.1",
-        "firebase-tools": "15.40.0",
+        "firebase-tools": "16.0.1",
         "husky": "9.1.7",
         "lint-staged": "17.7.1",
         "postcss": "8.5.35",
