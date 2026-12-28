@@ -281,20 +281,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@biomejs/biome@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/biome@npm:2.6.11"
+"@biomejs/biome@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/biome@npm:2.6.12"
   dependencies:
-    "@biomejs/cli-android-arm64": "npm:2.6.11"
-    "@biomejs/cli-android-x64": "npm:2.6.11"
-    "@biomejs/cli-darwin-arm64": "npm:2.6.11"
-    "@biomejs/cli-darwin-x64": "npm:2.6.11"
-    "@biomejs/cli-linux-arm64": "npm:2.6.11"
-    "@biomejs/cli-linux-arm64-musl": "npm:2.6.11"
-    "@biomejs/cli-linux-x64": "npm:2.6.11"
-    "@biomejs/cli-linux-x64-musl": "npm:2.6.11"
-    "@biomejs/cli-win32-arm64": "npm:2.6.11"
-    "@biomejs/cli-win32-x64": "npm:2.6.11"
+    "@biomejs/cli-android-arm64": "npm:2.6.12"
+    "@biomejs/cli-android-x64": "npm:2.6.12"
+    "@biomejs/cli-darwin-arm64": "npm:2.6.12"
+    "@biomejs/cli-darwin-x64": "npm:2.6.12"
+    "@biomejs/cli-linux-arm64": "npm:2.6.12"
+    "@biomejs/cli-linux-arm64-musl": "npm:2.6.12"
+    "@biomejs/cli-linux-x64": "npm:2.6.12"
+    "@biomejs/cli-linux-x64-musl": "npm:2.6.12"
+    "@biomejs/cli-win32-arm64": "npm:2.6.12"
+    "@biomejs/cli-win32-x64": "npm:2.6.12"
   dependenciesMeta:
     "@biomejs/cli-android-arm64":
       optional: true
@@ -318,76 +318,76 @@ __metadata:
       optional: true
   bin:
     biome: bin/biome
-  checksum: 10/96d520c76dfb0c64a94f6c7924aee22d6a86186644fcef0eab88f165f39733161ab24dea027ce2b225211a897eb4a4e154670c03e611f0b29822fcbf8b05b142
+  checksum: 10/8de36a8cf807ba9c8196bf18bf1bfd51f49a69932a15d1ec3ae229be917ae5e81891c970aff86452d7520f87ade8f8fe9769b4656e932397471c701624ead10c
   languageName: node
   linkType: hard
 
-"@biomejs/cli-android-arm64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-android-arm64@npm:2.6.11"
+"@biomejs/cli-android-arm64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-android-arm64@npm:2.6.12"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-android-x64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-android-x64@npm:2.6.11"
+"@biomejs/cli-android-x64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-android-x64@npm:2.6.12"
   conditions: os=android & cpu=x64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-darwin-arm64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-darwin-arm64@npm:2.6.11"
+"@biomejs/cli-darwin-arm64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-darwin-arm64@npm:2.6.12"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-darwin-x64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-darwin-x64@npm:2.6.11"
+"@biomejs/cli-darwin-x64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-darwin-x64@npm:2.6.12"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-arm64-musl@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-linux-arm64-musl@npm:2.6.11"
+"@biomejs/cli-linux-arm64-musl@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-linux-arm64-musl@npm:2.6.12"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-arm64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-linux-arm64@npm:2.6.11"
+"@biomejs/cli-linux-arm64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-linux-arm64@npm:2.6.12"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-x64-musl@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-linux-x64-musl@npm:2.6.11"
+"@biomejs/cli-linux-x64-musl@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-linux-x64-musl@npm:2.6.12"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-x64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-linux-x64@npm:2.6.11"
+"@biomejs/cli-linux-x64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-linux-x64@npm:2.6.12"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@biomejs/cli-win32-arm64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-win32-arm64@npm:2.6.11"
+"@biomejs/cli-win32-arm64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-win32-arm64@npm:2.6.12"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-win32-x64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-win32-x64@npm:2.6.11"
+"@biomejs/cli-win32-x64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-win32-x64@npm:2.6.12"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -491,126 +491,126 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@entur/a11y@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@entur/a11y@npm:0.4.3"
+"@entur/a11y@npm:^0.4.4":
+  version: 0.4.4
+  resolution: "@entur/a11y@npm:0.4.4"
   dependencies:
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/utils": "npm:^0.17.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/f0379bd42b7610641b2550d4953415d7bfcd4730869b783e884554562217affc6a93714a21349ca45259cf5ad47ef7fa52b8ce2d75cdff308b90dbc2284d0df9
+  checksum: 10/86fdd1174e71fdd78d19d73b1f1926364c8f39149575991c7aceb8557bf518951b0288bbee2d4c1bd9cf56744c8fc32ce38ef47475c26d66d7e2d0c40d13ada9
   languageName: node
   linkType: hard
 
-"@entur/alert@npm:0.22.6":
-  version: 0.22.6
-  resolution: "@entur/alert@npm:0.22.6"
+"@entur/alert@npm:0.22.7":
+  version: 0.22.7
+  resolution: "@entur/alert@npm:0.22.7"
   dependencies:
-    "@entur/button": "npm:^5.2.4"
-    "@entur/expand": "npm:^4.1.4"
+    "@entur/button": "npm:^5.2.5"
+    "@entur/expand": "npm:^4.1.5"
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.6"
-    "@entur/typography": "npm:^3.3.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/tooltip": "npm:^6.1.7"
+    "@entur/typography": "npm:^4.0.0"
+    "@entur/utils": "npm:^0.17.1"
     classnames: "npm:^2.5.1"
     copy-text-to-clipboard: "npm:^2.2.0"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/31ba2666a3a884623cb07738c8b9f33ee4bfb7a553dc9aa973fceb7358b2f955e14a299fcb8cb1088f54a9cfead777b3201707b5f26899d4facaac7621ac6b7f
+  checksum: 10/75ecab1aa36a4ee3a2e7f3b93b3935ffdf7fed58c955218623b7499a6817c3ed0568fa9e362c239ccd458aa3cbb4ab2657eee766fd4fd0e156e80a8b53d4da7c
   languageName: node
   linkType: hard
 
-"@entur/button@npm:5.2.4, @entur/button@npm:^5.2.4":
-  version: 5.2.4
-  resolution: "@entur/button@npm:5.2.4"
+"@entur/button@npm:5.2.5, @entur/button@npm:^5.2.5":
+  version: 5.2.5
+  resolution: "@entur/button@npm:5.2.5"
   dependencies:
-    "@entur/loader": "npm:^0.9.4"
+    "@entur/loader": "npm:^0.9.5"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/utils": "npm:^0.17.1"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/f1c302e6d6b9f80d6ec863a26940a2196fa40d685a0d158b88f31b90f8bd817e7adbfc982ee81e20c5cab6772d15d2ed86999237642bdc26b62da86c3a90a72f
+  checksum: 10/6e4b197dd218933397f47162f3e95e3ec4d3da27e784691d552d0f539f6c1b1a78a478fc533a0d8fb8e05ae7bceda2c0118bc10418c4cf6dd03ee8d21395cc6b
   languageName: node
   linkType: hard
 
-"@entur/chip@npm:0.14.4, @entur/chip@npm:^0.14.4":
-  version: 0.14.4
-  resolution: "@entur/chip@npm:0.14.4"
+"@entur/chip@npm:0.14.5, @entur/chip@npm:^0.14.5":
+  version: 0.14.5
+  resolution: "@entur/chip@npm:0.14.5"
   dependencies:
-    "@entur/form": "npm:^10.3.6"
+    "@entur/form": "npm:^10.3.7"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/loader": "npm:^0.9.4"
+    "@entur/loader": "npm:^0.9.5"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/utils": "npm:^0.17.1"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/d2243b21230241d42f71360ed32fa0b77e517fd1f1487098987a8f661a6c7082e07d3b87743e8e14baecb669841e9117ca7d6dd349fb61d379958e98a74f559d
+  checksum: 10/8ee9c103ef287ce84e565a971b4b25af4fd6300564742ce906c02acfb08a36aa3da8249b8ba04b245729680c1bd0ca73d09444626991a7d7175bd85a4419baa0
   languageName: node
   linkType: hard
 
-"@entur/dropdown@npm:9.4.4":
-  version: 9.4.4
-  resolution: "@entur/dropdown@npm:9.4.4"
+"@entur/dropdown@npm:9.4.5":
+  version: 9.4.5
+  resolution: "@entur/dropdown@npm:9.4.5"
   dependencies:
-    "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.4"
-    "@entur/chip": "npm:^0.14.4"
-    "@entur/form": "npm:^10.3.6"
+    "@entur/a11y": "npm:^0.4.4"
+    "@entur/button": "npm:^5.2.5"
+    "@entur/chip": "npm:^0.14.5"
+    "@entur/form": "npm:^10.3.7"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/loader": "npm:^0.9.4"
+    "@entur/loader": "npm:^0.9.5"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.6"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/tooltip": "npm:^6.1.7"
+    "@entur/utils": "npm:^0.17.1"
     "@floating-ui/react-dom": "npm:^2.1.6"
     classnames: "npm:^2.5.1"
     downshift: "npm:^9.0.10"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/8f0e45b57f93a3ec68ca07809f4981d7fc1923233569f24c0d267b3650e8598094f0d3ea4f9c876601aa08363a9dbcfc3ca21ba4e1551e1db28982b998ee732c
+  checksum: 10/aff35b536b99650af9bb0305873e890e551b3623c9cc0c151b0046a957414bdc5ede939c9a8c41a44ec4ccae3ccd1b005c6e314caf028b344045b38bb2cd4914
   languageName: node
   linkType: hard
 
-"@entur/expand@npm:4.1.4, @entur/expand@npm:^4.1.4":
-  version: 4.1.4
-  resolution: "@entur/expand@npm:4.1.4"
+"@entur/expand@npm:4.1.5, @entur/expand@npm:^4.1.5":
+  version: 4.1.5
+  resolution: "@entur/expand@npm:4.1.5"
   dependencies:
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/typography": "npm:^3.3.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/typography": "npm:^4.0.0"
+    "@entur/utils": "npm:^0.17.1"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/57ef33de21dbc7be09286c6cc2e792c38d1da74c76cee018d86dff92e4d95bf71c84f04acd72a619f5a4ab6737282548fb7e67714e3b23951c7a80573b5ed459
+  checksum: 10/f4a0cb4652720cfb7a5e9b53871f39a1ec53cae1e485f4abd2809a4fe313c60a12cb7642008fd908b838e89f77735245ba700929474960b0956ad41f7e8f00b1
   languageName: node
   linkType: hard
 
-"@entur/form@npm:10.3.6, @entur/form@npm:^10.3.6":
-  version: 10.3.6
-  resolution: "@entur/form@npm:10.3.6"
+"@entur/form@npm:10.3.7, @entur/form@npm:^10.3.7":
+  version: 10.3.7
+  resolution: "@entur/form@npm:10.3.7"
   dependencies:
-    "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.4"
+    "@entur/a11y": "npm:^0.4.4"
+    "@entur/button": "npm:^5.2.5"
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.6"
-    "@entur/typography": "npm:^3.3.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/tooltip": "npm:^6.1.7"
+    "@entur/typography": "npm:^4.0.0"
+    "@entur/utils": "npm:^0.17.1"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/21972b054ed1d71980e161fafb070f25ccf4814a8ecf04f3723cc43ebc1c17f3316f234a1980a62ad230f487b1b77d36bcf3462b6b6c557ff956bd4acf043a1b
+  checksum: 10/f1548fdace57939bfe29939e59bdb82c238736244667684f185d93d7d47750d01ca145873c310f1e1c59645c79cfe40ae9efa8e49b24b4e0db813d9db8de0dec
   languageName: node
   linkType: hard
 
@@ -625,97 +625,97 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@entur/layout@npm:5.3.0, @entur/layout@npm:^5.3.0":
-  version: 5.3.0
-  resolution: "@entur/layout@npm:5.3.0"
+"@entur/layout@npm:5.3.1, @entur/layout@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@entur/layout@npm:5.3.1"
   dependencies:
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/typography": "npm:^3.3.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/typography": "npm:^4.0.0"
+    "@entur/utils": "npm:^0.17.1"
     classnames: "npm:^2.5.1"
     tiny-warning: "npm:^1.0.3"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/782b4e7bd6d7d594b7cd547a93ec4b351a6eae5358b446fda03a91aff1172d6ef1d637a6766b2370bc4ae4ececca41d1235e1256ceb5bc9d953944a7f123e25a
+  checksum: 10/15b82be7a5efac545f2f3504c48775bf9070ea1151fef56a02085081e2affa527218495e286d53850064e8c6c9b4388565947d1037c7d2961e07440af95149ee
   languageName: node
   linkType: hard
 
-"@entur/loader@npm:0.9.4, @entur/loader@npm:^0.9.4":
-  version: 0.9.4
-  resolution: "@entur/loader@npm:0.9.4"
+"@entur/loader@npm:0.9.5, @entur/loader@npm:^0.9.5":
+  version: 0.9.5
+  resolution: "@entur/loader@npm:0.9.5"
   dependencies:
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/typography": "npm:^3.3.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/typography": "npm:^4.0.0"
+    "@entur/utils": "npm:^0.17.1"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/85fc6d5d0dd4e880e4175b931243f199f6bea39cb04376bb2cc646aca508bba054352f969d923410bcfef70ed4a874c509c50a00efea9d5066038a2e1d5479da
+  checksum: 10/46dc6bae6043964291219942d917494a570275bffff1e4b2f1dd6430e0a9ecc3b5b16fc8b62197100e7cdf53fbe82b915d0514564eefb0eb39604c5eb32b92f1
   languageName: node
   linkType: hard
 
-"@entur/menu@npm:7.5.5":
-  version: 7.5.5
-  resolution: "@entur/menu@npm:7.5.5"
+"@entur/menu@npm:7.5.6":
+  version: 7.5.6
+  resolution: "@entur/menu@npm:7.5.6"
   dependencies:
-    "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.4"
-    "@entur/expand": "npm:^4.1.4"
+    "@entur/a11y": "npm:^0.4.4"
+    "@entur/button": "npm:^5.2.5"
+    "@entur/expand": "npm:^4.1.5"
     "@entur/icons": "npm:^10.2.0"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.6"
-    "@entur/typography": "npm:^3.3.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/tooltip": "npm:^6.1.7"
+    "@entur/typography": "npm:^4.0.0"
+    "@entur/utils": "npm:^0.17.1"
     "@floating-ui/react": "npm:^0.26.28"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/c067bc469e9526513e3dea4ac956d5cb68630be0cc1a08d5f184d8ef13b910e34b2df6cde60761c008b5abd14815d47322d26ee4142706aaf86dafe0e36f2862
+  checksum: 10/7ee5641b29c30c9f9a38d618e18aaf9ef4a9598dc462a097de5a5ff1fb4ff05266140c3825ab13d892b1e74b597760ca9c72dc1d06be02c2ea8e74ea87a09f62
   languageName: node
   linkType: hard
 
-"@entur/modal@npm:2.1.6":
-  version: 2.1.6
-  resolution: "@entur/modal@npm:2.1.6"
+"@entur/modal@npm:2.1.7":
+  version: 2.1.7
+  resolution: "@entur/modal@npm:2.1.7"
   dependencies:
-    "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.4"
+    "@entur/a11y": "npm:^0.4.4"
+    "@entur/button": "npm:^5.2.5"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/layout": "npm:^5.3.0"
+    "@entur/layout": "npm:^5.3.1"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/typography": "npm:^3.3.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/typography": "npm:^4.0.0"
+    "@entur/utils": "npm:^0.17.1"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/bada28285c97d8668f76039a9a47436fc85015d006ab3debb8c0944d953488885f636d96a02db970f1183dabf622eea4422fe86ccbeb76a2fc1218908b522078
+  checksum: 10/e271be34ad188fc157ec0a194408eee13367b3a09f5eb6daca9be4469c39d3fe11a5a6ca21e233c6d148a9b27c7c6b4e22d84b415f6f673444493f2b2f2ca678
   languageName: node
   linkType: hard
 
-"@entur/table@npm:5.2.6":
-  version: 5.2.6
-  resolution: "@entur/table@npm:5.2.6"
+"@entur/table@npm:5.2.7":
+  version: 5.2.7
+  resolution: "@entur/table@npm:5.2.7"
   dependencies:
-    "@entur/a11y": "npm:^0.4.3"
-    "@entur/button": "npm:^5.2.4"
-    "@entur/expand": "npm:^4.1.4"
-    "@entur/form": "npm:^10.3.6"
+    "@entur/a11y": "npm:^0.4.4"
+    "@entur/button": "npm:^5.2.5"
+    "@entur/expand": "npm:^4.1.5"
+    "@entur/form": "npm:^10.3.7"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/layout": "npm:^5.3.0"
+    "@entur/layout": "npm:^5.3.1"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/tooltip": "npm:^6.1.6"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/tooltip": "npm:^6.1.7"
+    "@entur/utils": "npm:^0.17.1"
     classnames: "npm:^2.5.1"
     lodash.get: "npm:^4.4.2"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/0bd708c7990f1b4d68e60887198697f48ffdb9efb43431ac3e752df7e1992d2a808bc4f4ac36de1f03a36d8141b18f9befa39fa90f24f3145030d32af9928172
+  checksum: 10/7764a2f07d9d0f2bdb0b042ba5a9a433b572aa433ed2fce7ac1e8720dc86077123038c2ee5fdfc5dd5acb5f89a8e376deef8f98c385c88dc06eab5a355d24ab0
   languageName: node
   linkType: hard
 
@@ -728,26 +728,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@entur/tooltip@npm:6.1.6, @entur/tooltip@npm:^6.1.6":
-  version: 6.1.6
-  resolution: "@entur/tooltip@npm:6.1.6"
+"@entur/tooltip@npm:6.1.7, @entur/tooltip@npm:^6.1.7":
+  version: 6.1.7
+  resolution: "@entur/tooltip@npm:6.1.7"
   dependencies:
-    "@entur/button": "npm:^5.2.4"
+    "@entur/button": "npm:^5.2.5"
     "@entur/icons": "npm:^10.2.0"
-    "@entur/layout": "npm:^5.3.0"
+    "@entur/layout": "npm:^5.3.1"
     "@entur/tokens": "npm:^4.4.0"
-    "@entur/utils": "npm:^0.17.0"
+    "@entur/utils": "npm:^0.17.1"
     "@floating-ui/react": "npm:^0.26.28"
     "@floating-ui/react-dom": "npm:^2.1.6"
     classnames: "npm:^2.5.1"
   peerDependencies:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
-  checksum: 10/f373be2a9b0a34f87f11fef241f1adf831f57abc31427efedeea6010426224e282014cba57b12266e5998353660bab19abde3bd502ea665c8db4ba7094dbf89d
+  checksum: 10/2db1a8eaee334eb3c4e5fc58934bd88da403d4ccb30f0e8f8f7d0488ad3563d712dcf6ac4e9a19bccbfdf2f297aa7f9fac10fe916760fd82aa4983c5e2973c92
   languageName: node
   linkType: hard
 
-"@entur/typography@npm:3.3.0, @entur/typography@npm:^3.3.0":
+"@entur/typography@npm:3.3.0":
   version: 3.3.0
   resolution: "@entur/typography@npm:3.3.0"
   dependencies:
@@ -763,6 +763,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@entur/typography@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "@entur/typography@npm:4.0.0"
+  dependencies:
+    "@entur/icons": "npm:^10.2.0"
+    "@entur/tokens": "npm:^4.4.0"
+    "@entur/utils": "npm:^0.17.1"
+    classnames: "npm:^2.5.1"
+    modern-normalize: "npm:^3.0.1"
+  peerDependencies:
+    react: ">=18.0.0"
+    react-dom: ">=18.0.0"
+  checksum: 10/4202bbe2408c4abc5832b91a3ab3dc6295a8337112f30d19167f686680222be20eddc1dc0efdc3a18596c9eb0cb507548bf7f7f9309e53402fabae054d68976d
+  languageName: node
+  linkType: hard
+
 "@entur/utils@npm:^0.17.0":
   version: 0.17.0
   resolution: "@entur/utils@npm:0.17.0"
@@ -772,6 +788,18 @@ __metadata:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
   checksum: 10/09082f7207335242884c218992becf69df27975b17147b3e6e2b53d6dd06e77dc9c40f06487caba49ef3c7a86c47309487e89c6ccda5c4be0ff51a3fde09a68c
+  languageName: node
+  linkType: hard
+
+"@entur/utils@npm:^0.17.1":
+  version: 0.17.1
+  resolution: "@entur/utils@npm:0.17.1"
+  dependencies:
+    tiny-warning: "npm:^1.0.3"
+  peerDependencies:
+    react: ">=18.0.0"
+    react-dom: ">=18.0.0"
+  checksum: 10/c42eb1daa75ba42e42ee53d6db402abac73c722698719957ffbf82d687f30c51a2ff0379a4e2a6fc0df22ff0db840d61133ac04ba295d0a63b23c00589b377af
   languageName: node
   linkType: hard
 
@@ -4054,14 +4082,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@playwright/test@npm:1.66.0":
-  version: 1.66.0
-  resolution: "@playwright/test@npm:1.66.0"
+"@playwright/test@npm:1.66.1":
+  version: 1.66.1
+  resolution: "@playwright/test@npm:1.66.1"
   dependencies:
-    playwright: "npm:1.66.0"
+    playwright: "npm:1.66.1"
   bin:
     playwright: cli.js
-  checksum: 10/5865fffc8eb10b52fe1df15678f9c5883800dbb1bf5397bea17f1f3fe18d9ad8c1efde21140f10781273d7580c44ddaa6c778d2209ae1e2198738200c9dcce4e
+  checksum: 10/bf28868422d0af59e5ce08abc157026846b29a40f7a5a0478a1d30a1fd3d245e3c71f392c9006ad40e7d681a3640a03b6ccca75dd562375ddae92ff4e4566a5b
   languageName: node
   linkType: hard
 
@@ -4092,32 +4120,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@posthog/browser-common@npm:^0.16.11":
-  version: 0.16.11
-  resolution: "@posthog/browser-common@npm:0.16.11"
+"@posthog/browser-common@npm:^0.16.17":
+  version: 0.16.17
+  resolution: "@posthog/browser-common@npm:0.16.17"
   dependencies:
-    "@posthog/core": "npm:^1.73.6"
-    "@posthog/types": "npm:^1.430.0"
+    "@posthog/core": "npm:^1.74.3"
+    "@posthog/types": "npm:^1.430.2"
     dompurify: "npm:^3.5.0"
     fflate: "npm:^0.4.8"
     preact: "npm:^10.29.3"
-  checksum: 10/489a4fb65560d8ca5fb3903e3d1340cfe266d45558bb42ba1cc40ccd94bae2e19d81212dc96409bb61e84fd9f613365ad35bd4ef8e4720818387f16114c8df58
+  checksum: 10/2b2b81525b35f3fd46d9c5169db66e840690fa833a82d0db528bacf5f5da1eec16a1c33475db4719ad8ddc27393cb414f4a1004e792226abe1c90b77bb752abd
   languageName: node
   linkType: hard
 
-"@posthog/core@npm:^1.73.5, @posthog/core@npm:^1.73.6":
-  version: 1.73.6
-  resolution: "@posthog/core@npm:1.73.6"
+"@posthog/core@npm:^1.74.3":
+  version: 1.74.3
+  resolution: "@posthog/core@npm:1.74.3"
   dependencies:
-    "@posthog/types": "npm:^1.429.2"
-  checksum: 10/09aed354b19d1468ed22a10cc187f49b3b399c4983e767e49eb7fc0e50ff84cf0d944ab79ec58a31c7a70a03e45bcdd15fcc6bb218751232d744b9adb5cfb068
+    "@posthog/types": "npm:^1.430.2"
+  checksum: 10/1ef5e56b9180ef1f696b97bba692ba2545f7fff8a148c72b89252b7261d523a0816c7b8fc1b14aac74e76ead43c01dfea6fe8d3115f7dd899a562aa458a3451c
   languageName: node
   linkType: hard
 
-"@posthog/types@npm:^1.429.2, @posthog/types@npm:^1.430.0":
-  version: 1.430.0
-  resolution: "@posthog/types@npm:1.430.0"
-  checksum: 10/12b1ad5845448ce16ce18808407b84cd5d3e27b07a6721b3a79bcc3b3fdd5bbf15ed45413dccb4b529ad86309fad8771b23786246e6fdc3bd1724dc6e8fe7246
+"@posthog/types@npm:^1.430.2":
+  version: 1.430.2
+  resolution: "@posthog/types@npm:1.430.2"
+  checksum: 10/6ba0e8cac35fba30a746947f7be8db1a1fc85526c97c14989d1c0d3679a525bdcbe5be48f116f616f6dff13de415a8ff7cf89d8f8ffbaa8e4fc782486348f553
   languageName: node
   linkType: hard
 
@@ -4532,36 +4560,36 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/browser-utils@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/browser-utils@npm:11.27.0"
+"@sentry/browser-utils@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/browser-utils@npm:11.29.0"
   dependencies:
     "@sentry/conventions": "npm:^0.38.0"
-    "@sentry/core": "npm:11.27.0"
+    "@sentry/core": "npm:11.29.0"
     web-vitals: "npm:^6.2.3"
-  checksum: 10/d843e3230ac7f8ec5a4a2cf3005c7ddd2c99365f28b16096ac23f8cf054024a762c9ecad959dad0478416db0eda03539c1cbe03566ae27940c5de58992372f6b
+  checksum: 10/84c05932e63e2ed5132a81e0b26e83fc5936a992d78d3d6aa69b41573845dd3b2b0df26144054a91f4f87dac1cd37414f1a4339e62dc2d7f6d2b5b6d81190662
   languageName: node
   linkType: hard
 
-"@sentry/browser@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/browser@npm:11.27.0"
+"@sentry/browser@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/browser@npm:11.29.0"
   dependencies:
-    "@sentry/browser-utils": "npm:11.27.0"
+    "@sentry/browser-utils": "npm:11.29.0"
     "@sentry/conventions": "npm:^0.38.0"
-    "@sentry/core": "npm:11.27.0"
-    "@sentry/feedback": "npm:11.27.0"
-    "@sentry/replay": "npm:11.27.0"
-    "@sentry/replay-canvas": "npm:11.27.0"
-  checksum: 10/18275f80574434fa08a7a1212c76bdc54d9691cebde6f524b8e9d0cd1039e87b504c9fb02a03581dfdb1ae4e213700bc3f1a5a5899ce2758a651db493bbbe315
+    "@sentry/core": "npm:11.29.0"
+    "@sentry/feedback": "npm:11.29.0"
+    "@sentry/replay": "npm:11.29.0"
+    "@sentry/replay-canvas": "npm:11.29.0"
+  checksum: 10/0eedfa29ab9a9b5ff21a6ac51ff38d5a3aed2a5337f97461e0195c2f6128fd8f08672d215ae76a2b6413720e10d7b6e2b2d51c110311af124791e26591df3d4c
   languageName: node
   linkType: hard
 
-"@sentry/bundler-plugins@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/bundler-plugins@npm:11.27.0"
+"@sentry/bundler-plugins@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/bundler-plugins@npm:11.29.0"
   dependencies:
-    "@sentry/core": "npm:11.27.0"
+    "@sentry/core": "npm:11.29.0"
     glob: "npm:^14.0.6"
     magic-string: "npm:~0.30.8 || ^1.0.0"
     oxc-parser: "npm:^0.152.0"
@@ -4574,20 +4602,20 @@ __metadata:
       optional: true
     webpack:
       optional: true
-  checksum: 10/412374b9e018d47b888336ce8b3d70be275bf836abef23e20d967a03723a90e39df1176dff51af318633348000f09c0182ae7c5ab4961f6d0c93b5bfb426a609
+  checksum: 10/a589faaf8179be16d823c66bead05811954f1142a234fc9aa3c3c98e298b871c68eff31351e107ecf4a97b99ec80c5e9c333f577ec2493ac5d7e93d2a85ec1a4
   languageName: node
   linkType: hard
 
-"@sentry/cloudflare@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/cloudflare@npm:11.27.0"
+"@sentry/cloudflare@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/cloudflare@npm:11.29.0"
   dependencies:
     "@opentelemetry/api": "npm:^1.9.1"
-    "@sentry/bundler-plugins": "npm:11.27.0"
+    "@sentry/bundler-plugins": "npm:11.29.0"
     "@sentry/conventions": "npm:^0.38.0"
-    "@sentry/core": "npm:11.27.0"
-    "@sentry/opentelemetry": "npm:11.27.0"
-    "@sentry/server-utils": "npm:11.27.0"
+    "@sentry/core": "npm:11.29.0"
+    "@sentry/opentelemetry": "npm:11.29.0"
+    "@sentry/server-utils": "npm:11.29.0"
     magic-string: "npm:~0.30.21"
   peerDependencies:
     "@cloudflare/config": ^1.0.0
@@ -4603,7 +4631,7 @@ __metadata:
       optional: true
     wrangler:
       optional: true
-  checksum: 10/8c328aa8ae1e475645e1be8d2b849aa987d96d0e68dfc4b9eb4872d89d27b3ba986a554aac327d65585c8a476dd5d160354ac6cb5cd70b32e2bd7ca8f55f234f
+  checksum: 10/6bfcd70926d527808b96d26a8cdd850ae5900f5cde533b40aa457143496ea53a48770975edf8f40577558a7141a0e69a685e0fd06f2839bdb4ca1817930be712
   languageName: node
   linkType: hard
 
@@ -4614,149 +4642,149 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/core@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/core@npm:11.27.0"
+"@sentry/core@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/core@npm:11.29.0"
   dependencies:
     "@sentry/conventions": "npm:^0.38.0"
-  checksum: 10/ef5dc5dff7f09156c9875397cd23ae04164c748c02f695b4ede2262b61f8c4e0742092cb707dc633004db82fa43c3e404a0a12f380a1df16e777d1d6e1776f1f
+  checksum: 10/c7d8dd92697b7059825cf17effb86f96530c964c1153a479fcf6ec20fdeaafa17d03dbdd8280c9ffcc5450210f4dbd4952aaf1b628ed2a2277d9d0d123b620ee
   languageName: node
   linkType: hard
 
-"@sentry/feedback@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/feedback@npm:11.27.0"
+"@sentry/feedback@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/feedback@npm:11.29.0"
   dependencies:
-    "@sentry/core": "npm:11.27.0"
-  checksum: 10/3e2bd135198a79b472b8cd5f9f3f410e0032db7484fb04091527cbbecd98ecffcadc5b110b8c57e5db81d38f32927c60a6c5638d83ef44f880e24ea9cfc0a6c3
+    "@sentry/core": "npm:11.29.0"
+  checksum: 10/916721d499fc4b4a1892febd96fb701d8d08fc172dd4cd1fe68dba28311e89426ba38d460220ba35494954b2370d6ea38f18566e509d0b25b52e807fdd6e570b
   languageName: node
   linkType: hard
 
-"@sentry/nextjs@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/nextjs@npm:11.27.0"
+"@sentry/nextjs@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/nextjs@npm:11.29.0"
   dependencies:
     "@opentelemetry/api": "npm:^1.9.1"
     "@rollup/plugin-commonjs": "npm:28.0.1"
-    "@sentry/browser-utils": "npm:11.27.0"
-    "@sentry/bundler-plugins": "npm:11.27.0"
-    "@sentry/cloudflare": "npm:11.27.0"
+    "@sentry/browser-utils": "npm:11.29.0"
+    "@sentry/bundler-plugins": "npm:11.29.0"
+    "@sentry/cloudflare": "npm:11.29.0"
     "@sentry/conventions": "npm:^0.38.0"
-    "@sentry/core": "npm:11.27.0"
-    "@sentry/node": "npm:11.27.0"
-    "@sentry/opentelemetry": "npm:11.27.0"
-    "@sentry/react": "npm:11.27.0"
-    "@sentry/server-runtime-injection": "npm:11.27.0"
-    "@sentry/server-utils": "npm:11.27.0"
-    "@sentry/vercel-edge": "npm:11.27.0"
+    "@sentry/core": "npm:11.29.0"
+    "@sentry/node": "npm:11.29.0"
+    "@sentry/opentelemetry": "npm:11.29.0"
+    "@sentry/react": "npm:11.29.0"
+    "@sentry/server-runtime-injection": "npm:11.29.0"
+    "@sentry/server-utils": "npm:11.29.0"
+    "@sentry/vercel-edge": "npm:11.29.0"
     rollup: "npm:^4.60.3"
   peerDependencies:
-    "@sentry/bun": 11.27.0
-    "@sentry/deno": 11.27.0
+    "@sentry/bun": 11.29.0
+    "@sentry/deno": 11.29.0
     next: ^14.0 || ^15.0.0-rc.0 || ^16.0.0-0
   peerDependenciesMeta:
     "@sentry/bun":
       optional: true
     "@sentry/deno":
       optional: true
-  checksum: 10/e95baf2a74238faa28aeb709a145fa55e6aa1367d2020012fd75c824c0d75d9d4a68225378a690fdb56a782fdb63f9e4e847f7cefbaad5af0d7ca613384b4483
+  checksum: 10/5f3c30e9500d2661670280b4ce845df8d1f933bcb73556beff8a8fbc5d72d1573be935bc33b27edb249350586223bfffdca89b335024d5f7b3bbdee7e8b60494
   languageName: node
   linkType: hard
 
-"@sentry/node@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/node@npm:11.27.0"
+"@sentry/node@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/node@npm:11.29.0"
   dependencies:
     "@opentelemetry/api": "npm:^1.9.1"
-    "@sentry/bundler-plugins": "npm:11.27.0"
+    "@sentry/bundler-plugins": "npm:11.29.0"
     "@sentry/conventions": "npm:^0.38.0"
-    "@sentry/core": "npm:11.27.0"
-    "@sentry/opentelemetry": "npm:11.27.0"
-    "@sentry/server-runtime-injection": "npm:11.27.0"
-    "@sentry/server-utils": "npm:11.27.0"
-  checksum: 10/fcc26d3c1ab7f3785c3c469071f145eeaf828cf54e481451c4cabf4ffa9fb8ae10f49dcee8e390919c487a35c75d52800d8aeb71a85846e6fd3e15e2bc5238bb
+    "@sentry/core": "npm:11.29.0"
+    "@sentry/opentelemetry": "npm:11.29.0"
+    "@sentry/server-runtime-injection": "npm:11.29.0"
+    "@sentry/server-utils": "npm:11.29.0"
+  checksum: 10/8e3e9f19a44dc308d3adb4caa37e6049d24b8aa7d18250c682d700e68e21ad1e3b533e0ef66973dba7d9cde23ec33a29a5ee0ed8a5f28de32181520f5e68920f
   languageName: node
   linkType: hard
 
-"@sentry/opentelemetry@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/opentelemetry@npm:11.27.0"
+"@sentry/opentelemetry@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/opentelemetry@npm:11.29.0"
   dependencies:
     "@sentry/conventions": "npm:^0.38.0"
-    "@sentry/core": "npm:11.27.0"
+    "@sentry/core": "npm:11.29.0"
   peerDependencies:
     "@opentelemetry/api": ^1.9.0
-  checksum: 10/d1b2a47efab7ce7f62caf043b4aa572d02be93c95cbcf4988b1f67ad0dbccf90134b14c1ddf0f541c1103dbf840ee2bf34958bafbcb31135d3fdf9146f0f7498
+  checksum: 10/1afceceab998ee56d1a576fe60df8a473c25dade2f867e8516c4c1f21e0052c47b0036352ee660a2a7fb498f2ce541edbe794be86b5aec10d97595fbaa5c303f
   languageName: node
   linkType: hard
 
-"@sentry/react@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/react@npm:11.27.0"
+"@sentry/react@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/react@npm:11.29.0"
   dependencies:
-    "@sentry/browser": "npm:11.27.0"
+    "@sentry/browser": "npm:11.29.0"
     "@sentry/conventions": "npm:^0.38.0"
-    "@sentry/core": "npm:11.27.0"
+    "@sentry/core": "npm:11.29.0"
   peerDependencies:
     react: 17.x || 18.x || 19.x
     react-router: 6.x || 7.x || 8.x
   peerDependenciesMeta:
     react-router:
       optional: true
-  checksum: 10/48d601d0a39a8dd95d8e0cc3e0af914ed93fead8339c213347d1c57327063b35730cee5e516de203ea37329d3eea1a41fd7a7f01788cbf9c4db090abf3e158fc
+  checksum: 10/8e0e2f87daf3ed1053a837c3183331e6870f17034fd41c37ae3768ef54ac5df5d931c01ca600b8a20c18905b58c7a11845722507dd085d16255e2dc8d0072fa2
   languageName: node
   linkType: hard
 
-"@sentry/replay-canvas@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/replay-canvas@npm:11.27.0"
+"@sentry/replay-canvas@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/replay-canvas@npm:11.29.0"
   dependencies:
-    "@sentry/browser-utils": "npm:11.27.0"
-    "@sentry/core": "npm:11.27.0"
-    "@sentry/replay": "npm:11.27.0"
-  checksum: 10/8236927f6b2d0497964437ec00e83c43efae6df528da3742c8a2d14170ea0ee219db87dbbf4e6eb02577158585b76d26710a53c3ae03345f23a4b36507945817
+    "@sentry/browser-utils": "npm:11.29.0"
+    "@sentry/core": "npm:11.29.0"
+    "@sentry/replay": "npm:11.29.0"
+  checksum: 10/26b6864425a5266fb66980490e3a1728679f8b619a2637b016dfd96aed867d8cbf753e8100f220ef05e9116b2f465ef00f260ece6314ab668655ad28e6fb96ab
   languageName: node
   linkType: hard
 
-"@sentry/replay@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/replay@npm:11.27.0"
+"@sentry/replay@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/replay@npm:11.29.0"
   dependencies:
-    "@sentry/browser-utils": "npm:11.27.0"
-    "@sentry/core": "npm:11.27.0"
-  checksum: 10/483ca7a3bc1489f73608bb69457f1ff5a48534571094893890d447afb9632e24536c291294052bcabfe3460e1d49254c5cbae28de6a465e4e600199cf4e22830
+    "@sentry/browser-utils": "npm:11.29.0"
+    "@sentry/core": "npm:11.29.0"
+  checksum: 10/3e9a6a306e86b26d7045727417855f1f8c31d973acc7f8232b579ac761e4b8bbe11d33b324594c4d17cb2a38b99b03ebdc1446b3da6c3e47acf29aa75374156c
   languageName: node
   linkType: hard
 
-"@sentry/server-runtime-injection@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/server-runtime-injection@npm:11.27.0"
+"@sentry/server-runtime-injection@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/server-runtime-injection@npm:11.29.0"
   dependencies:
-    "@sentry/core": "npm:11.27.0"
-    "@sentry/server-utils": "npm:11.27.0"
-  checksum: 10/33b18bcaf8bfd81313c67c61177822c2e4292e6c227a56d53a8ff58f97567f03d629e9f5d4fef58f3ba8c5b68ce2021274250fc61c5490e59975e18165a515b4
+    "@sentry/core": "npm:11.29.0"
+    "@sentry/server-utils": "npm:11.29.0"
+  checksum: 10/4a63666f7098f05e71c7b526ce34feb9e22401f7561c51d088a78a4ba5368e245fd5a0eb617c07f65c8023bd119747ffebb76a225a2acec02cde0652c0fa0aac
   languageName: node
   linkType: hard
 
-"@sentry/server-utils@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/server-utils@npm:11.27.0"
+"@sentry/server-utils@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/server-utils@npm:11.29.0"
   dependencies:
     "@opentelemetry/api": "npm:^1.9.1"
     "@sentry/conventions": "npm:^0.38.0"
-    "@sentry/core": "npm:11.27.0"
-  checksum: 10/3e200c32984e9770521b54e41e709fad4932e8d8bc01ed23d29a61c2c252acd572c12019be9626fc5b69b0d806ecc439cd70b7a7a9fc46f3d8b99c0234a5036e
+    "@sentry/core": "npm:11.29.0"
+  checksum: 10/6af72733e9b40f8a91ad497b1b4efa63547080ee7d1e385f5a116d134b6834630073c25bd55b0e35312a3fc069357b895f0b84e5b1ee1ca69a94f34ade98f572
   languageName: node
   linkType: hard
 
-"@sentry/vercel-edge@npm:11.27.0":
-  version: 11.27.0
-  resolution: "@sentry/vercel-edge@npm:11.27.0"
+"@sentry/vercel-edge@npm:11.29.0":
+  version: 11.29.0
+  resolution: "@sentry/vercel-edge@npm:11.29.0"
   dependencies:
     "@opentelemetry/api": "npm:^1.9.1"
-    "@sentry/core": "npm:11.27.0"
-    "@sentry/server-utils": "npm:11.27.0"
-  checksum: 10/547e28a08f8fc586fc4b38f8d636e487e8d82aad64ac148154e355d58d3151b02be4dd11811f3ea65a14b0a1261aea57c6cfe1abeb1df7465f6819f8b577d23e
+    "@sentry/core": "npm:11.29.0"
+    "@sentry/server-utils": "npm:11.29.0"
+  checksum: 10/47dcaf33eab1c8f5caa1a281019c4adddbb915dc9e0f538c4075d26096592ca090afaa9a971571be7814e81173e084fd34a8f96adf91bbfe10b4ae74cad20ebc
   languageName: node
   linkType: hard
 
@@ -6440,15 +6468,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cssesc@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "cssesc@npm:3.0.0"
-  bin:
-    cssesc: bin/cssesc
-  checksum: 10/0e161912c1306861d8f46e1883be1cbc8b1b2879f0f509287c0db71796e4ddfb97ac96bdfca38f77f452e2c10554e1bb5678c99b07a5cf947a12778f73e47e12
-  languageName: node
-  linkType: hard
-
 "csstype@npm:^3.2.2":
   version: 3.2.3
   resolution: "csstype@npm:3.2.3"
@@ -6634,15 +6653,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dompurify@npm:3.5.1":
-  version: 3.5.1
-  resolution: "dompurify@npm:3.5.1"
+"dompurify@npm:3.5.2":
+  version: 3.5.2
+  resolution: "dompurify@npm:3.5.2"
   dependencies:
     "@types/trusted-types": "npm:^2.0.7"
   dependenciesMeta:
     "@types/trusted-types":
       optional: true
-  checksum: 10/c992394444b553fcfbb85adeca336503d62e822d64c8b5231206367b21cd8c0679fef03fa7dea3e611fb0552ccaf4d7eb3744464107f5394ce42deaa862d4f4f
+  checksum: 10/39e6870d0934bff70f723608ac645d68ab36b62f6b6f7a258c34ef670eab371a15683a63ee066d4bb7d39f74dd605fdd73d1698e3c807ec0c42dcb33765c9c65
   languageName: node
   linkType: hard
 
@@ -8174,9 +8193,9 @@ __metadata:
   linkType: hard
 
 "hono@npm:^4.11.4":
-  version: 4.13.17
-  resolution: "hono@npm:4.13.17"
-  checksum: 10/a358738444d24ca4d97c00622733606f49e6153d898f3dd40bceed672591449ba1e59d42d49087f14cfb22f036b8e7e9ea8798eff10e0d97b3579266d76a346e
+  version: 4.13.28
+  resolution: "hono@npm:4.13.28"
+  checksum: 10/59f7b03bf168e16eb1b48c46981814e89a2f636c0a494853055196096764a539f46c5af9a0b92c5f1897c8ba141dbfda3e14403cd9e1951f591b2d8919698222
   languageName: node
   linkType: hard
 
@@ -9183,9 +9202,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lint-staged@npm:17.7.0":
-  version: 17.7.0
-  resolution: "lint-staged@npm:17.7.0"
+"lint-staged@npm:17.7.1":
+  version: 17.7.1
+  resolution: "lint-staged@npm:17.7.1"
   dependencies:
     picomatch: "npm:^4.0.7"
     string-argv: "npm:^0.4.0"
@@ -9196,7 +9215,7 @@ __metadata:
       optional: true
   bin:
     lint-staged: bin/lint-staged.js
-  checksum: 10/cfc3866097566e8a1812859cdc63cee1d13d4e51715bb9153ee2767a5967045db812d8c838faf415a5c81cbc9907f6c8fca5fbfe79cd38d57c3403c49214f4b9
+  checksum: 10/fb59025f6e285f9b56e0c84ece8ea22e4cd2f49f77fb597455161036b3a0abf6f224329883bb19da543400db444894807351ad42366529190accb3ed224c2c43
   languageName: node
   linkType: hard
 
@@ -10569,23 +10588,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright-core@npm:1.66.0":
-  version: 1.66.0
-  resolution: "playwright-core@npm:1.66.0"
+"playwright-core@npm:1.66.1":
+  version: 1.66.1
+  resolution: "playwright-core@npm:1.66.1"
   bin:
     playwright-core: cli.js
-  checksum: 10/62b0c7d47c497720d2834208b815cfdcc9112b2896131c6c48fe619770a78811d85e58e424acb9fbb38fd8b8ec66624e49bc86798cc57bbf79da9f67b7b8b68b
+  checksum: 10/0211da43a7dcc60b3b4d15cd730ca9d550f2be1fff593a2c29a7db1f7900056d56afd14cc9a201c6e0f3545144f9d2799bca79adf660f3aeb7dbda26a41c685a
   languageName: node
   linkType: hard
 
-"playwright@npm:1.66.0":
-  version: 1.66.0
-  resolution: "playwright@npm:1.66.0"
+"playwright@npm:1.66.1":
+  version: 1.66.1
+  resolution: "playwright@npm:1.66.1"
   dependencies:
-    playwright-core: "npm:1.66.0"
+    playwright-core: "npm:1.66.1"
   bin:
     playwright: cli.js
-  checksum: 10/e9927da6c08be7585195fb704dab574eb30fc771c97386407d299092cc77bc4532a517727ec9ccbfb595435e6f218982b0a42e1f82845a9453e89194b0ee6098
+  checksum: 10/d4c0668f9482bb1454f709560c89b8d0eddb862b3c3db84e11e16a8cd0515c0f774363e2200d9ae216fccd6d9e9127dbd9562a4779ec6b0488af8c821ce0773d
   languageName: node
   linkType: hard
 
@@ -10658,12 +10677,11 @@ __metadata:
   linkType: hard
 
 "postcss-selector-parser@npm:^6.1.1, postcss-selector-parser@npm:^6.1.2":
-  version: 6.1.5
-  resolution: "postcss-selector-parser@npm:6.1.5"
+  version: 6.1.6
+  resolution: "postcss-selector-parser@npm:6.1.6"
   dependencies:
-    cssesc: "npm:^3.0.0"
     util-deprecate: "npm:^1.0.2"
-  checksum: 10/bd6c1eddafffa224274a8120e245fa611a92917973f2a6da64a092e60e1192802475a720caa731b71f384be5b39a16baedbd9bf6523136f95249da61884fe8ce
+  checksum: 10/5ed61712212c7a2c17049e00d2e1d597703e57c5d49161d2ebf3e7c6d682520b8464a3535767c38005ffd79ea64ede933c32ac121b5f9a05b6617072244168ee
   languageName: node
   linkType: hard
 
@@ -10737,13 +10755,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"posthog-js@npm:1.465.1":
-  version: 1.465.1
-  resolution: "posthog-js@npm:1.465.1"
+"posthog-js@npm:1.467.8":
+  version: 1.467.8
+  resolution: "posthog-js@npm:1.467.8"
   dependencies:
-    "@posthog/browser-common": "npm:^0.16.11"
-    "@posthog/core": "npm:^1.73.6"
-    "@posthog/types": "npm:^1.430.0"
+    "@posthog/browser-common": "npm:^0.16.17"
+    "@posthog/core": "npm:^1.74.3"
+    "@posthog/types": "npm:^1.430.2"
     core-js: "npm:^3.49.0"
     dompurify: "npm:^3.5.0"
     fflate: "npm:^0.4.8"
@@ -10758,15 +10776,15 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10/49decdef991284215885c2c1fa9d7271c8695fe35f5a7ac2a1abe0d82ed1cb58ff39bffe995f80936dde8913a84d4ef2ee4dc80d710816d9542501af8611d0b8
+  checksum: 10/a8b34f0d541ee1d2d2617a754d4c09749f7e2243e2ae0677d9b5d9a4ab49e985171661447bf54a5f869665baae1356807b71bd54fa976faba228ef7a9a87a77a
   languageName: node
   linkType: hard
 
-"posthog-node@npm:6.10.1":
-  version: 6.10.1
-  resolution: "posthog-node@npm:6.10.1"
+"posthog-node@npm:6.13.4":
+  version: 6.13.4
+  resolution: "posthog-node@npm:6.13.4"
   dependencies:
-    "@posthog/core": "npm:^1.73.5"
+    "@posthog/core": "npm:^1.74.3"
   peerDependencies:
     "@opentelemetry/api": ^1.2.0
     "@react-email/render": ^2.1.0
@@ -10778,7 +10796,7 @@ __metadata:
       optional: true
     rxjs:
       optional: true
-  checksum: 10/ea17d072a4b0245f2b9ea1d06a4d5693b566706d2b3421574ba8d3618916a3f9699d187c910fa4c38f0f76ab38d1b29797a642d586c9a6672b65d25a738ecd76
+  checksum: 10/fc7804706eae169a52f70cc3581d70bb73e1b3113d91f6ee45cca31104703d316f5c9dc3673d283dc786f931f2a8859e5b6432c5b997e35a51a2afe183e6e8d3
   languageName: node
   linkType: hard
 
@@ -11343,7 +11361,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown@npm:~1.5.0":
+"rolldown@npm:~1.5.1":
   version: 1.5.1
   resolution: "rolldown@npm:1.5.1"
   dependencies:
@@ -12297,24 +12315,24 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "tavla@workspace:."
   dependencies:
-    "@biomejs/biome": "npm:2.6.11"
+    "@biomejs/biome": "npm:2.6.12"
     "@dnd-kit/core": "npm:6.3.1"
     "@dnd-kit/sortable": "npm:10.0.0"
     "@dnd-kit/utilities": "npm:3.2.2"
-    "@entur/alert": "npm:0.22.6"
-    "@entur/button": "npm:5.2.4"
-    "@entur/chip": "npm:0.14.4"
-    "@entur/dropdown": "npm:9.4.4"
-    "@entur/expand": "npm:4.1.4"
-    "@entur/form": "npm:10.3.6"
+    "@entur/alert": "npm:0.22.7"
+    "@entur/button": "npm:5.2.5"
+    "@entur/chip": "npm:0.14.5"
+    "@entur/dropdown": "npm:9.4.5"
+    "@entur/expand": "npm:4.1.5"
+    "@entur/form": "npm:10.3.7"
     "@entur/icons": "npm:10.2.0"
-    "@entur/layout": "npm:5.3.0"
-    "@entur/loader": "npm:0.9.4"
-    "@entur/menu": "npm:7.5.5"
-    "@entur/modal": "npm:2.1.6"
-    "@entur/table": "npm:5.2.6"
+    "@entur/layout": "npm:5.3.1"
+    "@entur/loader": "npm:0.9.5"
+    "@entur/menu": "npm:7.5.6"
+    "@entur/modal": "npm:2.1.7"
+    "@entur/table": "npm:5.2.7"
     "@entur/tokens": "npm:4.4.0"
-    "@entur/tooltip": "npm:6.1.6"
+    "@entur/tooltip": "npm:6.1.7"
     "@entur/typography": "npm:3.3.0"
     "@google-cloud/logging": "npm:12.4.1"
     "@graphql-codegen/cli": "npm:8.0.0"
@@ -12322,15 +12340,15 @@ __metadata:
     "@graphql-codegen/typed-document-node": "npm:8.0.0"
     "@graphql-codegen/typescript": "npm:7.0.2"
     "@graphql-codegen/typescript-operations": "npm:7.0.5"
-    "@playwright/test": "npm:1.66.0"
-    "@sentry/nextjs": "npm:11.27.0"
+    "@playwright/test": "npm:1.66.1"
+    "@sentry/nextjs": "npm:11.29.0"
     "@types/jsdom": "npm:30.0.0"
     "@types/lodash": "npm:4.17.28"
     "@types/node": "npm:26.6.12"
     "@types/react": "npm:19.3.4"
     "@types/react-dom": "npm:19.3.0"
     autoprefixer: "npm:10.7.1"
-    dompurify: "npm:3.5.1"
+    dompurify: "npm:3.5.2"
     firebase: "npm:13.5.1"
     firebase-admin: "npm:14.7.0"
     firebase-functions: "npm:7.4.1"
@@ -12338,19 +12356,19 @@ __metadata:
     graphql: "npm:17.1.0"
     husky: "npm:9.1.7"
     jsdom: "npm:31.3.0"
-    lint-staged: "npm:17.7.0"
+    lint-staged: "npm:17.7.1"
     lodash: "npm:4.18.1"
     nanoid: "npm:6.0.2"
     next: "npm:16.5.3"
     postcss: "npm:8.5.35"
-    posthog-js: "npm:1.465.1"
-    posthog-node: "npm:6.10.1"
+    posthog-js: "npm:1.467.8"
+    posthog-node: "npm:6.13.4"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     swr: "npm:2.5.1"
     tailwindcss: "npm:3.4.19"
     typescript: "npm:6.0.3"
-    vite: "npm:8.4.4"
+    vite: "npm:8.4.5"
     vitest: "npm:5.1.2"
     zod: "npm:4.6.7"
   languageName: unknown
@@ -12887,16 +12905,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:8.4.4":
-  version: 8.4.4
-  resolution: "vite@npm:8.4.4"
+"vite@npm:8.4.5":
+  version: 8.4.5
+  resolution: "vite@npm:8.4.5"
   dependencies:
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.33.0"
     napi-windows-process-start-time: "npm:^0.1.0"
     picomatch: "npm:^4.0.7"
     postcss: "npm:^8.5.35"
-    rolldown: "npm:~1.5.0"
+    rolldown: "npm:~1.5.1"
     tinyglobby: "npm:^0.2.17"
   peerDependencies:
     "@types/node": ^20.19.0 || >=22.12.0
@@ -12943,7 +12961,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10/b43a248adb283cbd0bf78fa0aa5b89916b3419c9372979d84ee7628c5160fa752f56565b1d258d7d0dfecc915348f248167ded1820afc2d5779ea758b43193ad
+  checksum: 10/6e14b2a4ed2996bcdf8a797d6c7492a095ba6502d001320cab17c0b71fdee20bcdb82097bc8747ded2e2ae45c6e3ece47d51d245dffa472bad5d6be018dfe964
   languageName: node
   linkType: hard
 
