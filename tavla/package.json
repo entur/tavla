@@ -54,7 +54,7 @@
         "@entur/table": "5.2.6",
         "@entur/tokens": "4.4.0",
         "@entur/tooltip": "6.1.6",
-        "@entur/typography": "3.3.0",
+        "@entur/typography": "4.0.0",
         "@google-cloud/logging": "12.4.1",
         "@sentry/nextjs": "11.27.0",
         "dompurify": "3.5.1",
