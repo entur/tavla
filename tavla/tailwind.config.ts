@@ -178,4 +178,5 @@ module.exports = {
     ],
 
     plugins: [],
+    corePlugins: { preflight: false },
 } satisfies Config
