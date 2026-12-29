@@ -1,7 +1,7 @@
 'use client'
 import { PrimaryButton } from '@entur/button'
 import { TextField } from '@entur/form'
-import { Heading3, Paragraph } from '@entur/typography'
+import { Heading3, Paragraph } from '@entur/typography/legacy'
 import { FormError } from 'app/_components/Form/FormError'
 import {
     type FormFeedback,

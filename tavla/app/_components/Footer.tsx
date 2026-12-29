@@ -1,7 +1,11 @@
 'use client'
 import { GithubIcon } from '@entur/icons'
 import { Logo } from '@entur/menu'
-import { Link as EnturLink, Heading3, Paragraph } from '@entur/typography'
+import {
+    Link as EnturLink,
+    Heading3,
+    Paragraph,
+} from '@entur/typography/legacy'
 import DeleteAccount from 'app/(innlogget)/components/DeleteAccount/DeleteAccount'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import Link from 'next/link'

@@ -1,6 +1,6 @@
 'use client'
 import { FeedbackText, Radio, RadioGroup } from '@entur/form'
-import { Paragraph, SubParagraph } from '@entur/typography'
+import { Paragraph, SubParagraph } from '@entur/typography/legacy'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { startTransition, useActionState, useMemo, useOptimistic } from 'react'

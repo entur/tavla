@@ -2,7 +2,7 @@
 
 import { ButtonGroup, SecondaryButton } from '@entur/button'
 import { EmailIcon } from '@entur/icons'
-import { Heading3 } from '@entur/typography'
+import { Heading3 } from '@entur/typography/legacy'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import squirrel from 'assets/illustrations/Squirrel.png'
 import Image from 'next/image'

@@ -7,7 +7,7 @@ import {
     Heading3,
     Paragraph,
     SubParagraph,
-} from '@entur/typography'
+} from '@entur/typography/legacy'
 import { FormError } from 'app/_components/Form/FormError'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'

@@ -1,6 +1,6 @@
 'use client'
 import { DesktopIcon } from '@entur/icons'
-import { Heading6 } from '@entur/typography'
+import { Heading6 } from '@entur/typography/legacy'
 import type { EventProps } from 'app/posthog/events'
 import { useId, useState } from 'react'
 import { Preview } from './Preview'

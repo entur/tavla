@@ -27,7 +27,7 @@ import {
     Paragraph,
     StrongText,
     UnorderedList,
-} from '@entur/typography'
+} from '@entur/typography/legacy'
 import { showUC_UI_second } from 'app/_components/ConsentHandler'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'

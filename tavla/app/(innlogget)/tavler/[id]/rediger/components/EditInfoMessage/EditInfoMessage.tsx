@@ -1,6 +1,6 @@
 'use client'
 import { TextField } from '@entur/form'
-import { Label, Paragraph } from '@entur/typography'
+import { Label, Paragraph } from '@entur/typography/legacy'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { startTransition, useActionState, useState } from 'react'

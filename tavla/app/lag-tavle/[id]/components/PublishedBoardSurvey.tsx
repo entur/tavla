@@ -3,7 +3,7 @@
 import { IconButton, PrimaryButton } from '@entur/button'
 import { Fieldset, TextArea } from '@entur/form'
 import { StarredIcon, UnstarredIcon } from '@entur/icons'
-import { Paragraph } from '@entur/typography'
+import { Paragraph } from '@entur/typography/legacy'
 import {
     type Survey,
     type SurveyQuestion,

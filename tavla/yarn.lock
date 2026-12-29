@@ -747,23 +747,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@entur/typography@npm:3.3.0":
-  version: 3.3.0
-  resolution: "@entur/typography@npm:3.3.0"
-  dependencies:
-    "@entur/icons": "npm:^10.2.0"
-    "@entur/tokens": "npm:^4.4.0"
-    "@entur/utils": "npm:^0.17.0"
-    classnames: "npm:^2.5.1"
-    modern-normalize: "npm:^3.0.1"
-  peerDependencies:
-    react: ">=18.0.0"
-    react-dom: ">=18.0.0"
-  checksum: 10/bc8e9d28b118ee47608e1b71e70cf894d9df72035d5a7ba2370510e226d81066ff24a6296f06ed1ebe06ac37089f9d6b9dd6627766a80778d9a3dc0554238e46
-  languageName: node
-  linkType: hard
-
-"@entur/typography@npm:^4.0.0":
+"@entur/typography@npm:4.0.0, @entur/typography@npm:^4.0.0":
   version: 4.0.0
   resolution: "@entur/typography@npm:4.0.0"
   dependencies:
@@ -776,18 +760,6 @@ __metadata:
     react: ">=18.0.0"
     react-dom: ">=18.0.0"
   checksum: 10/4202bbe2408c4abc5832b91a3ab3dc6295a8337112f30d19167f686680222be20eddc1dc0efdc3a18596c9eb0cb507548bf7f7f9309e53402fabae054d68976d
-  languageName: node
-  linkType: hard
-
-"@entur/utils@npm:^0.17.0":
-  version: 0.17.0
-  resolution: "@entur/utils@npm:0.17.0"
-  dependencies:
-    tiny-warning: "npm:^1.0.3"
-  peerDependencies:
-    react: ">=18.0.0"
-    react-dom: ">=18.0.0"
-  checksum: 10/09082f7207335242884c218992becf69df27975b17147b3e6e2b53d6dd06e77dc9c40f06487caba49ef3c7a86c47309487e89c6ccda5c4be0ff51a3fde09a68c
   languageName: node
   linkType: hard
 
@@ -12333,7 +12305,7 @@ __metadata:
     "@entur/table": "npm:5.2.7"
     "@entur/tokens": "npm:4.4.0"
     "@entur/tooltip": "npm:6.1.7"
-    "@entur/typography": "npm:3.3.0"
+    "@entur/typography": "npm:4.0.0"
     "@google-cloud/logging": "npm:12.4.1"
     "@graphql-codegen/cli": "npm:8.0.0"
     "@graphql-codegen/import-types-preset": "npm:5.0.0"

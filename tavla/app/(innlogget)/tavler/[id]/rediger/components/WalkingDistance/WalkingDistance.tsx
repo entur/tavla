@@ -1,7 +1,7 @@
 'use client'
 import type { NormalizedDropdownItemType } from '@entur/dropdown'
 import { SearchableDropdown } from '@entur/dropdown'
-import { Label, Paragraph } from '@entur/typography'
+import { Label, Paragraph } from '@entur/typography/legacy'
 import ClientOnly from 'app/_components/NoSSR/ClientOnly'
 import { usePointSearch } from 'app/_hooks/usePointSearch'
 import type { EventProps } from 'app/posthog/events'

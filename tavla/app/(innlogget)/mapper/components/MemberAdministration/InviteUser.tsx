@@ -1,7 +1,7 @@
 'use client'
 import { useToast } from '@entur/alert'
 import { AddIcon } from '@entur/icons'
-import { Heading3 } from '@entur/typography'
+import { Heading3 } from '@entur/typography/legacy'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'

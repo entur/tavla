@@ -1,7 +1,7 @@
 'use client'
 
 import { ButtonGroup } from '@entur/button'
-import { Heading3, Paragraph } from '@entur/typography'
+import { Heading3, Paragraph } from '@entur/typography/legacy'
 import { FormError } from 'app/_components/Form/FormError'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'

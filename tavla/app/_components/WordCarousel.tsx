@@ -1,5 +1,5 @@
 'use client'
-import { Heading1 } from '@entur/typography'
+import { Heading1 } from '@entur/typography/legacy'
 import { useEffect, useState } from 'react'
 
 function WordCarousel() {

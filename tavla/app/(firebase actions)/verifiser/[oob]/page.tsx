@@ -1,5 +1,5 @@
 import { Button } from '@entur/button'
-import { Paragraph } from '@entur/typography'
+import { Paragraph } from '@entur/typography/legacy'
 import { FirebaseError } from 'firebase/app'
 import { applyActionCode, getAuth } from 'firebase/auth'
 import type { Metadata } from 'next'
