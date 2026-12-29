@@ -43,7 +43,7 @@ function UploadLogo({ folder }: { folder: FolderDB }) {
                 size="medium"
             >
                 <div className="flex flex-col gap-4">
-                    <Text variant="paragraph">
+                    <Text>
                         Velg hvilken logo som skal vises på alle tavlene i
                         mappen.
                     </Text>

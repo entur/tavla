@@ -99,7 +99,7 @@ async function FolderPage(props: Props) {
                     <DeleteFolder folder={folder} type="button" />
                 </ButtonGroup>
             </div>
-            <Text variant="paragraph">
+            <Text>
                 Med en mappe kan du invitere andre til å administrere tavlene
                 sammen med deg. Du kan også laste opp en logo, som vil vises i
                 alle tavlene.

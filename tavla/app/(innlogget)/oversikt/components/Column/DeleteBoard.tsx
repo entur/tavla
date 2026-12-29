@@ -82,7 +82,7 @@ function DeleteBoard({
                 <Heading as="h1" variant="subtitle-1">
                     Slett tavle
                 </Heading>
-                <Text variant="paragraph">
+                <Text>
                     {board?.meta?.title
                         ? `Er du sikker på at du vil slette tavlen "${board.meta.title}"? `
                         : 'Er du sikker på at du vil slette denne tavlen? '}
