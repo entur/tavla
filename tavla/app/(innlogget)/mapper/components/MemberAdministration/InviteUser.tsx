@@ -1,7 +1,7 @@
 'use client'
 import { useToast } from '@entur/alert'
 import { AddIcon } from '@entur/icons'
-import { Heading3 } from '@entur/typography/legacy'
+import { Heading } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
@@ -40,7 +40,9 @@ function InviteUser({ folderid }: { folderid?: FolderDB['id'] }) {
 
     return (
         <form action={action} ref={formRef}>
-            <Heading3 className="pb-2">Legg til medlem i mappen</Heading3>
+            <Heading as="h3" variant="subtitle-1" className="pb-2">
+                Legg til medlem i mappen
+            </Heading>
             <div className="flex flex-col gap-2 sm:flex-row">
                 <HiddenInput id="folderid" value={folderid} />
                 <div className="flex w-full flex-col">
