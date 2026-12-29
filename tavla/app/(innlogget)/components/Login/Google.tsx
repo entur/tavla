@@ -1,7 +1,7 @@
 'use client'
 import { BannerAlertBox } from '@entur/alert'
 import { SecondaryButton } from '@entur/button'
-import { Paragraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import * as Sentry from '@sentry/nextjs'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
@@ -98,9 +98,9 @@ export default function Google({
     return (
         <div className="mb-4 flex w-full flex-col items-center">
             {isLoading ? (
-                <Paragraph className="mt-2" margin="none">
+                <Text variant="paragraph" className="mt-2">
                     Vent litt...
-                </Paragraph>
+                </Text>
             ) : (
                 <SecondaryButton
                     onClick={() => {
