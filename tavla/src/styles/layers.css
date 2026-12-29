@@ -1,2 +1,8 @@
-/* Lagrekkefølge for typography 4. Må lastes før all annen CSS. Se preflight.css. */
+/*
+  Layer order for @entur/typography 4. Must load before all other CSS.
+  The new typography components are styled only in eds.* layers, and unlayered
+  CSS always wins over layered CSS. Our element rules (Tailwind preflight,
+  reset.css, globals.css) therefore live in eds.app-reset: above modern-normalize
+  in eds.reset, below the components.
+*/
 @layer eds.reset, eds.app-reset, eds.base, eds.components;

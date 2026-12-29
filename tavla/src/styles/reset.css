@@ -1,4 +1,4 @@
-/* Element-regler i lag, så de ikke overstyrer @entur/typography 4. Se layers.css. */
+/* Layered so they do not override @entur/typography 4. See layers.css. */
 @layer eds.app-reset {
     *,
     *::before,
