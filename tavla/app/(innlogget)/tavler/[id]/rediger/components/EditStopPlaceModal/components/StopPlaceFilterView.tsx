@@ -83,9 +83,7 @@ export function StopPlaceFilterView({
 
     return (
         <div className="flex flex-col gap-2">
-            <Text variant="paragraph">
-                Velg hvilke transportmidler du vil vise
-            </Text>
+            <Text>Velg hvilke transportmidler du vil vise</Text>
             {groupedByMode.length > 1 && (
                 <SelectAllCheckbox
                     checked={getSelectionState(

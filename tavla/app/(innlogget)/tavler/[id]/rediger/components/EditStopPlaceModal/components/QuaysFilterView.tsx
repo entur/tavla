@@ -128,7 +128,7 @@ export function QuaysFilterView({
 
     return (
         <div className="flex flex-col gap-2">
-            <Text variant="paragraph">Velg hvilke plattformer du vil se</Text>
+            <Text>Velg hvilke plattformer du vil se</Text>
             {sortedQuays.length > 1 && (
                 <SelectAllCheckbox
                     checked={getSelectionState(
