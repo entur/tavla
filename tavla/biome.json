@@ -58,7 +58,15 @@
             },
             "style": {
                 "noUnusedTemplateLiteral": "off",
-                "useTemplate": "off"
+                "useTemplate": "off",
+                "noRestrictedImports": {
+                    "level": "warn",
+                    "options": {
+                        "paths": {
+                            "@entur/typography/legacy": "Old typography. In new code, use Heading, Text and the other components from @entur/typography."
+                        }
+                    }
+                }
             },
             "performance": {
                 "noBarrelFile": "error"
