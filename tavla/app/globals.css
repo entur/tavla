@@ -4,7 +4,10 @@
 @import "@entur/tokens/dist/data.css";
 @import "@entur/tokens/dist/transport.css";
 @import "./transport-palettes.css";
-@tailwind base;
+/* Preflight i lag, så den ikke overstyrer @entur/typography 4. Se src/styles/layers.css. */
+@layer eds.app-reset {
+    @tailwind base;
+}
 @tailwind components;
 @tailwind utilities;
 
