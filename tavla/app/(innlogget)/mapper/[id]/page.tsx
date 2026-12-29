@@ -1,6 +1,6 @@
 import { ButtonGroup } from '@entur/button'
 import { FolderIcon } from '@entur/icons'
-import { Heading1, Label, Paragraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { getLastSeen } from 'app/_utils/getLastSeen'
 import {
     getBoardsForFolder,
@@ -80,10 +80,14 @@ async function FolderPage(props: Props) {
         <main id="main-content" className="container flex flex-col gap-4 pb-20">
             <BreadcrumbsNav type="folder" folder={folder} />
             <div className="flex flex-col justify-between lg:flex-row">
-                <Heading1 className="flex flex-row items-center gap-4">
+                <Heading
+                    as="h1"
+                    variant="title-1"
+                    className="flex flex-row items-center gap-4"
+                >
                     <FolderIcon aria-label="Mappe-ikon" className="!top-0" />
                     {folder.name}
-                </Heading1>
+                </Heading>
                 <ButtonGroup>
                     <CreateBoard folder={folder} trackingLocation="folder" />
                     <UploadLogo folder={folder} />
@@ -95,19 +99,19 @@ async function FolderPage(props: Props) {
                     <DeleteFolder folder={folder} type="button" />
                 </ButtonGroup>
             </div>
-            <Paragraph>
+            <Text variant="paragraph">
                 Med en mappe kan du invitere andre til å administrere tavlene
                 sammen med deg. Du kan også laste opp en logo, som vil vises i
                 alle tavlene.
-            </Paragraph>
+            </Text>
             <div className="gap-4">
                 {boardsInFolder.length === 0 ? (
                     <EmptyOverview text="Her var det tomt gitt! Start med å opprette en tavle" />
                 ) : (
                     <div className="flex flex-col">
-                        <Label as="p">
+                        <Text variant="subparagraph" tone="subdued">
                             Antall tavler: {boardsInFolder.length}
-                        </Label>
+                        </Text>
                         <BoardTable
                             boards={boardsInFolder}
                             lastSeen={lastSeen}

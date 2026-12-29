@@ -2,7 +2,7 @@
 import { Button } from '@entur/button'
 import { ImageIcon, UploadIcon } from '@entur/icons'
 import { Loader } from '@entur/loader'
-import { Label, Paragraph } from '@entur/typography/legacy'
+import { Label, Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
@@ -142,7 +142,7 @@ function Filename({ fileName }: { fileName?: string }) {
     if (pending)
         return (
             <div className="flex h-full w-full flex-col items-center">
-                <Paragraph>Laster opp logo..</Paragraph>
+                <Text variant="paragraph">Laster opp logo..</Text>
                 <Loader className="w-full" />
             </div>
         )
@@ -158,15 +158,15 @@ function Filename({ fileName }: { fileName?: string }) {
         <div className="flex flex-col py-4 font-medium">
             <div className="flex flex-row gap-4">
                 <UploadIcon size={24} alt="" />
-                <Paragraph margin="none">
+                <Text variant="paragraph">
                     Dra bilde eller klikk for å laste opp logo
-                </Paragraph>
+                </Text>
             </div>
-            <Paragraph className="text-center text-xs/6" margin="none">
+            <Text variant="caption" className="text-center">
                 Maksimal størrelse: 10 MB
                 <br />
                 Filtyper: APNG, JPEG, PNG, SVG, GIF, WEBP.
-            </Paragraph>
+            </Text>
         </div>
     )
 }

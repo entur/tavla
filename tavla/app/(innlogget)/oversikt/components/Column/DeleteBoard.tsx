@@ -5,7 +5,7 @@ import { DeleteIcon } from '@entur/icons'
 import { OverflowMenuItem } from '@entur/menu'
 import { Modal } from '@entur/modal'
 import { Tooltip } from '@entur/tooltip'
-import { Heading3, Paragraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
@@ -76,19 +76,19 @@ function DeleteBoard({
                 }}
                 closeLabel="Avbryt sletting"
                 aria-label="Slett tavle"
-                className="flex flex-col items-center justify-start text-center"
+                className="flex flex-col items-center justify-start gap-4 text-center"
             >
                 <Image src={sheep} alt="" className="h-1/2 w-1/2" />
-                <Heading3 margin="bottom" as="h1">
+                <Heading as="h1" variant="subtitle-1">
                     Slett tavle
-                </Heading3>
-                <Paragraph className="mb-8">
+                </Heading>
+                <Text variant="paragraph">
                     {board?.meta?.title
                         ? `Er du sikker på at du vil slette tavlen "${board.meta.title}"? `
                         : 'Er du sikker på at du vil slette denne tavlen? '}
                     Tavlen vil være borte for godt og ikke mulig å finne tilbake
                     til.
-                </Paragraph>
+                </Text>
 
                 <form action={deleteBoard} className="w-full">
                     <HiddenInput id="bid" value={board.id} />
