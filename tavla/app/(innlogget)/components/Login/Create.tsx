@@ -142,7 +142,7 @@ function Create() {
                 userTrackingContext="create"
                 trackingLocation="user_modal"
             />
-            <Text variant="paragraph" className="text-center">
+            <Text className="text-center">
                 Har du allerede en bruker?{' '}
                 <Link
                     className="underline"

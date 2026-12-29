@@ -44,7 +44,7 @@ function Reset() {
             <Heading as="h1" variant="subtitle-1">
                 Glemt passord
             </Heading>
-            <Text variant="paragraph">
+            <Text>
                 Skriv inn e-posten du brukte for å opprette brukeren, så sender
                 vi deg en lenke for å tilbakestille passordet ditt.
             </Text>

@@ -98,9 +98,7 @@ export default function Google({
     return (
         <div className="mb-4 flex w-full flex-col items-center">
             {isLoading ? (
-                <Text variant="paragraph" className="mt-2">
-                    Vent litt...
-                </Text>
+                <Text className="mt-2">Vent litt...</Text>
             ) : (
                 <SecondaryButton
                     onClick={() => {

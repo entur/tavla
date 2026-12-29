@@ -161,7 +161,7 @@ function Email() {
             </form>
             <div className="w-full rounded-sm border-2"></div>
             <Google userTrackingContext="email" trackingLocation="user_modal" />
-            <Text variant="paragraph" className="text-center">
+            <Text className="text-center">
                 Har du ikke en bruker?{' '}
                 <Link
                     className="underline"
