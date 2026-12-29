@@ -41,7 +41,7 @@ function Reset() {
                 alt=""
                 className="h-1/2 w-1/2"
             />
-            <Heading as="h1" variant="subtitle-1" spacing={{ bottom: 'xs' }}>
+            <Heading as="h1" variant="subtitle-1">
                 Glemt passord
             </Heading>
             <Text variant="paragraph" spacing={{ bottom: '3xl' }}>
