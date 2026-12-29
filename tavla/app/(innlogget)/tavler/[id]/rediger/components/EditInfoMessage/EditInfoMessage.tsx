@@ -56,9 +56,7 @@ function EditInfoMessage({
 
     return (
         <div className="flex flex-col">
-            <Text variant="paragraph" className="mb-2">
-                Infomelding
-            </Text>
+            <Text className="mb-2">Infomelding</Text>
             <Text variant="subparagraph" tone="subdued">
                 Skriv en kort tekst som vises nederst på tavla
             </Text>

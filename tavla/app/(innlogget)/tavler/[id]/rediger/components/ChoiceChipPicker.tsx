@@ -29,9 +29,7 @@ export function ChoiceChipPicker<T extends string>({
 
     return (
         <div className="flex flex-col gap-1">
-            <Text variant="paragraph" className="mb-2">
-                {label}
-            </Text>
+            <Text className="mb-2">{label}</Text>
             <ChoiceChipGroup
                 className="h-full"
                 name={name}

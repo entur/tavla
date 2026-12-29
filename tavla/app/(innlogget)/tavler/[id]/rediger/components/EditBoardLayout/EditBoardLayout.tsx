@@ -74,7 +74,6 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
         <div>
             <div className="flex flex-row gap-2">
                 <Text
-                    variant="paragraph"
                     id={ORGANISERING_STOPPESTEDER_ANCHOR_ID}
                     tabIndex={-1}
                     className="mb-2 scroll-mt-40"

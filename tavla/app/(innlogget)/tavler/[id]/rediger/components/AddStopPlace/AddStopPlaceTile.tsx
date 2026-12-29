@@ -240,9 +240,7 @@ function AddStopPlaceTile({
             />
 
             <div className="w-full">
-                <Text variant="paragraph">
-                    Skriv inn adresse, stoppested eller sted
-                </Text>
+                <Text>Skriv inn adresse, stoppested eller sted</Text>
                 <SearchableDropdown
                     noMatchesText="Ingen stoppesteder funnet"
                     items={searchPlaces}
@@ -285,13 +283,9 @@ function AddStopPlaceTile({
                             Velg hvilke stoppesteder du vil vise på tavla.
                         </Text>
                         {isLoading ? (
-                            <Text variant="paragraph">
-                                Henter stoppesteder i nærheten…
-                            </Text>
+                            <Text>Henter stoppesteder i nærheten…</Text>
                         ) : allClosestItems.length === 0 ? (
-                            <Text variant="paragraph">
-                                Fant ingen stoppesteder i nærheten
-                            </Text>
+                            <Text>Fant ingen stoppesteder i nærheten</Text>
                         ) : (
                             allClosestItems.map((item) => (
                                 <div
