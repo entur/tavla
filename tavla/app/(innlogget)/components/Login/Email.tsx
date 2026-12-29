@@ -84,7 +84,7 @@ function Email() {
     const getPathWithParams = useSearchParamsSetter<LoginPage>('login')
 
     return (
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center gap-4">
             <Image
                 src={musk}
                 aria-hidden="true"
@@ -142,7 +142,7 @@ function Email() {
                         Glemt passord?
                     </Link>
                 </p>
-                <ButtonGroup className="flex flex-col gap-4 pb-4 sm:flex-row">
+                <ButtonGroup className="flex flex-col gap-4 sm:flex-row">
                     <SubmitButton
                         variant="primary"
                         width="fluid"
@@ -159,9 +159,9 @@ function Email() {
                     </SubmitButton>
                 </ButtonGroup>
             </form>
-            <div className="mb-8 mt-4 w-full rounded-sm border-2"></div>
+            <div className="w-full rounded-sm border-2"></div>
             <Google userTrackingContext="email" trackingLocation="user_modal" />
-            <Text variant="paragraph" className="mt-10 text-center">
+            <Text variant="paragraph" className="text-center">
                 Har du ikke en bruker?{' '}
                 <Link
                     className="underline"

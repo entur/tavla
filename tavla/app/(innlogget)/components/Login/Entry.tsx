@@ -13,7 +13,7 @@ function Entry() {
     const { capture } = usePosthogTracking()
 
     return (
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center gap-4">
             <Image
                 src={squirrel}
                 aria-hidden="true"
@@ -21,7 +21,7 @@ function Entry() {
                 className="h-1/2 w-1/2"
             />
 
-            <Heading as="h1" variant="subtitle-1" spacing="xl">
+            <Heading as="h1" variant="subtitle-1">
                 Velg hvordan du vil fortsette
             </Heading>
 
