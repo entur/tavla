@@ -60,10 +60,10 @@
                 "noUnusedTemplateLiteral": "off",
                 "useTemplate": "off",
                 "noRestrictedImports": {
-                    "level": "warn",
+                    "level": "error",
                     "options": {
                         "paths": {
-                            "@entur/typography/legacy": "Old typography. In new code, use Heading, Text and the other components from @entur/typography."
+                            "@entur/typography/legacy": "Old typography. Use Heading, Text and the other components from @entur/typography."
                         }
                     }
                 }

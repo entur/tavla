@@ -142,7 +142,7 @@ When adding, removing, or modifying any `.graphql` file under `tavla/src/graphql
 
 **Linting/formatting:** Biome (not ESLint/Prettier). Pre-commit hooks run Biome on staged files via Husky.
 
-**Component library:** `@entur/*` design system components throughout the frontend.
+**Component library:** `@entur/*` design system components throughout the frontend. Text uses `Heading`, `Text`, `Label`, `Link`, `TextContainer` and the lists from `@entur/typography` (v4); Biome forbids `@entur/typography/legacy`. Space text with `gap` on the layout (text components have no margins), and wrap running text in `TextContainer`. Our global element CSS lives in the `eds.app-reset` cascade layer (`src/styles/layers.css`) so it does not override the typography.
 
 **Feature flags:** Controlled in posthog. 
 
