@@ -81,11 +81,7 @@ function EditTransportPalette({
 
     return (
         <div>
-            <Text
-                variant="paragraph"
-                className="mb-2"
-                id="transport-palette-heading"
-            >
+            <Text className="mb-2" id="transport-palette-heading">
                 Farger på transportmidler
             </Text>
             <div className="flex flex-col gap-4">

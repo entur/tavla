@@ -88,16 +88,16 @@ function CustomUrl({
                 >
                     <form action={formAction}>
                         <div className="flex flex-col w-full mb-4 gap-4">
-                            <Text variant="paragraph">
+                            <Text>
                                 Du kan selv velge en lenke til denne tavla. Den
                                 originale lenken vil fortsette å fungere selv om
                                 du legger til en egen lenke.
                             </Text>
                             <div>
-                                <Text variant="paragraph">
+                                <Text>
                                     <b>Original lenke:</b>
                                 </Text>
-                                <Text variant="paragraph" className="break-all">
+                                <Text className="break-all">
                                     {baseUrl}/{bid}
                                 </Text>
                             </div>
@@ -106,10 +106,7 @@ function CustomUrl({
                                     Egen lenke til denne tavla:
                                 </Label>
                                 <div className="rounded-lg p-1 flex flex-row items-center">
-                                    <Text
-                                        variant="paragraph"
-                                        className="shrink-0 select-none"
-                                    >
+                                    <Text className="shrink-0 select-none">
                                         {baseUrl}/
                                     </Text>
                                     <input
@@ -123,10 +120,7 @@ function CustomUrl({
                                     />
                                 </div>
                                 {feedback && (
-                                    <Text
-                                        variant="paragraph"
-                                        className="flex gap-2 text-red-600 text-sm"
-                                    >
+                                    <Text className="flex gap-2 text-red-600 text-sm">
                                         <ValidationInfoFilledIcon />
                                         {feedback}
                                     </Text>

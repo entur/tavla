@@ -54,9 +54,7 @@ export function WalkingDistanceForm({
 
     return (
         <div className="flex flex-col">
-            <Text variant="paragraph" className="mb-2">
-                Gangavstand
-            </Text>
+            <Text className="mb-2">Gangavstand</Text>
             <Text variant="subparagraph" tone="subdued">
                 Skriv inn hvor tavlen står for å vise avstand til stoppestedet.
             </Text>

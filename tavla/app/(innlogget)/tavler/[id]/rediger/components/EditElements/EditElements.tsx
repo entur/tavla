@@ -55,9 +55,7 @@ function EditElements({
 
     return (
         <div className="flex flex-col gap-1">
-            <Text variant="paragraph" className="mb-2">
-                Vis elementer
-            </Text>
+            <Text className="mb-2">Vis elementer</Text>
             <div className="mb-2 flex h-full flex-row gap-3">
                 <FilterChip
                     name="clock"
