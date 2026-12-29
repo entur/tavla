@@ -16,7 +16,6 @@ import { Footer } from 'app/_components/Footer'
 import { Navbar } from 'app/_components/Navbar'
 import PostHogPageView from 'app/_components/PostHogPageView'
 import { getUserFromSessionCookie } from './(innlogget)/utils/server'
-import 'src/styles/preflight.css'
 import './globals.css'
 
 export const metadata: Metadata = {
