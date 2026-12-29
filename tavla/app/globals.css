@@ -4,7 +4,7 @@
 @import "@entur/tokens/dist/data.css";
 @import "@entur/tokens/dist/transport.css";
 @import "./transport-palettes.css";
-/* Preflight i lag, så den ikke overstyrer @entur/typography 4. Se src/styles/layers.css. */
+/* Layered so it does not override @entur/typography 4. See src/styles/layers.css. */
 @layer eds.app-reset {
     @tailwind base;
 }
@@ -213,7 +213,7 @@
     }
 }
 
-/* Element-regler i lag, så de ikke overstyrer @entur/typography 4. Se src/styles/layers.css. */
+/* Layered so they do not override @entur/typography 4. See src/styles/layers.css. */
 @layer eds.app-reset {
     h3 {
         font-weight: 500;
