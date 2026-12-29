@@ -213,7 +213,7 @@ function ExpandableInfo() {
                         e-postadressen du oppgir. E-postadressen din blir
                         behandlet for disse formålene:
                     </Text>
-                    <UnorderedList className="pl-8">
+                    <UnorderedList>
                         <ListItem>
                             <Text as="strong" weight="bold">
                                 Innlogging og tilgang til kontoen din:{' '}
@@ -426,7 +426,7 @@ function ExpandableInfo() {
                         sporings-ID som gjenkjenner nettleseren din på tvers av
                         besøk.
                     </Text>
-                    <UnorderedList className="pl-8">
+                    <UnorderedList>
                         <ListItem>
                             <Text as="strong" weight="bold">
                                 Sporings-ID:{' '}
@@ -503,7 +503,7 @@ function ExpandableInfo() {
                         Loggene inneholder teknisk informasjon om hendelser og
                         feil i tjenesten:
                     </Text>
-                    <UnorderedList className="pl-8">
+                    <UnorderedList>
                         <ListItem>
                             <Text as="strong" weight="bold">
                                 Tavle- og mappe-ID:{' '}
@@ -548,7 +548,7 @@ function ExpandableInfo() {
                         fører tilgangslogger over forespørslene som kommer inn.
                         Disse loggene registrerer blant annet:
                     </Text>
-                    <UnorderedList className="pl-8">
+                    <UnorderedList>
                         <ListItem>
                             <Text as="strong" weight="bold">
                                 IP-adresse:{' '}
@@ -598,7 +598,7 @@ function ExpandableInfo() {
                         informasjon til oss slik at vi kan måle bruk av
                         tjenesten. Dette omfatter:
                     </Text>
-                    <UnorderedList className="pl-8">
+                    <UnorderedList>
                         <ListItem>
                             <Text as="strong" weight="bold">
                                 Tavle-ID:{' '}
@@ -642,7 +642,7 @@ function ExpandableInfo() {
                         rettigheter har vi inngått databehandleravtaler som
                         regulerer hvordan opplysningene kan behandles:
                     </Text>
-                    <UnorderedList className="pl-8">
+                    <UnorderedList>
                         <ListItem>
                             <Text as="strong" weight="bold">
                                 Google Cloud Platform:{' '}
