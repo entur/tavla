@@ -31,7 +31,7 @@ export function SetFilter({
 }) {
     if (quays.length === 0)
         return (
-            <Text variant="paragraph" className="italic">
+            <Text className="italic">
                 Det er ingen avganger fra dette stoppestedet de neste syv
                 dagene.
             </Text>
