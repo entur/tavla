@@ -1,4 +1,4 @@
-import { Heading1, LeadParagraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { EditBoard } from 'app/(innlogget)/tavler/[id]/rediger/components/EditBoard'
 import { DEFAULT_BOARD_NAME } from 'app/(innlogget)/utils/constants'
 import { userCanEditBoard } from 'app/(innlogget)/utils/firebase'
@@ -49,15 +49,17 @@ export default async function LagTavleEditorPage(props: Props) {
 
     return (
         <main id="main-content" className="container flex flex-col gap-8 pt-4">
-            <div className="mb-16">
-                <Heading1 as="h1">Lag en tavle</Heading1>
-                <LeadParagraph className="max-w-prose">
+            <div className="mb-16 flex flex-col gap-4">
+                <Heading variant="title-1" as="h1">
+                    Lag en tavle
+                </Heading>
+                <Text variant="leading" className="max-w-prose">
                     Søk opp din adresse eller ditt nærmeste stoppested og lag en
                     tavle med avganger i nærheten. Tilpass utseende og innhold
                     etter ditt behov. Når du er fornøyd med tavla kan du klikke
                     på "Få lenke til tavla" og få en lenke du kan dele med
                     andre, eller vise på en skjerm.
-                </LeadParagraph>
+                </Text>
             </div>
             <EditBoard
                 board={board}

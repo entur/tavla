@@ -1,5 +1,5 @@
 import { Button } from '@entur/button'
-import { Heading3 } from '@entur/typography/legacy'
+import { Heading } from '@entur/typography'
 import BeaverIllustration from 'assets/illustrations/Beaver.png'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
@@ -24,9 +24,11 @@ export default async function NotFound() {
     return (
         <main
             id="main-content"
-            className="container flex flex-col items-center pb-10"
+            className="container flex flex-col items-center gap-4 pb-10 pt-6"
         >
-            <Heading3 as="h1">Denne siden finnes ikke!</Heading3>
+            <Heading variant="subtitle-1" as="h1">
+                Denne siden finnes ikke!
+            </Heading>
             <Image
                 src={BeaverIllustration}
                 className="w-1/2 lg:w-1/4"
