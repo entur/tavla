@@ -2,7 +2,7 @@
 
 import { FilterChip } from '@entur/chip'
 import { FeedbackText } from '@entur/form'
-import { Paragraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { startTransition, useActionState } from 'react'
@@ -55,7 +55,9 @@ function EditElements({
 
     return (
         <div className="flex flex-col gap-1">
-            <Paragraph className="mb-2">Vis elementer</Paragraph>
+            <Text variant="paragraph" className="mb-2">
+                Vis elementer
+            </Text>
             <div className="mb-2 flex h-full flex-row gap-3">
                 <FilterChip
                     name="clock"

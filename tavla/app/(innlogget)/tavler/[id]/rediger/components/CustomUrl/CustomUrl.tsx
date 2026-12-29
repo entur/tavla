@@ -5,7 +5,7 @@ import { ButtonGroup, IconButton, SecondaryButton } from '@entur/button'
 import { EditIcon, ValidationInfoFilledIcon } from '@entur/icons'
 import { Modal } from '@entur/modal'
 import { Tooltip } from '@entur/tooltip'
-import { Paragraph } from '@entur/typography/legacy'
+import { Label, Text } from '@entur/typography'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import {
     TRACKING_DEBOUNCE_TIME,
@@ -87,52 +87,51 @@ function CustomUrl({
                     title="Legg til egen lenke"
                 >
                     <form action={formAction}>
-                        <div className="flex flex-col w-full mb-4">
-                            <Paragraph>
+                        <div className="flex flex-col w-full mb-4 gap-4">
+                            <Text variant="paragraph">
                                 Du kan selv velge en lenke til denne tavla. Den
                                 originale lenken vil fortsette å fungere selv om
                                 du legger til en egen lenke.
-                            </Paragraph>
-                            <Paragraph margin="none">
-                                <b>Original lenke:</b>
-                            </Paragraph>
-                            <Paragraph className="break-all">
-                                {baseUrl}/{bid}
-                            </Paragraph>
-                            <Paragraph
-                                as="label"
-                                htmlFor={inputId}
-                                margin="none"
-                                className="font-bold"
-                            >
-                                Egen lenke til denne tavla:
-                            </Paragraph>
-                            <div className="rounded-lg p-1 flex flex-row items-center">
-                                <Paragraph
-                                    margin="none"
-                                    className="shrink-0 select-none"
-                                >
-                                    {baseUrl}/
-                                </Paragraph>
-                                <input
-                                    id={inputId}
-                                    name="customUrl"
-                                    className={`outline-none min-w-0 border rounded px-2 py-1 pl-0.5 focus:ring-2 focus:ring-primary ${feedback ? 'border-red-500' : 'border-strokeSubdued'}`}
-                                    defaultValue={customUrl}
-                                    onChange={(f) =>
-                                        handleChange(f.target.value)
-                                    }
-                                />
+                            </Text>
+                            <div>
+                                <Text variant="paragraph">
+                                    <b>Original lenke:</b>
+                                </Text>
+                                <Text variant="paragraph" className="break-all">
+                                    {baseUrl}/{bid}
+                                </Text>
                             </div>
-                            {feedback && (
-                                <Paragraph
-                                    margin="none"
-                                    className="flex gap-2 text-red-600 text-sm"
-                                >
-                                    <ValidationInfoFilledIcon />
-                                    {feedback}
-                                </Paragraph>
-                            )}
+                            <div>
+                                <Label htmlFor={inputId}>
+                                    Egen lenke til denne tavla:
+                                </Label>
+                                <div className="rounded-lg p-1 flex flex-row items-center">
+                                    <Text
+                                        variant="paragraph"
+                                        className="shrink-0 select-none"
+                                    >
+                                        {baseUrl}/
+                                    </Text>
+                                    <input
+                                        id={inputId}
+                                        name="customUrl"
+                                        className={`outline-none min-w-0 border rounded px-2 py-1 pl-0.5 focus:ring-2 focus:ring-primary ${feedback ? 'border-red-500' : 'border-strokeSubdued'}`}
+                                        defaultValue={customUrl}
+                                        onChange={(f) =>
+                                            handleChange(f.target.value)
+                                        }
+                                    />
+                                </div>
+                                {feedback && (
+                                    <Text
+                                        variant="paragraph"
+                                        className="flex gap-2 text-red-600 text-sm"
+                                    >
+                                        <ValidationInfoFilledIcon />
+                                        {feedback}
+                                    </Text>
+                                )}
+                            </div>
                         </div>
                         <ButtonGroup className="mt-8 flex flex-row gap-4">
                             <SecondaryButton

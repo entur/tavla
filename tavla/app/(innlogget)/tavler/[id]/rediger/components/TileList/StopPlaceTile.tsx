@@ -6,7 +6,7 @@ import type {
 import { SecondaryButton } from '@entur/button'
 import { FeedbackText } from '@entur/form'
 import { EditIcon } from '@entur/icons'
-import { LeadParagraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import TransportIcon from 'app/_components/TransportIcon/TransportIcon'
 import {
     getTransportModesFromLines,
@@ -59,12 +59,9 @@ export function StopPlaceTile({
                         attributes={dragHandleAttributes}
                         listeners={dragHandleListeners}
                     />
-                    <LeadParagraph
-                        margin="none"
-                        className=" text-base md:text-lg"
-                    >
+                    <Text variant="leading" className="text-base md:text-lg">
                         {tile.displayName ?? tile.name}
-                    </LeadParagraph>
+                    </Text>
                     <div className="hidden md:flex md:gap-1">
                         {transportModes.map((mode) => (
                             <TransportIcon

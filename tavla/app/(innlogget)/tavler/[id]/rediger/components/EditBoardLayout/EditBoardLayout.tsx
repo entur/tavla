@@ -1,6 +1,6 @@
 'use client'
 import { FeedbackText, Radio, RadioGroup } from '@entur/form'
-import { Paragraph, SubParagraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { startTransition, useActionState, useMemo, useOptimistic } from 'react'
@@ -73,20 +73,21 @@ export function EditBoardLayout({ board, trackingLocation }: Props) {
     return (
         <div>
             <div className="flex flex-row gap-2">
-                <Paragraph
+                <Text
+                    variant="paragraph"
                     id={ORGANISERING_STOPPESTEDER_ANCHOR_ID}
                     tabIndex={-1}
                     className="mb-2 scroll-mt-40"
                 >
                     Organisering av stoppesteder
-                </Paragraph>
+                </Text>
                 <NewFeatureTag />
             </div>
-            <SubParagraph className="mb-4">
+            <Text variant="subparagraph" className="mb-4">
                 Velg hvordan stoppestedene skal være organisert på Tavla. Dersom
                 du velger automatisk, vil de organiseres basert på dimensjonene
                 til skjermen.{' '}
-            </SubParagraph>
+            </Text>
             <div
                 className={
                     viewLayoutsVertically
