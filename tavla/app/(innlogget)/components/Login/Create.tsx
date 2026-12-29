@@ -70,7 +70,7 @@ function Create() {
     const [state, action] = useActionState(submit, undefined)
 
     return (
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center gap-4">
             <Image
                 src={musk}
                 aria-hidden="true"
@@ -113,7 +113,7 @@ function Create() {
                 </div>
                 <FormError {...getFormFeedbackForField('user', state)} />
                 <FormError {...getFormFeedbackForField('general', state)} />
-                <ButtonGroup className="flex flex-row gap-4 pb-4">
+                <ButtonGroup className="flex flex-row gap-4">
                     <SubmitButton
                         variant="primary"
                         width="fluid"
@@ -137,12 +137,12 @@ function Create() {
                 </Link>
                 .
             </Text>
-            <div className="mb-8 mt-4 w-full rounded-sm border-2"></div>
+            <div className="w-full rounded-sm border-2"></div>
             <Google
                 userTrackingContext="create"
                 trackingLocation="user_modal"
             />
-            <Text variant="paragraph" className="mt-10 text-center">
+            <Text variant="paragraph" className="text-center">
                 Har du allerede en bruker?{' '}
                 <Link
                     className="underline"

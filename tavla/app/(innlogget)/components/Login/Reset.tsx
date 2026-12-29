@@ -34,7 +34,7 @@ function Reset() {
     }
     const [state, action] = useActionState(submit, undefined)
     return (
-        <div className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-center gap-4 text-center">
             <Image
                 src={musk}
                 aria-hidden="true"
@@ -44,7 +44,7 @@ function Reset() {
             <Heading as="h1" variant="subtitle-1">
                 Glemt passord
             </Heading>
-            <Text variant="paragraph" spacing={{ bottom: '3xl' }}>
+            <Text variant="paragraph">
                 Skriv inn e-posten du brukte for å opprette brukeren, så sender
                 vi deg en lenke for å tilbakestille passordet ditt.
             </Text>
