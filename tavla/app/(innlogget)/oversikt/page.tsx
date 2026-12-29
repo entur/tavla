@@ -1,4 +1,4 @@
-import { Heading1 } from '@entur/typography'
+import { Heading1 } from '@entur/typography/legacy'
 import { getLastSeen } from 'app/_utils/getLastSeen'
 import {
     getFoldersForUser,

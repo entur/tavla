@@ -1,4 +1,4 @@
-import { Heading5 } from '@entur/typography'
+import { Heading5 } from '@entur/typography/legacy'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import type { EventProps } from 'app/posthog/events'
 import {

@@ -2,7 +2,7 @@
 import { CopyableText } from '@entur/alert'
 import { PrimaryButton } from '@entur/button'
 import { CopyIcon, ExternalIcon } from '@entur/icons'
-import { Heading2, Paragraph } from '@entur/typography'
+import { Heading2, Paragraph } from '@entur/typography/legacy'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { PublishedBoardSurvey } from './PublishedBoardSurvey'
 

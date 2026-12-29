@@ -6,7 +6,7 @@ import type {
 import { SecondaryButton } from '@entur/button'
 import { FeedbackText } from '@entur/form'
 import { EditIcon } from '@entur/icons'
-import { LeadParagraph } from '@entur/typography'
+import { LeadParagraph } from '@entur/typography/legacy'
 import TransportIcon from 'app/_components/TransportIcon/TransportIcon'
 import {
     getTransportModesFromLines,

@@ -1,7 +1,7 @@
 'use client'
 import { Button, ButtonGroup } from '@entur/button'
 import { Dropdown, type NormalizedDropdownItemType } from '@entur/dropdown'
-import { Heading2, Label, Paragraph } from '@entur/typography'
+import { Heading2, Label, Paragraph } from '@entur/typography/legacy'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'

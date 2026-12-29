@@ -1,5 +1,5 @@
 'use client'
-import { Heading4 } from '@entur/typography'
+import { Heading4 } from '@entur/typography/legacy'
 import type { LOCATIONS } from 'app/posthog/events'
 import type { BoardDB } from 'types/db-types/boards'
 import { AddStopPlaceTile } from './AddStopPlace/AddStopPlaceTile'

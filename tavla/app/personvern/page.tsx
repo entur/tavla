@@ -1,4 +1,4 @@
-import { Heading1, Heading2, Paragraph } from '@entur/typography'
+import { Heading1, Heading2, Paragraph } from '@entur/typography/legacy'
 import doves from 'assets/illustrations/Doves.png'
 import hedgehog from 'assets/illustrations/Hedgehog.png'
 import squirrel from 'assets/illustrations/Squirrel.png'

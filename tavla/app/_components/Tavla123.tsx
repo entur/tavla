@@ -1,5 +1,5 @@
 import { MapPinIcon, NewIcon, ShareIcon } from '@entur/icons'
-import { Heading1, Heading3, Paragraph } from '@entur/typography'
+import { Heading1, Heading3, Paragraph } from '@entur/typography/legacy'
 
 export function Tavla123() {
     return (

@@ -1,6 +1,6 @@
 import { ButtonGroup } from '@entur/button'
 import { FolderIcon } from '@entur/icons'
-import { Heading1, Label, Paragraph } from '@entur/typography'
+import { Heading1, Label, Paragraph } from '@entur/typography/legacy'
 import { getLastSeen } from 'app/_utils/getLastSeen'
 import {
     getBoardsForFolder,

@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@entur/button'
-import { Heading3 } from '@entur/typography'
+import { Heading3 } from '@entur/typography/legacy'
 import * as Sentry from '@sentry/nextjs'
 import BeaverIllustration from 'assets/illustrations/Beaver.png'
 import Image from 'next/image'

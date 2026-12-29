@@ -1,5 +1,5 @@
 import { FilterChip } from '@entur/chip'
-import { Heading5, SubParagraph } from '@entur/typography'
+import { Heading5, SubParagraph } from '@entur/typography/legacy'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { type TileColumnDB, TileColumns } from 'src/types/db-types/boards'

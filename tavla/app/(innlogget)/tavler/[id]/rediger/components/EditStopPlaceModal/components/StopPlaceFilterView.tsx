@@ -1,4 +1,4 @@
-import { Paragraph } from '@entur/typography'
+import { Paragraph } from '@entur/typography/legacy'
 import TransportIcon from 'app/_components/TransportIcon/TransportIcon'
 import type { EventProps } from 'app/posthog/events'
 import { useMemo } from 'react'

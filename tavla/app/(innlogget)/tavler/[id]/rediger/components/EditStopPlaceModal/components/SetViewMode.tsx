@@ -1,11 +1,11 @@
 import { RadioGroup, RadioPanel } from '@entur/form'
+import { Heading5, SubParagraph } from '@entur/typography/legacy'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import Fremhev from 'assets/illustrations/Fremhev-neste-avgang.svg'
 import Liste from 'assets/illustrations/Liste.svg'
 import type { StaticImport } from 'next/dist/shared/lib/get-img-props'
 import Image from 'next/image'
-import { Heading5, SubParagraph } from 'node_modules/@entur/typography'
 import type { TileViewMode } from 'src/types/db-types/boards'
 
 const viewModes: {

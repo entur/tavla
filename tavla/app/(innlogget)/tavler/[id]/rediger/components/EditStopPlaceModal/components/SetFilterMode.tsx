@@ -1,7 +1,7 @@
 import { RadioGroup, RadioPanel } from '@entur/form'
+import { SubParagraph } from '@entur/typography/legacy'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
-import { SubParagraph } from 'node_modules/@entur/typography'
 import type { FilterMode } from './SetFilter'
 
 const filterModes: { value: FilterMode; title: string; description: string }[] =

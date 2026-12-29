@@ -2,7 +2,7 @@
 import { Button } from '@entur/button'
 import { ImageIcon } from '@entur/icons'
 import { Modal } from '@entur/modal'
-import { Paragraph } from '@entur/typography'
+import { Paragraph } from '@entur/typography/legacy'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import Image from 'next/image'
 import { useState } from 'react'

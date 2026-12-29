@@ -3,7 +3,7 @@ import {
     Heading1,
     Heading2,
     Paragraph,
-} from '@entur/typography'
+} from '@entur/typography/legacy'
 import HedgehogIllustration from 'assets/illustrations/Hedgehog.png'
 import type { Metadata } from 'next'
 import Image from 'next/image'

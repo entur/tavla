@@ -1,6 +1,6 @@
 'use client'
 import { SearchIcon } from '@entur/icons'
-import { Label } from '@entur/typography'
+import { Label } from '@entur/typography/legacy'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import type { LastSeen } from 'app/_utils/getLastSeen'
 import type { Folder } from 'app/(innlogget)/utils/types'

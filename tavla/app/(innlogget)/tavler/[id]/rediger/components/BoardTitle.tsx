@@ -1,5 +1,5 @@
+import { Heading1 } from '@entur/typography/legacy'
 import type { EventProps } from 'app/posthog/events'
-import { Heading1 } from 'node_modules/@entur/typography'
 import type { BoardDB } from 'types/db-types/boards'
 import { EditBoardTitle } from './EditTitle/EditTitle'
 
