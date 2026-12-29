@@ -2,7 +2,7 @@
 
 import { ButtonGroup, SecondaryButton } from '@entur/button'
 import { EmailIcon } from '@entur/icons'
-import { Heading3 } from '@entur/typography/legacy'
+import { Heading } from '@entur/typography'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import squirrel from 'assets/illustrations/Squirrel.png'
 import Image from 'next/image'
@@ -21,9 +21,9 @@ function Entry() {
                 className="h-1/2 w-1/2"
             />
 
-            <Heading3 as="h1" className="mb-6">
+            <Heading as="h1" variant="subtitle-1" spacing="xl">
                 Velg hvordan du vil fortsette
-            </Heading3>
+            </Heading>
 
             <ButtonGroup className="flex w-full flex-col pb-4">
                 <SecondaryButton

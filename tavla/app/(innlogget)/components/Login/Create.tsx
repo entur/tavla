@@ -1,7 +1,7 @@
 'use client'
 
 import { ButtonGroup } from '@entur/button'
-import { Heading3, Paragraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
@@ -78,9 +78,9 @@ function Create() {
                 className="h-1/2 w-1/2"
             />
 
-            <Heading3 margin="bottom" as="h1">
+            <Heading as="h1" variant="subtitle-1" spacing={{ bottom: 'xs' }}>
                 Opprett ny bruker
-            </Heading3>
+            </Heading>
             <form className="flex w-full flex-col gap-4" action={action}>
                 <div>
                     <ClientOnlyTextField
@@ -129,20 +129,20 @@ function Create() {
                     </SubmitButton>
                 </ButtonGroup>
             </form>
-            <Paragraph className="text-center text-sm" margin="none">
+            <Text variant="paragraph" className="text-center text-sm">
                 Ved å opprette en bruker samtykker du til at vi behandler
                 personopplysninger som beskrevet i{' '}
                 <Link className="underline" href="/personvern">
                     personvernerklæringen
                 </Link>
                 .
-            </Paragraph>
+            </Text>
             <div className="mb-8 mt-4 w-full rounded-sm border-2"></div>
             <Google
                 userTrackingContext="create"
                 trackingLocation="user_modal"
             />
-            <Paragraph className="mt-10 text-center" margin="none">
+            <Text variant="paragraph" className="mt-10 text-center">
                 Har du allerede en bruker?{' '}
                 <Link
                     className="underline"
@@ -156,7 +156,7 @@ function Create() {
                 >
                     Logg inn
                 </Link>
-            </Paragraph>
+            </Text>
         </div>
     )
 }
