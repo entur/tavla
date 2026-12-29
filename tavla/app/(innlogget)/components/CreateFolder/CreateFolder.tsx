@@ -2,7 +2,7 @@
 import { Button, ButtonGroup, SecondaryButton } from '@entur/button'
 import { FolderIcon } from '@entur/icons'
 import { Modal } from '@entur/modal'
-import { Heading2, Label, Paragraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
@@ -49,14 +49,18 @@ function CreateFolder() {
                     className="h-1/2 w-1/2"
                 />
 
-                <Heading2 as="h1">Opprett mappe</Heading2>
-                <Paragraph className="mb-4 mt-4 text-center">
+                <Heading as="h1" variant="title-2">
+                    Opprett mappe
+                </Heading>
+                <Text className="mb-4 mt-4 text-center">
                     Mappen gir deg mulighet til å samarbeide om tavler med
                     andre. Tavlene vil også organiseres etter mappe i
                     tavleoversikten.
-                </Paragraph>
+                </Text>
                 <form className="flex w-full flex-col" action={formAction}>
-                    <Label>Sett navn på mappen. Feltet er påkrevd.</Label>
+                    <Text variant="subparagraph" tone="subdued">
+                        Sett navn på mappen. Feltet er påkrevd.
+                    </Text>
                     <ClientOnlyTextField
                         size="medium"
                         label="Mappenavn"
