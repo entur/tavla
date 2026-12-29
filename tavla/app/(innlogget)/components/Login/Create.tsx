@@ -78,7 +78,7 @@ function Create() {
                 className="h-1/2 w-1/2"
             />
 
-            <Heading as="h1" variant="subtitle-1" spacing={{ bottom: 'xs' }}>
+            <Heading as="h1" variant="subtitle-1">
                 Opprett ny bruker
             </Heading>
             <form className="flex w-full flex-col gap-4" action={action}>
