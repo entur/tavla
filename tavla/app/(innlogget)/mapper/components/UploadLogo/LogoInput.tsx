@@ -142,7 +142,7 @@ function Filename({ fileName }: { fileName?: string }) {
     if (pending)
         return (
             <div className="flex h-full w-full flex-col items-center">
-                <Text variant="paragraph">Laster opp logo..</Text>
+                <Text>Laster opp logo..</Text>
                 <Loader className="w-full" />
             </div>
         )
@@ -158,9 +158,7 @@ function Filename({ fileName }: { fileName?: string }) {
         <div className="flex flex-col py-4 font-medium">
             <div className="flex flex-row gap-4">
                 <UploadIcon size={24} alt="" />
-                <Text variant="paragraph">
-                    Dra bilde eller klikk for å laste opp logo
-                </Text>
+                <Text>Dra bilde eller klikk for å laste opp logo</Text>
             </div>
             <Text variant="caption" className="text-center">
                 Maksimal størrelse: 10 MB

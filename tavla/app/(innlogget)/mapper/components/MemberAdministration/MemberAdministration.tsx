@@ -53,7 +53,7 @@ function MemberAdministration({
                 size="medium"
             >
                 <div className="flex flex-col gap-6">
-                    <Text variant="paragraph">
+                    <Text>
                         Administrer hvem som skal ha tilgang til tavlene i denne
                         mappen. Du kan kun legge til medlemmer som har opprettet
                         en bruker på Tavla.

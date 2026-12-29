@@ -70,7 +70,7 @@ function Move({ board }: { board: BoardDB }) {
                 }
                 className="flex flex-col items-center"
             >
-                <Text variant="paragraph" className="mb-5 text-center">
+                <Text className="mb-5 text-center">
                     Velg hvilken mappe du vil flytte tavlen til. Vær oppmerksom
                     på at når du flytter en tavle vil tilgangene endres basert
                     på hvem som har tilgang til mappen.
