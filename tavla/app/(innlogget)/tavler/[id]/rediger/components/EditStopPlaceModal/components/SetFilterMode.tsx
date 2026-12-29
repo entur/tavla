@@ -1,5 +1,5 @@
 import { RadioGroup, RadioPanel } from '@entur/form'
-import { SubParagraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import type { FilterMode } from './SetFilter'
@@ -56,7 +56,7 @@ export function SetFilterMode({
                         title={mode.title}
                         className="w-full"
                     >
-                        <SubParagraph>{mode.description}</SubParagraph>
+                        <Text variant="subparagraph">{mode.description}</Text>
                     </RadioPanel>
                 ))}
             </div>

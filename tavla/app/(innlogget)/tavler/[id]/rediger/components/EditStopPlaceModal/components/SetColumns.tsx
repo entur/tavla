@@ -1,5 +1,5 @@
 import { FilterChip } from '@entur/chip'
-import { Heading5, SubParagraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { type TileColumnDB, TileColumns } from 'src/types/db-types/boards'
@@ -56,14 +56,14 @@ export function SetColumns({
 
     return (
         <div className="flex flex-col gap-4">
-            <Heading5 as="h2">
+            <Heading as="h2" variant="section-1">
                 Hvilke kolonner vil du at skal vises på tavla?
-            </Heading5>
+            </Heading>
             {isCombined && (
-                <SubParagraph className="mb-2 !text-error">
+                <Text variant="subparagraph" className="mb-2 !text-error">
                     Du har samlet stoppestedene i én liste og har derfor ikke
                     mulighet til å velge kolonner.
-                </SubParagraph>
+                </Text>
             )}
             {!isCombined && (
                 <div className="flex flex-row flex-wrap gap-1">

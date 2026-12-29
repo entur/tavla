@@ -1,5 +1,5 @@
 import { Checkbox } from '@entur/form'
-import { Heading5, SubParagraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import type { EventProps } from 'app/posthog/events'
 import {
@@ -50,12 +50,14 @@ function SetOffsetDepartureTime({
 
     return (
         <div className="flex flex-col gap-4">
-            <Heading5 as="h2">Forskyv avgangstid</Heading5>
+            <Heading as="h2" variant="section-1">
+                Forskyv avgangstid
+            </Heading>
             <div className="flex flex-col gap-2">
-                <SubParagraph>
+                <Text variant="subparagraph">
                     Vis kun avganger som går om mer enn et valgt antall
                     minutter.
-                </SubParagraph>
+                </Text>
                 <ClientOnlyTextField
                     label="Antall minutter"
                     id="offset"
