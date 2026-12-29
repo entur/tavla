@@ -1,0 +1,2 @@
+/* Lagrekkefølge for typography 4. Må lastes før all annen CSS. Se preflight.css. */
+@layer eds.reset, eds.app-reset, eds.base, eds.components;
