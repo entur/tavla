@@ -68,7 +68,7 @@ function Hjelp() {
                             href="https://github.com/entur/tavla"
                             target="_blank"
                         >
-                            sjekk ut koden på GitHub (åpnes i ny fane)
+                            sjekk ut koden på GitHub
                         </EnturLink>
                         . Dette gjør at du kan følge utviklingen av produktet
                         direkte og foreslå forbedringer selv.

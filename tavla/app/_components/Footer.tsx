@@ -47,7 +47,7 @@ function Footer({ loggedIn }: { loggedIn: boolean }) {
                                     }
                                     target="_blank"
                                 >
-                                    Kontakt kundesenteret (åpnes i ny fane)
+                                    Kontakt kundesenteret
                                 </EnturLink>
                             </li>
                             <li>
@@ -89,7 +89,7 @@ function Footer({ loggedIn }: { loggedIn: boolean }) {
                                     href="https://uustatus.no/nb/erklaringer/publisert/ffb3d21b-fbb4-48ed-9043-bb2a904f3143"
                                     target="_blank"
                                 >
-                                    Tilgjengelighetserklæring (åpnes i ny fane)
+                                    Tilgjengelighetserklæring
                                 </EnturLink>
                             </li>
                             {loggedIn && (
@@ -126,7 +126,7 @@ function Footer({ loggedIn }: { loggedIn: boolean }) {
                                         })
                                     }
                                 >
-                                    GitHub (åpnes i ny fane)
+                                    GitHub
                                 </EnturLink>
                                 <GithubIcon size={25} aria-hidden />
                             </li>
