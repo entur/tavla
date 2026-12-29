@@ -1,6 +1,6 @@
 'use client'
 import { ChoiceChip, ChoiceChipGroup } from '@entur/chip'
-import { Paragraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import { useState } from 'react'
 
 type ChoiceChipProps<T> = {
@@ -29,7 +29,9 @@ export function ChoiceChipPicker<T extends string>({
 
     return (
         <div className="flex flex-col gap-1">
-            <Paragraph className="mb-2">{label}</Paragraph>
+            <Text variant="paragraph" className="mb-2">
+                {label}
+            </Text>
             <ChoiceChipGroup
                 className="h-full"
                 name={name}

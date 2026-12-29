@@ -1,7 +1,7 @@
 'use client'
 import type { NormalizedDropdownItemType } from '@entur/dropdown'
 import { SearchableDropdown } from '@entur/dropdown'
-import { Label, Paragraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import ClientOnly from 'app/_components/NoSSR/ClientOnly'
 import { usePointSearch } from 'app/_hooks/usePointSearch'
 import type { EventProps } from 'app/posthog/events'
@@ -54,10 +54,12 @@ export function WalkingDistanceForm({
 
     return (
         <div className="flex flex-col">
-            <Paragraph className="mb-2">Gangavstand</Paragraph>
-            <Label>
+            <Text variant="paragraph" className="mb-2">
+                Gangavstand
+            </Text>
+            <Text variant="subparagraph" tone="subdued">
                 Skriv inn hvor tavlen står for å vise avstand til stoppestedet.
-            </Label>
+            </Text>
             <ClientOnly>
                 <SearchableDropdown
                     label="Hvor befinner tavlen seg?"

@@ -1,4 +1,4 @@
-import { Heading1 } from '@entur/typography/legacy'
+import { Heading } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import type { BoardDB } from 'types/db-types/boards'
 import { EditBoardTitle } from './EditTitle/EditTitle'
@@ -12,9 +12,9 @@ export function BoardTitle({
 }) {
     return (
         <div className="flex items-center gap-4 w-full justify-start">
-            <Heading1 as="h1" margin="none" className="min-w-0 break-words">
+            <Heading as="h1" variant="title-1" className="min-w-0 break-words">
                 {board.meta.title}
-            </Heading1>
+            </Heading>
             <div className="shrink-0">
                 <EditBoardTitle
                     board={board}

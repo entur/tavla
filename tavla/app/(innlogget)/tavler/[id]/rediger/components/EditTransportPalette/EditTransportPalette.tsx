@@ -1,6 +1,6 @@
 'use client'
 import { FeedbackText, Radio, RadioGroup } from '@entur/form'
-import { Paragraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import {
@@ -81,9 +81,13 @@ function EditTransportPalette({
 
     return (
         <div>
-            <Paragraph className="mb-2" id="transport-palette-heading">
+            <Text
+                variant="paragraph"
+                className="mb-2"
+                id="transport-palette-heading"
+            >
                 Farger på transportmidler
-            </Paragraph>
+            </Text>
             <div className="flex flex-col gap-4">
                 <RadioGroup
                     name="transportPalette"
