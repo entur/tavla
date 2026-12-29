@@ -1,4 +1,4 @@
-import { Paragraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import type { QuaysFilterDB, StopPlaceFilterDB } from 'types/db-types/boards'
 import type { QuayWithFrontText } from '../../utils/types'
@@ -31,10 +31,10 @@ export function SetFilter({
 }) {
     if (quays.length === 0)
         return (
-            <Paragraph className="italic">
+            <Text variant="paragraph" className="italic">
                 Det er ingen avganger fra dette stoppestedet de neste syv
                 dagene.
-            </Paragraph>
+            </Text>
         )
 
     const handleModeChange = (mode: FilterMode) => {
