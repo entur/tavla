@@ -129,7 +129,7 @@ function Create() {
                     </SubmitButton>
                 </ButtonGroup>
             </form>
-            <Text variant="paragraph" className="text-center text-sm">
+            <Text variant="subparagraph" className="text-center">
                 Ved å opprette en bruker samtykker du til at vi behandler
                 personopplysninger som beskrevet i{' '}
                 <Link className="underline" href="/personvern">
