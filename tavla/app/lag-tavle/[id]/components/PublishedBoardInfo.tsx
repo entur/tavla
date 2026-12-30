@@ -2,7 +2,7 @@
 import { CopyableText } from '@entur/alert'
 import { PrimaryButton } from '@entur/button'
 import { CopyIcon, ExternalIcon } from '@entur/icons'
-import { Heading2, Paragraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { PublishedBoardSurvey } from './PublishedBoardSurvey'
 
@@ -16,14 +16,14 @@ export function PublishedBoardInfo({ boardLink }: { boardLink: string }) {
 
     return (
         <div className="flex flex-col items-center gap-4 pt-16 text-center">
-            <Heading2 as="h1" margin="none">
+            <Heading variant="title-2" as="h1">
                 Tavla er publisert!
-            </Heading2>
-            <Paragraph margin="none" className="max-w-prose">
+            </Heading>
+            <Text className="max-w-prose">
                 Kopier lenken og del den med andre, eller vis den på en skjerm.
                 Siden du ikke er logget inn, kan du ikke lenger redigere denne
                 tavla.
-            </Paragraph>
+            </Text>
             <CopyableText
                 className="max-w-prose"
                 successHeading=""

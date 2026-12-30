@@ -1,6 +1,6 @@
 'use client'
 import { ExpandablePanel } from '@entur/expand'
-import { ListItem } from '@entur/typography/legacy'
+import { ListItem, UnorderedList } from '@entur/typography'
 
 function Questions() {
     return (
@@ -59,13 +59,13 @@ function Questions() {
                 Tavla er utviklet med tanke på at vi skal støtte eldre
                 nettlesere siden mange skjermer har eldre, innebygde nettlesere.
                 De eldste nettleserversjonene vi støtter er:
-                <ul className="list-disc pl-6">
+                <UnorderedList>
                     <ListItem>Chromium 49</ListItem>
                     <ListItem>Firefox 52</ListItem>
                     <ListItem>Safari 11</ListItem>
                     <ListItem>Edge 80</ListItem>
                     <ListItem>Opera 36</ListItem>
-                </ul>
+                </UnorderedList>
                 Det kan hende Tavla fungerer på enda eldre versjoner, men vi
                 støtter aktivt de overnevnte versjonene, og alle nyere
                 versjoner. Om Tavla fungerer eller ikke, kommer også an på

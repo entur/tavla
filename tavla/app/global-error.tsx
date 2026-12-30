@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@entur/button'
-import { Heading3 } from '@entur/typography/legacy'
+import { Heading } from '@entur/typography'
 import * as Sentry from '@sentry/nextjs'
 import BeaverIllustration from 'assets/illustrations/Beaver.png'
 import Image from 'next/image'
@@ -47,8 +47,10 @@ export default function GlobalErrorPage({
     return (
         <html lang="no">
             <body>
-                <main className="container flex flex-col items-center pb-10">
-                    <Heading3 as="h1">Au da! Noe gikk galt!</Heading3>
+                <main className="container flex flex-col items-center gap-4 pb-10 pt-6">
+                    <Heading variant="subtitle-1" as="h1">
+                        Au da! Noe gikk galt!
+                    </Heading>
                     <Image
                         src={BeaverIllustration}
                         className="w-1/2 lg:w-1/4"

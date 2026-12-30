@@ -1,9 +1,4 @@
-import {
-    Link as EnturLink,
-    Heading1,
-    Heading2,
-    Paragraph,
-} from '@entur/typography/legacy'
+import { Link as EnturLink, Heading, Text } from '@entur/typography'
 import HedgehogIllustration from 'assets/illustrations/Hedgehog.png'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -18,17 +13,19 @@ function Hjelp() {
     return (
         <main id="main-content">
             <div className="bg-secondary">
-                <div className="flex-start container flex flex-row justify-between gap-10 pb-4 pt-12 lg:w-3/4 xl:w-1/2">
-                    <div className="align-center">
-                        <Heading1>Ofte stilte spørsmål</Heading1>
-                        <Paragraph>
+                <div className="flex-start container flex flex-row justify-between gap-10 pb-12 pt-12 lg:w-3/4 xl:w-1/2">
+                    <div className="flex flex-col gap-4">
+                        <Heading as="h1" variant="title-1">
+                            Ofte stilte spørsmål
+                        </Heading>
+                        <Text>
                             Nedenfor kan du finne svar på ofte stilte spørsmål.
                             Finner du ikke svaret du leter etter, ber vi deg{' '}
                             <EnturLink href="mailto:tavla@entur.org">
                                 ta kontakt med oss på tavla@entur.org
                             </EnturLink>
                             .
-                        </Paragraph>
+                        </Text>
                     </div>
                     <Image
                         src={HedgehogIllustration}
@@ -41,13 +38,15 @@ function Hjelp() {
                 <div>
                     <Questions />
                 </div>
-                <div>
-                    <Heading2>Guide: Hvordan komme i gang med Tavla</Heading2>
-                    <Paragraph>
+                <div className="flex flex-col gap-4">
+                    <Heading as="h2" variant="title-2">
+                        Guide: Hvordan komme i gang med Tavla
+                    </Heading>
+                    <Text>
                         Vi har laget en guide som skal gjøre det enklere å komme
                         i gang med Tavla og hvordan du oppretter en
                         avgangstavle.
-                    </Paragraph>
+                    </Text>
                     <div className="flex flex-col">
                         <iframe
                             src="https://www.kakadu.no/entur/slik-oppretter-du-en-tavle/embed"
@@ -59,20 +58,21 @@ function Hjelp() {
                         ></iframe>
                     </div>
                 </div>
-                <div>
-                    <Heading2>GitHub</Heading2>
-                    <Paragraph>
+                <div className="flex flex-col gap-4">
+                    <Heading as="h2" variant="title-2">
+                        GitHub
+                    </Heading>
+                    <Text>
                         Tavla sin kildekode er tilgjengelig for alle,{' '}
                         <EnturLink
                             href="https://github.com/entur/tavla"
-                            external
                             target="_blank"
                         >
                             sjekk ut koden på GitHub
                         </EnturLink>
                         . Dette gjør at du kan følge utviklingen av produktet
                         direkte og foreslå forbedringer selv.
-                    </Paragraph>
+                    </Text>
                 </div>
             </div>
         </main>

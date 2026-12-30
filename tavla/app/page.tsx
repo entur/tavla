@@ -1,4 +1,4 @@
-import { Heading1, LeadParagraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { CreateBoardButton } from 'app/_components/CreateBoardButton'
 import { FeatureShowcase } from 'app/_components/FeatureShowcase'
 import { ImageCarousel } from 'app/_components/ImageCarousel'
@@ -56,18 +56,22 @@ async function Landing() {
         <main id="main-content">
             <div className="bg-secondary">
                 <div className="container flex flex-col justify-center gap-10 py-12 lg:flex-row">
-                    <div className="flex flex-col lg:w-3/4 xl:w-1/2">
-                        <Heading1>
+                    <div className="flex flex-col gap-4 lg:w-3/4 xl:w-1/2">
+                        <Heading
+                            as="h1"
+                            variant="title-1"
+                            className="text-wrap leading-snug"
+                        >
                             Lag en helt gratis avgangstavle for <WordCarousel />
-                        </Heading1>
+                        </Heading>
 
-                        <LeadParagraph margin="bottom">
+                        <Text variant="leading" size="lg">
                             Tavla er en <b>gratis</b> tjeneste som gjør det
                             enkelt å sette opp avgangstavler for offentlig
                             transport i hele Norge! Vis kollektivtilbudet i
                             nærheten og hjelp folk til å planlegge sin neste
                             kollektivreise.
-                        </LeadParagraph>
+                        </Text>
                         <div className="mt-5 flex w-full flex-col gap-4 md:flex-row">
                             {loggedIn ? (
                                 <NavigateToOversiktButton />

@@ -1,5 +1,5 @@
 'use client'
-import { Heading1, Paragraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { CreateBoardButton } from 'app/_components/CreateBoardButton'
 import { NavigateToOversiktButton } from 'app/_components/NavigateToOversiktButton'
 import dynamic from 'next/dynamic'
@@ -24,12 +24,12 @@ export function TavlaUsageMap({ loggedIn }: { loggedIn: boolean }) {
     return (
         <div className="bg-secondary rounded-3xl w-full flex flex-row justify-center overflow-hidden px-4 lg:px-16 py-8 lg:py-24">
             <div className="lg:w-1/3 flex flex-col text-center lg:text-left">
-                <Heading1 as="h2" margin="none">
+                <Heading variant="title-1" as="h2">
                     Hvor brukes Tavla?
-                </Heading1>
-                <Paragraph className="my-2 mb-10 text-lg">
+                </Heading>
+                <Text className="my-2 mb-10 text-lg">
                     Overalt hvor folk tar kollektivt.
-                </Paragraph>
+                </Text>
 
                 <ul className="flex flex-col gap-4 my-8 text-primary mx-auto lg:ml-0">
                     {[

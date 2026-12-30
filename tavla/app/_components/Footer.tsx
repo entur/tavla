@@ -1,11 +1,7 @@
 'use client'
 import { GithubIcon } from '@entur/icons'
 import { Logo } from '@entur/menu'
-import {
-    Link as EnturLink,
-    Heading3,
-    Paragraph,
-} from '@entur/typography/legacy'
+import { Link as EnturLink, Heading, Text } from '@entur/typography'
 import DeleteAccount from 'app/(innlogget)/components/DeleteAccount/DeleteAccount'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import Link from 'next/link'
@@ -21,9 +17,11 @@ function Footer({ loggedIn }: { loggedIn: boolean }) {
                     size="small"
                     aria-label="Entur Tavla logo"
                 />
-                <div className="flex flex-col justify-between sm:flex-row">
-                    <div className="not-italic">
-                        <Heading3 as="h2">Entur AS</Heading3>
+                <div className="mt-6 flex flex-col justify-between gap-8 sm:flex-row">
+                    <div className="flex flex-col gap-4 not-italic">
+                        <Heading variant="subtitle-1" as="h2">
+                            Entur AS
+                        </Heading>
                         <ul className="flex flex-col gap-4">
                             <li>
                                 <address className="items-center not-italic">
@@ -33,15 +31,14 @@ function Footer({ loggedIn }: { loggedIn: boolean }) {
                                 </address>
                             </li>
                             <li className="items-center">
-                                <Paragraph className="items-center">
+                                <Text className="items-center">
                                     Organisasjonsnummer:
                                     <br aria-hidden />
                                     917 422 575
-                                </Paragraph>
+                                </Text>
                             </li>
                             <li>
                                 <EnturLink
-                                    external
                                     href="https://www.entur.org/kontakt-oss/"
                                     onClick={() =>
                                         capture('contact_customer_service', {
@@ -69,7 +66,9 @@ function Footer({ loggedIn }: { loggedIn: boolean }) {
                         </ul>
                     </div>
                     <div className="flex flex-col gap-4">
-                        <Heading3 as="h2">Informasjon</Heading3>
+                        <Heading variant="subtitle-1" as="h2">
+                            Informasjon
+                        </Heading>
                         <ul className="flex flex-col gap-4">
                             <li>
                                 <EnturLink
@@ -87,7 +86,6 @@ function Footer({ loggedIn }: { loggedIn: boolean }) {
                             <li className="flex flex-row items-center gap-1">
                                 <EnturLink
                                     as={Link}
-                                    external
                                     href="https://uustatus.no/nb/erklaringer/publisert/ffb3d21b-fbb4-48ed-9043-bb2a904f3143"
                                     target="_blank"
                                 >
@@ -120,7 +118,6 @@ function Footer({ loggedIn }: { loggedIn: boolean }) {
                             </li>
                             <li className="flex flex-row items-center gap-1">
                                 <EnturLink
-                                    external
                                     href="https://github.com/entur/tavla"
                                     target="_blank"
                                     onClick={() =>

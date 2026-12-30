@@ -2,8 +2,7 @@
 
 import { Button, ButtonGroup } from '@entur/button'
 import { Modal } from '@entur/modal'
-import { Heading, Text } from '@entur/typography'
-import { Link as EnturLink } from '@entur/typography/legacy'
+import { Link as EnturLink, Heading, Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
