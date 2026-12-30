@@ -53,7 +53,7 @@ export default async function LagTavleEditorPage(props: Props) {
                 <Heading variant="title-1" as="h1">
                     Lag en tavle
                 </Heading>
-                <Text variant="leading" className="max-w-prose">
+                <Text variant="leading" size="lg" className="max-w-prose">
                     Søk opp din adresse eller ditt nærmeste stoppested og lag en
                     tavle med avganger i nærheten. Tilpass utseende og innhold
                     etter ditt behov. Når du er fornøyd med tavla kan du klikke

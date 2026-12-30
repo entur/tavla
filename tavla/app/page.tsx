@@ -57,11 +57,15 @@ async function Landing() {
             <div className="bg-secondary">
                 <div className="container flex flex-col justify-center gap-10 py-12 lg:flex-row">
                     <div className="flex flex-col gap-4 lg:w-3/4 xl:w-1/2">
-                        <Heading as="h1" variant="title-1">
+                        <Heading
+                            as="h1"
+                            variant="title-1"
+                            className="text-wrap leading-snug"
+                        >
                             Lag en helt gratis avgangstavle for <WordCarousel />
                         </Heading>
 
-                        <Text variant="leading">
+                        <Text variant="leading" size="lg">
                             Tavla er en <b>gratis</b> tjeneste som gjør det
                             enkelt å sette opp avgangstavler for offentlig
                             transport i hele Norge! Vis kollektivtilbudet i
