@@ -2,7 +2,7 @@
 import { Button } from '@entur/button'
 import { ImageIcon, UploadIcon } from '@entur/icons'
 import { Loader } from '@entur/loader'
-import { Label, Paragraph } from '@entur/typography'
+import { Label, Paragraph } from '@entur/typography/legacy'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'

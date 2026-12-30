@@ -1,4 +1,4 @@
-import { Heading1, LeadParagraph } from '@entur/typography'
+import { Heading1, LeadParagraph } from '@entur/typography/legacy'
 import { CreateBoardButton } from 'app/_components/CreateBoardButton'
 import { FeatureShowcase } from 'app/_components/FeatureShowcase'
 import { ImageCarousel } from 'app/_components/ImageCarousel'

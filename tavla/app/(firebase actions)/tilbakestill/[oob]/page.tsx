@@ -1,4 +1,4 @@
-import { Heading3 } from '@entur/typography'
+import { Heading3 } from '@entur/typography/legacy'
 import type { Metadata } from 'next'
 import { ResetForm } from './ResetForm'
 

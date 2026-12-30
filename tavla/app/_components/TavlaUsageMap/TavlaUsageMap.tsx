@@ -1,5 +1,5 @@
 'use client'
-import { Heading1, Paragraph } from '@entur/typography'
+import { Heading1, Paragraph } from '@entur/typography/legacy'
 import { CreateBoardButton } from 'app/_components/CreateBoardButton'
 import { NavigateToOversiktButton } from 'app/_components/NavigateToOversiktButton'
 import dynamic from 'next/dynamic'

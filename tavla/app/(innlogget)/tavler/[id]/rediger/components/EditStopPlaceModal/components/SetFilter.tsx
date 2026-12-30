@@ -1,4 +1,4 @@
-import { Paragraph } from '@entur/typography'
+import { Paragraph } from '@entur/typography/legacy'
 import type { EventProps } from 'app/posthog/events'
 import type { QuaysFilterDB, StopPlaceFilterDB } from 'types/db-types/boards'
 import type { QuayWithFrontText } from '../../utils/types'

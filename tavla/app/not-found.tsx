@@ -1,5 +1,5 @@
 import { Button } from '@entur/button'
-import { Heading3 } from '@entur/typography'
+import { Heading3 } from '@entur/typography/legacy'
 import BeaverIllustration from 'assets/illustrations/Beaver.png'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'

@@ -2,7 +2,7 @@
 import { PrimaryButton } from '@entur/button'
 import { BaseCard, Tag } from '@entur/layout'
 import { Modal } from '@entur/modal'
-import { Heading3, Paragraph } from '@entur/typography'
+import { Heading3, Paragraph } from '@entur/typography/legacy'
 import { CreateUserButton } from 'app/_components/CreateUserButton'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { ForwardIcon, UserIcon } from 'node_modules/@entur/icons/dist'

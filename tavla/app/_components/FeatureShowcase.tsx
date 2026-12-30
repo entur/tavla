@@ -1,6 +1,6 @@
 'use client'
 
-import { Heading1, Heading3, Paragraph } from '@entur/typography'
+import { Heading1, Heading3, Paragraph } from '@entur/typography/legacy'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import Image from 'next/image'

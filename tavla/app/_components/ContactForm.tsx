@@ -1,7 +1,7 @@
 'use client'
 import { SmallAlertBox, useToast } from '@entur/alert'
 import { Checkbox, TextArea } from '@entur/form'
-import { Label, Paragraph, SubParagraph } from '@entur/typography'
+import { Label, Paragraph, SubParagraph } from '@entur/typography/legacy'
 import { isEmptyOrSpaces } from 'app/(innlogget)/tavler/[id]/utils'
 import {
     type FormFeedback,

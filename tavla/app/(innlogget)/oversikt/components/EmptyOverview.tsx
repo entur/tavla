@@ -1,4 +1,4 @@
-import { Heading4 } from '@entur/typography'
+import { Heading4 } from '@entur/typography/legacy'
 import leafs from 'assets/illustrations/leafs.svg'
 import Image from 'next/image'
 

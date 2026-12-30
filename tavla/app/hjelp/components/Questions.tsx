@@ -1,6 +1,6 @@
 'use client'
 import { ExpandablePanel } from '@entur/expand'
-import { ListItem } from '@entur/typography'
+import { ListItem } from '@entur/typography/legacy'
 
 function Questions() {
     return (

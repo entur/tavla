@@ -2,7 +2,7 @@
 import { Button } from '@entur/button'
 import { UsersIcon } from '@entur/icons'
 import { Modal } from '@entur/modal'
-import { Paragraph } from '@entur/typography'
+import { Paragraph } from '@entur/typography/legacy'
 import type { AuthenticatedUser } from 'app/(innlogget)/mapper/[id]/page'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { useState } from 'react'

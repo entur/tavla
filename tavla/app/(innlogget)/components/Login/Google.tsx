@@ -1,7 +1,7 @@
 'use client'
 import { BannerAlertBox } from '@entur/alert'
 import { SecondaryButton } from '@entur/button'
-import { Paragraph } from '@entur/typography'
+import { Paragraph } from '@entur/typography/legacy'
 import * as Sentry from '@sentry/nextjs'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
