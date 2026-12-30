@@ -46,10 +46,6 @@ export type EventMap = {
         method: 'email' | 'google'
     }
 
-    user_create_cancelled: WithLocation<typeof LOCATIONS.UserModal> & {
-        method: 'cancel_button'
-    }
-
     user_login_started:
         | WithLocation<
               | typeof LOCATIONS.BoardWithoutUser
@@ -102,8 +98,6 @@ export type EventMap = {
         folder_selected: boolean
         type_selected: 'arrivals' | 'departures'
     }
-
-    board_dismiss_from_local_storage: undefined
 
     board_create_cancelled: {
         method: 'dismissed' | 'cancel_button'
@@ -247,10 +241,6 @@ export type EventMap = {
     > & {
         unsavedChanges: boolean
     }
-
-    stop_place_edit_discard: WithLocation<
-        typeof LOCATIONS.BoardPage | typeof LOCATIONS.BoardWithoutUser
-    >
 
     stop_place_edit_interaction: WithLocation<
         | typeof LOCATIONS.BoardPage
@@ -433,7 +423,6 @@ export type EventMap = {
     contact_tavla: WithLocation<typeof LOCATIONS.Footer>
     cookie_settings_opened: WithLocation<typeof LOCATIONS.Footer>
     github_link_clicked: WithLocation<typeof LOCATIONS.Footer>
-    survey_set_up_board: undefined
     survey_settings_beta: undefined
 }
 export type NoProps = undefined
