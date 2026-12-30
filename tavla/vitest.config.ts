@@ -12,6 +12,32 @@ export default defineConfig({
     },
     test: {
         environment: 'node',
-        include: ['app/**/*.test.ts', 'src/**/*.test.ts'],
+        projects: [
+            {
+                extends: true,
+                test: {
+                    name: 'unit',
+                    include: ['app/**/*.test.ts', 'src/**/*.test.ts'],
+                    exclude: ['src/firestore/**'],
+                },
+            },
+            {
+                extends: true,
+                resolve: {
+                    alias: {
+                        'server-only': path.resolve(
+                            __dirname,
+                            'src/firestore/test/serverOnlyStub.ts',
+                        ),
+                    },
+                },
+                test: {
+                    name: 'firestore',
+                    include: ['src/firestore/**/*.test.ts'],
+                    setupFiles: ['src/firestore/test/setup.ts'],
+                    fileParallelism: false,
+                },
+            },
+        ],
     },
 })
