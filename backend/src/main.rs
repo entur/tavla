@@ -66,8 +66,8 @@ struct HeartbeatPayload {
     browser: String,
     screen_width: u32,
     screen_height: u32,
-    app: Option<String>,
-    is_direct_link: Option<bool>,
+    app: String,
+    is_direct_link: bool,
     county: Option<String>,
 }
 
@@ -78,10 +78,10 @@ pub struct ActiveInfo {
     pub is_mobile: bool,
     pub screen_width: u32,
     pub screen_height: u32,
-    pub app: Option<String>,
-    pub is_direct_link: Option<bool>,
+    pub app: String,
+    pub is_direct_link: bool,
+    pub last_seen: u64,
     pub county: Option<String>,
-    pub last_seen: Option<u64>,
 }
 
 #[tokio::main]
@@ -182,10 +182,8 @@ async fn main() {
                                         })
                                         .collect();
 
-                                    let direct_count = infos
-                                        .iter()
-                                        .filter(|info| info.is_direct_link == Some(true))
-                                        .count();
+                                    let direct_count =
+                                        infos.iter().filter(|info| info.is_direct_link).count();
                                     metrics_updater
                                         .active_direct_boards
                                         .set(direct_count as f64);
@@ -204,8 +202,7 @@ async fn main() {
 
                                     for info in &infos {
                                         let mobile_label = bool_label(info.is_mobile);
-                                        let direct_label =
-                                            bool_label(info.is_direct_link == Some(true));
+                                        let direct_label = bool_label(info.is_direct_link);
                                         let county_lbl = county_label(info.county.as_deref());
                                         *session_counts
                                             .get_mut(&(mobile_label, direct_label, county_lbl))
@@ -427,7 +424,7 @@ async fn last_seen(
             .map(|(bid, value)| {
                 let last_seen = value
                     .and_then(|v| serde_json::from_str::<LastSeenEntry>(&v).ok())
-                    .and_then(|entry| entry.last_seen);
+                    .map(|entry| entry.last_seen);
                 (bid, last_seen)
             })
             .collect(),
@@ -436,7 +433,7 @@ async fn last_seen(
 
 #[derive(Deserialize)]
 struct LastSeenEntry {
-    last_seen: Option<u64>,
+    last_seen: u64,
 }
 
 async fn check_health(State(mut state): State<AppState>) -> Result<StatusCode, AppError> {
@@ -582,9 +579,7 @@ async fn heartbeat(
 
     let county = match payload.county {
         Some(c) => Some(c),
-        None if payload.is_direct_link == Some(true) => {
-            resolve_county(&mut connection, &payload.bid).await
-        }
+        None if payload.is_direct_link => resolve_county(&mut connection, &payload.bid).await,
         None => None,
     };
 
@@ -601,7 +596,7 @@ async fn heartbeat(
             app: payload.app,
             is_direct_link: payload.is_direct_link,
             county,
-            last_seen: Some(now_ms),
+            last_seen: now_ms,
         }),
     )?;
 
