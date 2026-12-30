@@ -3,7 +3,7 @@ import { useToast } from '@entur/alert'
 import { Button, ButtonGroup } from '@entur/button'
 import { Modal } from '@entur/modal'
 import { Tooltip } from '@entur/tooltip'
-import { Heading3, Paragraph, SubParagraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
@@ -96,20 +96,20 @@ function DeleteFolder({
                 }}
                 closeLabel="Avbryt sletting"
                 aria-label="Slett mappe"
-                className="flex flex-col text-center"
+                className="flex flex-col gap-4 text-center"
             >
                 <Image src={ducks} alt="" className="mx-auto h-1/2 w-1/2" />
-                <Heading3 margin="bottom" as="h1">
+                <Heading as="h1" variant="subtitle-1">
                     Slett mappe
-                </Heading3>
-                <Paragraph>
+                </Heading>
+                <Text>
                     {`Er du sikker på at du vil slette mappen 
                     "${folder.name}"? Alle tavlene i mappen vil også bli slettet.`}
-                </Paragraph>
-                <SubParagraph className="text-left font-medium">
+                </Text>
+                <Text variant="subparagraph" className="text-left font-medium">
                     Bekreft ved å skrive inn navnet på mappen. Feltet er
                     påkrevd.
-                </SubParagraph>
+                </Text>
                 <form action={submit}>
                     <HiddenInput id="oname" value={folder.name} />
                     <HiddenInput id="folderid" value={folder.id} />

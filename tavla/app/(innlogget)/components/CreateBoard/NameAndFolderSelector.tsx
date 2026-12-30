@@ -1,7 +1,7 @@
 'use client'
 import { Button, ButtonGroup } from '@entur/button'
 import { Dropdown, type NormalizedDropdownItemType } from '@entur/dropdown'
-import { Heading2, Label, Paragraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
@@ -49,20 +49,24 @@ function NameAndFolderSelector({
 
     return (
         <form action={action}>
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center gap-4">
                 <Image
                     src={rabbits}
                     alt="Illustrasjon av to kaniner på en holdeplass"
                     className="h-1/2 w-1/2"
                 />
 
-                <Heading2 as="h1">Opprett tavle</Heading2>
-                <Paragraph className="mb-4 text-center">
+                <Heading as="h1" variant="title-2">
+                    Opprett tavle
+                </Heading>
+                <Text className="mb-4 text-center">
                     Gi tavlen et navn og legg den til i en mappe. Velger du en
                     mappe vil alle i mappen ha tilgang til tavlen.
-                </Paragraph>
+                </Text>
             </div>
-            <Label>Gi tavlen et navn. Feltet er påkrevd.</Label>
+            <Text variant="subparagraph" tone="subdued">
+                Gi tavlen et navn. Feltet er påkrevd.
+            </Text>
             <ClientOnlyTextField
                 size="medium"
                 label="Navn"
@@ -76,7 +80,9 @@ function NameAndFolderSelector({
             />
             {folderDropdownList.length > 1 && (
                 <div className="mt-4">
-                    <Label>Legg til i en mappe</Label>
+                    <Text variant="subparagraph" tone="subdued">
+                        Legg til i en mappe
+                    </Text>
                     <Dropdown
                         items={folderDropdownList}
                         label="Dine mapper"
@@ -93,7 +99,9 @@ function NameAndFolderSelector({
             )}
 
             <div className="mt-4">
-                <Label>Hva vil du vise?</Label>
+                <Text variant="subparagraph" tone="subdued">
+                    Hva vil du vise?
+                </Text>
                 <Dropdown
                     items={arrivalDepartureItems}
                     label="Visninger"

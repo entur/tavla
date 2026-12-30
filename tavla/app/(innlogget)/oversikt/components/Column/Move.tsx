@@ -5,7 +5,7 @@ import { Dropdown } from '@entur/dropdown'
 import { ForwardIcon } from '@entur/icons'
 import { Modal } from '@entur/modal'
 import { Tooltip } from '@entur/tooltip'
-import { Paragraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
@@ -70,11 +70,11 @@ function Move({ board }: { board: BoardDB }) {
                 }
                 className="flex flex-col items-center"
             >
-                <Paragraph className="mb-5 text-center">
+                <Text className="mb-5 text-center">
                     Velg hvilken mappe du vil flytte tavlen til. Vær oppmerksom
                     på at når du flytter en tavle vil tilgangene endres basert
                     på hvem som har tilgang til mappen.
-                </Paragraph>
+                </Text>
                 <form action={submit} className="w-full">
                     <Dropdown
                         items={folderDropdownList}

@@ -1,6 +1,6 @@
 'use client'
 import { BannerAlertBox } from '@entur/alert'
-import { Link } from '@entur/typography/legacy'
+import { Link } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { useEffect, useState } from 'react'

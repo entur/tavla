@@ -1,6 +1,6 @@
 'use client'
 import { ButtonGroup } from '@entur/button'
-import { Heading3, Paragraph } from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
@@ -84,16 +84,16 @@ function Email() {
     const getPathWithParams = useSearchParamsSetter<LoginPage>('login')
 
     return (
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center gap-4">
             <Image
                 src={musk}
                 aria-hidden="true"
                 alt=""
                 className="h-1/2 w-1/2"
             />
-            <Heading3 margin="bottom" as="h1">
+            <Heading as="h1" variant="subtitle-1">
                 Logg inn med e-post
-            </Heading3>
+            </Heading>
             <form className="flex w-full flex-col gap-4" action={action}>
                 <div>
                     <ClientOnlyTextField
@@ -142,7 +142,7 @@ function Email() {
                         Glemt passord?
                     </Link>
                 </p>
-                <ButtonGroup className="flex flex-col gap-4 pb-4 sm:flex-row">
+                <ButtonGroup className="flex flex-col gap-4 sm:flex-row">
                     <SubmitButton
                         variant="primary"
                         width="fluid"
@@ -159,9 +159,9 @@ function Email() {
                     </SubmitButton>
                 </ButtonGroup>
             </form>
-            <div className="mb-8 mt-4 w-full rounded-sm border-2"></div>
+            <div className="w-full rounded-sm border-2"></div>
             <Google userTrackingContext="email" trackingLocation="user_modal" />
-            <Paragraph className="mt-10 text-center" margin="none">
+            <Text className="text-center">
                 Har du ikke en bruker?{' '}
                 <Link
                     className="underline"
@@ -175,7 +175,7 @@ function Email() {
                 >
                     Opprett bruker
                 </Link>
-            </Paragraph>
+            </Text>
         </div>
     )
 }

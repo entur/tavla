@@ -1,4 +1,4 @@
-import { Paragraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import TransportIcon from 'app/_components/TransportIcon/TransportIcon'
 import type { EventProps } from 'app/posthog/events'
 import { useMemo } from 'react'
@@ -83,9 +83,7 @@ export function StopPlaceFilterView({
 
     return (
         <div className="flex flex-col gap-2">
-            <Paragraph margin="none">
-                Velg hvilke transportmidler du vil vise
-            </Paragraph>
+            <Text>Velg hvilke transportmidler du vil vise</Text>
             {groupedByMode.length > 1 && (
                 <SelectAllCheckbox
                     checked={getSelectionState(

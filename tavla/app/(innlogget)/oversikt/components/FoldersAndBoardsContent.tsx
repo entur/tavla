@@ -1,6 +1,6 @@
 'use client'
 import { SearchIcon } from '@entur/icons'
-import { Label } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import type { LastSeen } from 'app/_utils/getLastSeen'
 import type { Folder } from 'app/(innlogget)/utils/types'
@@ -83,9 +83,14 @@ export function FoldersAndBoardsContent({
                 }}
             />
             <div className="mt-8 flex flex-col">
-                <Label as="p" aria-live="polite" aria-atomic="true">
+                <Text
+                    variant="subparagraph"
+                    tone="subdued"
+                    aria-live="polite"
+                    aria-atomic="true"
+                >
                     {countText}
-                </Label>
+                </Text>
                 {filteredFolders.length === 0 && filteredBoards.length === 0 ? (
                     <EmptyOverview text="Ingen resultater funnet for ditt søk." />
                 ) : (

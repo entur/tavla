@@ -5,7 +5,7 @@ import {
 } from '@entur/dropdown'
 import { Checkbox, Fieldset } from '@entur/form'
 import { SearchIcon } from '@entur/icons'
-import { Paragraph, SubParagraph } from '@entur/typography/legacy'
+import { Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import { HiddenInput } from 'app/_components/Form/HiddenInput'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
@@ -240,9 +240,7 @@ function AddStopPlaceTile({
             />
 
             <div className="w-full">
-                <Paragraph margin="none">
-                    Skriv inn adresse, stoppested eller sted
-                </Paragraph>
+                <Text>Skriv inn adresse, stoppested eller sted</Text>
                 <SearchableDropdown
                     noMatchesText="Ingen stoppesteder funnet"
                     items={searchPlaces}
@@ -277,21 +275,17 @@ function AddStopPlaceTile({
                         }
                     >
                         <legend>
-                            <Paragraph as="span" margin="none">
+                            <Text variant="paragraph" as="span">
                                 Stoppesteder nær {selectedPlaceName}
-                            </Paragraph>
+                            </Text>
                         </legend>
-                        <SubParagraph margin="none">
+                        <Text variant="subparagraph">
                             Velg hvilke stoppesteder du vil vise på tavla.
-                        </SubParagraph>
+                        </Text>
                         {isLoading ? (
-                            <Paragraph margin="none">
-                                Henter stoppesteder i nærheten…
-                            </Paragraph>
+                            <Text>Henter stoppesteder i nærheten…</Text>
                         ) : allClosestItems.length === 0 ? (
-                            <Paragraph margin="none">
-                                Fant ingen stoppesteder i nærheten
-                            </Paragraph>
+                            <Text>Fant ingen stoppesteder i nærheten</Text>
                         ) : (
                             allClosestItems.map((item) => (
                                 <div

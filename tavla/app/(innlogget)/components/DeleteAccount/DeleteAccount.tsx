@@ -2,12 +2,8 @@
 
 import { Button, ButtonGroup } from '@entur/button'
 import { Modal } from '@entur/modal'
-import {
-    Link as EnturLink,
-    Heading3,
-    Paragraph,
-    SubParagraph,
-} from '@entur/typography/legacy'
+import { Heading, Text } from '@entur/typography'
+import { Link as EnturLink } from '@entur/typography/legacy'
 import { FormError } from 'app/_components/Form/FormError'
 import { SubmitButton } from 'app/_components/Form/SubmitButton'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
@@ -64,26 +60,29 @@ function DeleteAccount() {
                 aria-label="Slett bruker"
                 className="flex flex-col text-center"
             >
-                <div className="flex flex-col items-center">
+                <div className="flex flex-col items-center gap-4">
                     <Image
                         src={sheep}
                         aria-hidden="true"
                         alt="Illustrasjon av sauer"
                         className="h-1/2 w-1/2"
                     />
-                    <Heading3 margin="bottom" as="h1">
+                    <Heading as="h1" variant="subtitle-1">
                         Slett bruker
-                    </Heading3>
-                    <Paragraph>
+                    </Heading>
+                    <Text>
                         Er du sikker på at du vil slette din bruker hos Entur
                         Tavla? Alle dine private tavler, samt tavler i mapper
                         der du er eneste medlem, vil bli slettet.
-                    </Paragraph>
+                    </Text>
 
                     <form action={deleteAccountAction} className="w-full">
-                        <SubParagraph className="text-left font-medium">
+                        <Text
+                            variant="subparagraph"
+                            className="text-left font-medium"
+                        >
                             Bekreft ved å skrive inn din e-postadresse
-                        </SubParagraph>
+                        </Text>
                         <ClientOnlyTextField
                             name="confirmEmail"
                             label="E-post"
