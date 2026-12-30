@@ -25,7 +25,6 @@ import {
     Heading,
     ListItem,
     Text,
-    TextContainer,
     UnorderedList,
 } from '@entur/typography'
 import { showUC_UI_second } from 'app/_components/ConsentHandler'
@@ -176,7 +175,7 @@ function ExpandableInfo() {
                     </PanelTitle>
                 }
             >
-                <TextContainer>
+                <div className="flex flex-col gap-4">
                     <Heading as="h3" variant="subtitle-1">
                         Behandlingsansvar
                     </Heading>
@@ -301,7 +300,7 @@ function ExpandableInfo() {
                         automatiserte avgjørelser eller profilering med rettslig
                         eller tilsvarende vesentlig virkning for deg.
                     </Text>
-                </TextContainer>
+                </div>
             </ExpandablePanel>
             <ExpandablePanel
                 title={
@@ -312,7 +311,7 @@ function ExpandableInfo() {
                 defaultOpen={open === '2'}
                 id="informasjonskapsler"
             >
-                <TextContainer>
+                <div className="flex flex-col gap-4">
                     <Heading as="h3" variant="subtitle-1">
                         Strengt nødvendige informasjonskapsler
                     </Heading>
@@ -395,12 +394,12 @@ function ExpandableInfo() {
                             Kopier din sporings-ID
                         </CopyableText>
                     </div>
-                </TextContainer>
+                </div>
             </ExpandablePanel>
             <ExpandablePanel
                 title={<PanelTitle icon={ChartIcon}>Analyseverktøy</PanelTitle>}
             >
-                <TextContainer>
+                <div className="flex flex-col gap-4">
                     <Heading as="h3" variant="subtitle-1">
                         Analyseverktøy
                     </Heading>
@@ -467,7 +466,7 @@ function ExpandableInfo() {
                             Agent-strengen lagres ikke i PostHog.
                         </ListItem>
                     </UnorderedList>
-                </TextContainer>
+                </div>
             </ExpandablePanel>
             <ExpandablePanel
                 title={
@@ -476,7 +475,7 @@ function ExpandableInfo() {
                     </PanelTitle>
                 }
             >
-                <TextContainer>
+                <div className="flex flex-col gap-4">
                     <Heading as="h3" variant="subtitle-1">
                         Teknisk logging for drift og feilsøking
                     </Heading>
@@ -671,14 +670,14 @@ function ExpandableInfo() {
                             Usercentrics behandler data i EU.
                         </ListItem>
                     </UnorderedList>
-                </TextContainer>
+                </div>
             </ExpandablePanel>
             <ExpandablePanel
                 title={
                     <PanelTitle icon={PrivacyIcon}>Dine rettigheter</PanelTitle>
                 }
             >
-                <TextContainer>
+                <div className="flex flex-col gap-4">
                     <Heading as="h3" variant="subtitle-1">
                         Dine rettigheter
                     </Heading>
@@ -719,7 +718,7 @@ function ExpandableInfo() {
                         </EnturLink>
                         .
                     </Text>
-                </TextContainer>
+                </div>
             </ExpandablePanel>
         </div>
     )
