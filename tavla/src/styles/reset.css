@@ -43,11 +43,6 @@ a.eds-button,
     line-height: normal;
 }
 
-a.eds-link {
-    display: inline-flex;
-    width: fit-content;
-}
-
 .eds-button > .eds-icon,
 a.eds-button > .eds-icon {
     top: 0;
@@ -72,10 +67,6 @@ a.eds-button > .eds-icon {
 
 .eds-contrast .eds-expandable-panel__trigger {
     background: var(--secondary-background-color);
-}
-
-.eds-lead-paragraph {
-    line-height: 1.875rem;
 }
 
 .eds-dropdown__list__item > span {
