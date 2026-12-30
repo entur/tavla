@@ -1,5 +1,5 @@
 {
-    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+    "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
     "root": false,
     "extends": "//",
     "files": {
@@ -58,7 +58,15 @@
             },
             "style": {
                 "noUnusedTemplateLiteral": "off",
-                "useTemplate": "off"
+                "useTemplate": "off",
+                "noRestrictedImports": {
+                    "level": "error",
+                    "options": {
+                        "paths": {
+                            "@entur/typography/legacy": "Old typography. Use Heading, Text and the other components from @entur/typography."
+                        }
+                    }
+                }
             },
             "performance": {
                 "noBarrelFile": "error"

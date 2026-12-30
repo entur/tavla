@@ -1,11 +1,11 @@
 import { RadioGroup, RadioPanel } from '@entur/form'
+import { Heading, Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import Fremhev from 'assets/illustrations/Fremhev-neste-avgang.svg'
 import Liste from 'assets/illustrations/Liste.svg'
 import type { StaticImport } from 'next/dist/shared/lib/get-img-props'
 import Image from 'next/image'
-import { Heading5, SubParagraph } from 'node_modules/@entur/typography'
 import type { TileViewMode } from 'src/types/db-types/boards'
 
 const viewModes: {
@@ -60,11 +60,13 @@ export function SetViewMode({
         <div className="flex flex-col gap-4">
             {isCombined && (
                 <>
-                    <Heading5 as="h2">Hvordan vil du vise avgangene? </Heading5>
-                    <SubParagraph className="text-error">
+                    <Heading as="h2" variant="section-1">
+                        Hvordan vil du vise avgangene?{' '}
+                    </Heading>
+                    <Text variant="subparagraph" className="text-error">
                         Du har samlet stoppestedene i én liste og har derfor
                         ikke mulighet til å velge visningsmodus.
-                    </SubParagraph>
+                    </Text>
                 </>
             )}
             {!isCombined && (
@@ -85,9 +87,9 @@ export function SetViewMode({
                                 title={mode.title}
                             >
                                 <div className="flex items-start justify-between gap-4 mt-4">
-                                    <SubParagraph>
+                                    <Text variant="subparagraph">
                                         {mode.description}
-                                    </SubParagraph>
+                                    </Text>
                                     <Image
                                         src={mode.image}
                                         alt={mode.title}

@@ -1,5 +1,5 @@
 'use client'
-import { Heading4 } from '@entur/typography'
+import { Heading } from '@entur/typography'
 import type { LOCATIONS } from 'app/posthog/events'
 import type { BoardDB } from 'types/db-types/boards'
 import { AddStopPlaceTile } from './AddStopPlace/AddStopPlaceTile'
@@ -98,9 +98,9 @@ function EditSection({
 }) {
     return (
         <section className="flex flex-col rounded-xl gap-4 my-8">
-            <Heading4 margin="none" as="h2">
+            <Heading as="h2" variant="subtitle-2">
                 {title}
-            </Heading4>
+            </Heading>
             {children}
         </section>
     )

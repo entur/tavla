@@ -2,7 +2,7 @@
 import { Button } from '@entur/button'
 import { UsersIcon } from '@entur/icons'
 import { Modal } from '@entur/modal'
-import { Paragraph } from '@entur/typography'
+import { Text } from '@entur/typography'
 import type { AuthenticatedUser } from 'app/(innlogget)/mapper/[id]/page'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { useState } from 'react'
@@ -52,12 +52,12 @@ function MemberAdministration({
                 }}
                 size="medium"
             >
-                <Paragraph>
-                    Administrer hvem som skal ha tilgang til tavlene i denne
-                    mappen. Du kan kun legge til medlemmer som har opprettet en
-                    bruker på Tavla.
-                </Paragraph>
                 <div className="flex flex-col gap-6">
+                    <Text>
+                        Administrer hvem som skal ha tilgang til tavlene i denne
+                        mappen. Du kan kun legge til medlemmer som har opprettet
+                        en bruker på Tavla.
+                    </Text>
                     <MemberList
                         folderid={folder.id}
                         uid={uid}

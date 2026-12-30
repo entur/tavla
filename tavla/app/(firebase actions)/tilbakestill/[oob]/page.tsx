@@ -1,4 +1,4 @@
-import { Heading3 } from '@entur/typography'
+import { Heading } from '@entur/typography'
 import type { Metadata } from 'next'
 import { ResetForm } from './ResetForm'
 
@@ -12,9 +12,11 @@ async function Tilbakestill(props: { params: Promise<{ oob: string }> }) {
     return (
         <main
             id="main-content"
-            className="container mb-10 flex flex-col items-center justify-center"
+            className="container mb-10 flex flex-col items-center justify-center gap-4 pt-6"
         >
-            <Heading3>Tilbakestill passord</Heading3>
+            <Heading as="h3" variant="subtitle-1">
+                Tilbakestill passord
+            </Heading>
             <ResetForm oob={params.oob} />
         </main>
     )

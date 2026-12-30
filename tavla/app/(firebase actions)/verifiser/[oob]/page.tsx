@@ -1,5 +1,5 @@
 import { Button } from '@entur/button'
-import { Paragraph } from '@entur/typography'
+import { Text } from '@entur/typography'
 import { FirebaseError } from 'firebase/app'
 import { applyActionCode, getAuth } from 'firebase/auth'
 import type { Metadata } from 'next'
@@ -42,7 +42,7 @@ async function Verify(props: { params: Promise<{ oob: string }> }) {
     }
     return (
         <main id="main-content" className="container pb-20 pt-8 text-center">
-            <Paragraph>{message}</Paragraph>
+            <Text>{message}</Text>
             <Button variant="primary" as={Link} href="/?login">
                 Logg inn
             </Button>

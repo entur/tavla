@@ -1,4 +1,4 @@
-import { Heading1 } from '@entur/typography'
+import { Heading } from '@entur/typography'
 import { getLastSeen } from 'app/_utils/getLastSeen'
 import {
     getFoldersForUser,
@@ -38,7 +38,9 @@ async function FoldersAndBoardsPage() {
     return (
         <main id="main-content" className="container flex flex-col gap-8 pb-20">
             <div className="flex flex-row justify-between max-sm:flex-col">
-                <Heading1>Mine tavler</Heading1>
+                <Heading as="h1" variant="title-1">
+                    Mine tavler
+                </Heading>
                 <div className="flex flex-row gap-4">
                     <CreateBoard folders={folders} trackingLocation="admin" />
                     <CreateFolder />

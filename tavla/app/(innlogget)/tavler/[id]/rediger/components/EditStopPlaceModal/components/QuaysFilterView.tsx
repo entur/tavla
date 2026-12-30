@@ -1,4 +1,4 @@
-import { Paragraph } from '@entur/typography'
+import { Text } from '@entur/typography'
 import TransportIcon from 'app/_components/TransportIcon/TransportIcon'
 import {
     getTransportModesFromLines,
@@ -128,9 +128,7 @@ export function QuaysFilterView({
 
     return (
         <div className="flex flex-col gap-2">
-            <Paragraph margin="none">
-                Velg hvilke plattformer du vil se
-            </Paragraph>
+            <Text>Velg hvilke plattformer du vil se</Text>
             {sortedQuays.length > 1 && (
                 <SelectAllCheckbox
                     checked={getSelectionState(

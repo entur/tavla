@@ -3,7 +3,7 @@ import { IconButton, PrimaryButton } from '@entur/button'
 import { LeftArrowIcon, MenuIcon } from '@entur/icons'
 import { SideNavigation, SideNavigationItem } from '@entur/menu'
 import { Modal } from '@entur/modal'
-import { Heading2 } from '@entur/typography'
+import { Heading } from '@entur/typography'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import TavlaLogoBlue from 'assets/logos/Tavla-blue.svg'
 import Image from 'next/image'
@@ -48,7 +48,13 @@ function MobileNavbar({ loggedIn }: { loggedIn: boolean }) {
                         >
                             <Image src={TavlaLogoBlue} height={22} alt="" />
                         </Link>
-                        <Heading2 className="!mb-4 !mt-16">Meny</Heading2>
+                        <Heading
+                            as="h2"
+                            variant="title-2"
+                            className="mb-4 mt-16"
+                        >
+                            Meny
+                        </Heading>
                     </div>
 
                     <div className="bg-secondary">

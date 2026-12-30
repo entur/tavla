@@ -1,7 +1,7 @@
 'use client'
 import { SmallAlertBox, useToast } from '@entur/alert'
 import { Checkbox, TextArea } from '@entur/form'
-import { Label, Paragraph, SubParagraph } from '@entur/typography'
+import { Label, Text } from '@entur/typography'
 import { isEmptyOrSpaces } from 'app/(innlogget)/tavler/[id]/utils'
 import {
     type FormFeedback,
@@ -52,15 +52,13 @@ function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
 
     return (
         <form action={submit} className="flex flex-col gap-4 p-4 sm:p-6">
-            <Paragraph margin="none" className="font-bold">
+            <Text weight="bold">
                 Vi setter stor pris på tilbakemeldinger og innspill, og bistår
                 gjerne hvis du vil ha hjelp til å komme i gang med Tavla.
-            </Paragraph>
+            </Text>
 
             <div>
-                <Label htmlFor="message" className="font-bold">
-                    Melding (påkrevd)
-                </Label>
+                <Label htmlFor="message">Melding (påkrevd)</Label>
                 <TextArea
                     name="message"
                     id="message"
@@ -70,15 +68,13 @@ function ContactForm({ onSuccess }: { onSuccess?: () => void }) {
                     {...getFormFeedbackForField('user', formState)}
                     className="mb-2"
                 />
-                <SubParagraph>
+                <Text variant="subparagraph">
                     Hvis du ønsker å legge ved bilder, kan du sende en e-post
                     til tavla@entur.org.
-                </SubParagraph>
+                </Text>
             </div>
             <div>
-                <Label htmlFor="email" className="font-bold">
-                    E-post
-                </Label>
+                <Label htmlFor="email">E-post</Label>
 
                 <div>
                     <Checkbox

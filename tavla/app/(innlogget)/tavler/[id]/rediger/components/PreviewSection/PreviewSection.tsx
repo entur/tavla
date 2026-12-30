@@ -1,6 +1,6 @@
 'use client'
 import { DesktopIcon } from '@entur/icons'
-import { Heading6 } from '@entur/typography'
+import { Heading } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { useId, useState } from 'react'
 import { Preview } from './Preview'
@@ -35,15 +35,15 @@ export function PreviewSection({
                 className="flex flex-col gap-3 px-4 pt-3 pb-4 bg-secondary rounded h-[70vh] min-w-0"
             >
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                    <Heading6
-                        margin="none"
+                    <Heading
                         as="h2"
+                        variant="section-2"
                         id={headingId}
                         className="flex items-center gap-2"
                     >
                         <DesktopIcon aria-hidden />
                         Forhåndsvisning
-                    </Heading6>
+                    </Heading>
                     <ViewModePicker
                         value={viewMode}
                         onChange={setViewMode}

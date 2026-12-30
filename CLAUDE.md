@@ -23,7 +23,7 @@ Tavla is a free, real-time public departure board service for Norwegian public t
 
 Monorepo with two main applications:
 
-- **`tavla/`** – Next.js 16 frontend (React 19, TypeScript, Tailwind CSS, Firebase emulator in dev)
+- **`tavla/`** – Next.js 16 frontend (React 19, TypeScript, Tailwind CSS, Firebase emulator in dev — requires Java 25, pinned with Node in root `mise.toml`)
 - **`backend/`** – Rust/Axum API server: thin layer between frontend and Redis pub/sub for real-time board updates
 - **`redirect/`** – Rust redirect service for custom board URLs
 - **`tavla/migrations/`** – Python migration scripts for Firestore
@@ -142,7 +142,7 @@ When adding, removing, or modifying any `.graphql` file under `tavla/src/graphql
 
 **Linting/formatting:** Biome (not ESLint/Prettier). Pre-commit hooks run Biome on staged files via Husky.
 
-**Component library:** `@entur/*` design system components throughout the frontend.
+**Component library:** `@entur/*` design system components throughout the frontend. Text uses `Heading`, `Text`, `Label`, `Link`, `TextContainer` and the lists from `@entur/typography` (v4); Biome forbids `@entur/typography/legacy`. Space text with `gap` on the layout (text components have no margins), and wrap running text in `TextContainer`. Our global element CSS lives in the `eds.app-reset` cascade layer (`src/styles/layers.css`) so it does not override the typography.
 
 **Feature flags:** Controlled in posthog. 
 

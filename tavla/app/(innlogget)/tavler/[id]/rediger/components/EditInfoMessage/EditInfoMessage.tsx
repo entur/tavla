@@ -1,6 +1,6 @@
 'use client'
 import { TextField } from '@entur/form'
-import { Label, Paragraph } from '@entur/typography'
+import { Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import { startTransition, useActionState, useState } from 'react'
@@ -56,8 +56,10 @@ function EditInfoMessage({
 
     return (
         <div className="flex flex-col">
-            <Paragraph className="mb-2">Infomelding</Paragraph>
-            <Label>Skriv en kort tekst som vises nederst på tavla</Label>
+            <Text className="mb-2">Infomelding</Text>
+            <Text variant="subparagraph" tone="subdued">
+                Skriv en kort tekst som vises nederst på tavla
+            </Text>
             <TextField
                 label="Infomelding"
                 name="infoMessage"

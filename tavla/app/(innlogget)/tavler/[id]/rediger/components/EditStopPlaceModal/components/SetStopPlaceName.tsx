@@ -1,4 +1,4 @@
-import { Heading5 } from '@entur/typography'
+import { Heading } from '@entur/typography'
 import ClientOnlyTextField from 'app/_components/NoSSR/TextField'
 import type { EventProps } from 'app/posthog/events'
 import {
@@ -29,9 +29,9 @@ function SetStopPlaceName({
 
     return (
         <div className="flex flex-col gap-2">
-            <Heading5 margin="bottom" as="h2">
+            <Heading as="h2" variant="section-1">
                 Vil du kalle stoppestedet for noe annet enn "{title}"?
-            </Heading5>
+            </Heading>
             <ClientOnlyTextField
                 label={'Navn på stoppested'}
                 className="!w-full md:!w-1/2 lg:!w-1/2"

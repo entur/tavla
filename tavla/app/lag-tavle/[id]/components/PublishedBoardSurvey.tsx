@@ -3,7 +3,7 @@
 import { IconButton, PrimaryButton } from '@entur/button'
 import { Fieldset, TextArea } from '@entur/form'
 import { StarredIcon, UnstarredIcon } from '@entur/icons'
-import { Paragraph } from '@entur/typography'
+import { Text } from '@entur/typography'
 import {
     type Survey,
     type SurveyQuestion,
@@ -96,7 +96,7 @@ export function PublishedBoardSurvey() {
     return (
         <div className="mt-8 mb-16 rounded bg-tintLight p-6" aria-live="polite">
             {surveyState === 'ANSWERED' ? (
-                <Paragraph>Takk for tilbakemeldingen!</Paragraph>
+                <Text>Takk for tilbakemeldingen!</Text>
             ) : (
                 <>
                     <Fieldset

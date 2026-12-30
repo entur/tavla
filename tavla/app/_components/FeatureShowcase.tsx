@@ -1,6 +1,6 @@
 'use client'
 
-import { Heading1, Heading3, Paragraph } from '@entur/typography'
+import { Heading, Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
 import Image from 'next/image'
@@ -107,9 +107,9 @@ const MobileView = ({
                     <p className="font-bold text-blue text-sm mb-1">
                         {activeFeature.title}
                     </p>
-                    <Paragraph margin="none" className="text-sm">
+                    <Text variant="subparagraph">
                         {activeFeature.description}
-                    </Paragraph>
+                    </Text>
                 </div>
                 <div className="flex-1 flex items-center justify-center min-h-0 mb-4">
                     {activeFeature.content}
@@ -152,24 +152,22 @@ const DesktopView = ({
                             <div
                                 className={`p-6 rounded-xl border-2 border-[#8186AF] transition-colors duration-300 ${isActive ? 'bg-hoverContrast' : ''}`}
                             >
-                                <Heading3
-                                    margin="none"
+                                <Heading
+                                    as="h3"
+                                    variant="subtitle-1"
                                     className={`text-2xl transition-colors duration-300 ${isActive ? 'text-blue font-semibold' : 'text-white font-medium'}`}
                                 >
                                     {feature.title}
-                                </Heading3>
+                                </Heading>
                                 <div
                                     className={`grid transition-all duration-300 ease-in-out ${isActive ? 'grid-rows-[1fr] mt-2' : 'grid-rows-[0fr] mt-0'}`}
                                 >
                                     <div
                                         className={`overflow-hidden transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}
                                     >
-                                        <Paragraph
-                                            margin="none"
-                                            className="text-lg"
-                                        >
+                                        <Text className="text-lg">
                                             {feature.description}
-                                        </Paragraph>
+                                        </Text>
                                     </div>
                                 </div>
                             </div>
@@ -206,14 +204,14 @@ function FeatureShowcase() {
     return (
         <div className="bg-blue rounded-3xl w-full flex flex-col justify-center overflow-hidden px-4 lg:px-16 py-8 lg:py-24">
             <div className="w-full flex flex-col justify-center gap-2 min-h-0">
-                <div className="text-center shrink-0">
-                    <Heading1 as="h2" className="text-white">
+                <div className="flex flex-col gap-4 mb-8 text-center shrink-0">
+                    <Heading variant="title-1" as="h2" className="text-white">
                         Tilpass alt. Eller ingenting!
-                    </Heading1>
-                    <Paragraph className="text-white">
+                    </Heading>
+                    <Text className="text-white">
                         Du kan velge å bare legge til stoppesteder, eller
                         tilpasse den etter dine behov.
-                    </Paragraph>
+                    </Text>
                 </div>
 
                 <MobileView

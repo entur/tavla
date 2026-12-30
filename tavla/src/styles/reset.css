@@ -1,34 +1,37 @@
-*,
-*::before,
-*::after {
-    box-sizing: inherit;
-    font-weight: inherit;
-}
+/* Layered so they do not override @entur/typography 4. See layers.css. */
+@layer eds.app-reset {
+    *,
+    *::before,
+    *::after {
+        box-sizing: inherit;
+        font-weight: inherit;
+    }
 
-body,
-h3,
-h4,
-h5 {
-    padding: 0;
-    margin: 0;
-    overflow-x: unset;
-    overflow-y: unset;
-    box-sizing: border-box;
-}
+    body,
+    h3,
+    h4,
+    h5 {
+        padding: 0;
+        margin: 0;
+        overflow-x: unset;
+        overflow-y: unset;
+        box-sizing: border-box;
+    }
 
-::file-selector-button {
-    display: none;
-}
+    ::file-selector-button {
+        display: none;
+    }
 
-li,
-ul {
-    margin: 0;
-    padding: 0;
-}
+    li,
+    ul {
+        margin: 0;
+        padding: 0;
+    }
 
-a {
-    color: var(--main-text-color);
-    text-decoration: none;
+    a {
+        color: var(--main-text-color);
+        text-decoration: none;
+    }
 }
 
 a.eds-button,
@@ -38,11 +41,6 @@ a.eds-button,
     justify-content: center;
     padding: 0rem 1rem;
     line-height: normal;
-}
-
-a.eds-link {
-    display: inline-flex;
-    width: fit-content;
 }
 
 .eds-button > .eds-icon,
@@ -69,10 +67,6 @@ a.eds-button > .eds-icon {
 
 .eds-contrast .eds-expandable-panel__trigger {
     background: var(--secondary-background-color);
-}
-
-.eds-lead-paragraph {
-    line-height: 1.875rem;
 }
 
 .eds-dropdown__list__item > span {

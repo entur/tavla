@@ -1,7 +1,7 @@
 'use client'
 import { PrimaryButton } from '@entur/button'
 import { TextField } from '@entur/form'
-import { Heading3, Paragraph } from '@entur/typography'
+import { Heading, Text } from '@entur/typography'
 import { FormError } from 'app/_components/Form/FormError'
 import {
     type FormFeedback,
@@ -34,20 +34,20 @@ function Reset() {
     }
     const [state, action] = useActionState(submit, undefined)
     return (
-        <div className="flex flex-col items-center text-center">
+        <div className="flex flex-col items-center gap-4 text-center">
             <Image
                 src={musk}
                 aria-hidden="true"
                 alt=""
                 className="h-1/2 w-1/2"
             />
-            <Heading3 margin="bottom" as="h1">
+            <Heading as="h1" variant="subtitle-1">
                 Glemt passord
-            </Heading3>
-            <Paragraph>
+            </Heading>
+            <Text>
                 Skriv inn e-posten du brukte for å opprette brukeren, så sender
                 vi deg en lenke for å tilbakestille passordet ditt.
-            </Paragraph>
+            </Text>
             <form className="flex w-full flex-col gap-4" action={action}>
                 <div>
                     <TextField

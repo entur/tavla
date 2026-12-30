@@ -1,7 +1,7 @@
 import { RadioGroup, RadioPanel } from '@entur/form'
+import { Text } from '@entur/typography'
 import type { EventProps } from 'app/posthog/events'
 import { usePosthogTracking } from 'app/posthog/usePosthogTracking'
-import { SubParagraph } from 'node_modules/@entur/typography'
 import type { FilterMode } from './SetFilter'
 
 const filterModes: { value: FilterMode; title: string; description: string }[] =
@@ -56,7 +56,7 @@ export function SetFilterMode({
                         title={mode.title}
                         className="w-full"
                     >
-                        <SubParagraph>{mode.description}</SubParagraph>
+                        <Text variant="subparagraph">{mode.description}</Text>
                     </RadioPanel>
                 ))}
             </div>

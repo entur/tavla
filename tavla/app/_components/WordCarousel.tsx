@@ -1,5 +1,5 @@
 'use client'
-import { Heading1 } from '@entur/typography'
+import { Heading } from '@entur/typography'
 import { useEffect, useState } from 'react'
 
 function WordCarousel() {
@@ -21,15 +21,15 @@ function WordCarousel() {
     }, [currentWordIndex, words.length])
 
     return (
-        <Heading1
+        <Heading
+            variant="title-1"
             as="span"
-            margin="none"
             className={`block mt-4 transform !font-normal italic transition-all duration-1000 ease-in-out ${
                 fade ? '-translate-y-4 opacity-100' : '-translate-y-6 opacity-0'
             }`}
         >
             {words[currentWordIndex]}
-        </Heading1>
+        </Heading>
     )
 }
 

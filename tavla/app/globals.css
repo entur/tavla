@@ -4,7 +4,10 @@
 @import "@entur/tokens/dist/data.css";
 @import "@entur/tokens/dist/transport.css";
 @import "./transport-palettes.css";
-@tailwind base;
+/* Layered so it does not override @entur/typography 4. See src/styles/layers.css. */
+@layer eds.app-reset {
+    @tailwind base;
+}
 @tailwind components;
 @tailwind utilities;
 
@@ -198,14 +201,6 @@
         flex-grow: 1;
     }
 
-    h3 {
-        font-weight: 500;
-    }
-
-    ul {
-        list-style-type: none;
-    }
-
     input::-webkit-outer-spin-button,
     input::-webkit-inner-spin-button {
         -webkit-appearance: none;
@@ -215,6 +210,13 @@
     input[type="number"] {
         -moz-appearance: textfield;
         appearance: textfield;
+    }
+}
+
+/* Layered so they do not override @entur/typography 4. See src/styles/layers.css. */
+@layer eds.app-reset {
+    h3 {
+        font-weight: 500;
     }
 }
 
