@@ -23,7 +23,7 @@ Tavla is a free, real-time public departure board service for Norwegian public t
 
 Monorepo with two main applications:
 
-- **`tavla/`** – Next.js 16 frontend (React 19, TypeScript, Tailwind CSS, Firebase emulator in dev)
+- **`tavla/`** – Next.js 16 frontend (React 19, TypeScript, Tailwind CSS, Firebase emulator in dev — requires Java 25, pinned with Node in root `mise.toml`)
 - **`backend/`** – Rust/Axum API server: thin layer between frontend and Redis pub/sub for real-time board updates
 - **`redirect/`** – Rust redirect service for custom board URLs
 - **`tavla/migrations/`** – Python migration scripts for Firestore

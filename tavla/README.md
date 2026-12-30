@@ -7,6 +7,7 @@ Denne mappen inneholder frontend-koden for Tavla (Next.js 16, React 19, TypeScri
 - Node 22 (bruk gjerne `mise` eller `nvm`)
 - Yarn 4 (Berry) – allerede satt opp i repoet
 - Firebase CLI (for emulatorer)
+- Java 25 (kreves av Firebase-emulatorene, settes av `mise.toml`)
 - To interne service key JSON-filer: `ent-tavla-dev-*.json` og `ent-tavla-prd-*.json` (Disse finner du i teamets passord-manager, de skal ikke sjekkes inn i git)
 
 ### Installere avhengigheter
